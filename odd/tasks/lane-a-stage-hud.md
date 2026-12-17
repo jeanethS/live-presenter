@@ -125,7 +125,9 @@ Each behaviour starts with a failing test. Handoff includes the failing and pass
 2. Moving the shared types to `packages/contracts`. Until then Lane A re-exports them from Lane B in one file.
 3. Remote step and card proposals need an additive contract extension. Until then "siguiente punto" by voice and `mic_qa` questions cannot reach the HUD as proposals. Checked on 2026-12-16 against the Lane B server with simulated transcripts: jumps and undo arrive, these two do not.
 4. The Lane B trace records `GOTO_NODE`, `REVEAL_STEP` and `SHOW_QA_CARD` frames from the HUD. The HUD sent only `ACTIVE_STATE_SYNC`, so `/trace` stayed empty. **Resolved 2026-12-16:** the HUD now forwards each executed transition to Lane B while online (`LaneBLink.sendTrace`), and Lane B's `/ws/session` records it in `/trace`.
-5. Who captures the microphone in the browser and streams it to `/ws/session`.
+5. Who captures the microphone in the browser. The HUD now has a button that streams it to `/ws/asr-proxy`, so transcripts appear but voice does not produce suggestions yet. Moving it to `/ws/session`, which has the router, needs two fixes in Lane B. Both were seen on 2026-12-16 with generated audio and a stand-in for Deepgram:
+   - The audio pipeline sends overlapping windows to the streaming provider: 2,000 ms of voice arrived as 3,520 ms.
+   - When the provider closes the connection, the next audio frame throws and stops the server process. The provider sends no `KeepAlive`, and [Deepgram closes idle connections](https://developers.deepgram.com/docs/audio-keep-alive) after about 12 seconds.
 6. Where the chosen template is stored, if it should travel with the talk.
 
 ## Acceptance

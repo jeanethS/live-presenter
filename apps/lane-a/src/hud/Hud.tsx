@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent, type Reac
 import type { Manifest, ManifestNode, ManifestStep } from "../contracts";
 import { QaCardContent, StepContent } from "../inventory/content";
 import { COUNTDOWN_MS } from "../live/proposals";
-import type { HudActions, Intent, LinkStatus, Mode, Proposal, Session, TranscriptSegment } from "../types";
+import type { HudActions, Intent, LinkStatus, MicStatus, Mode, Proposal, Session, TranscriptSegment } from "../types";
 import "./hud.css";
 
 const TemplatePicker = lazy(() => import("./TemplatePicker"));
@@ -15,6 +15,8 @@ export interface HudProps {
   segments: TranscriptSegment[];
   listening: boolean;
   link: LinkStatus;
+  /** Null when no voice server is configured. */
+  mic: MicStatus | null;
   /** Last rejected or ignored input, in Spanish. */
   notice: string | null;
   templateId: string | null;
@@ -25,7 +27,13 @@ export interface HudProps {
 const LINK_TEXT: Record<LinkStatus, string> = {
   offline: "Sin conexión de voz. El teclado funciona.",
   connecting: "Conectando con la voz…",
-  online: "Voz conectada"
+  online: "Servidor de voz conectado"
+};
+
+const MIC_TEXT: Record<MicStatus, string> = {
+  off: "Encender micrófono",
+  starting: "Abriendo micrófono…",
+  on: "Apagar micrófono"
 };
 
 function stepName(step: ManifestStep): string {
@@ -106,7 +114,7 @@ function describe(proposal: Proposal, manifest: Manifest): string {
   return `Revelar ${step ? stepName(step) : `paso ${i.stepIndex + 1}`}`;
 }
 
-export function Hud({ manifest, session, proposal, mode, segments, listening, link, notice, templateId, scenarios, actions }: HudProps) {
+export function Hud({ manifest, session, proposal, mode, segments, listening, link, mic, notice, templateId, scenarios, actions }: HudProps) {
   const [picking, setPicking] = useState(false);
   const { view, history } = session;
   const send = (intent: Intent) => press(() => actions.intent(intent));
@@ -138,6 +146,11 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
         <h1>Panel del ponente</h1>
         <span>{listening ? "Escuchando" : "En silencio"}</span>
         <span>{LINK_TEXT[link]}</span>
+        {mic && (
+          <button type="button" data-mic={mic} disabled={mic === "starting"} onClick={press(actions.toggleMic)}>
+            {MIC_TEXT[mic]}
+          </button>
+        )}
         <p role="status" className="notice">{notice}</p>
       </header>
 

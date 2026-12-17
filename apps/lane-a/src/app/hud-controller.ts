@@ -10,6 +10,7 @@ import type {
   HudActions,
   Intent,
   LinkStatus,
+  MicStatus,
   Mode,
   ProposableIntent,
   Proposal,
@@ -36,6 +37,7 @@ export interface HudState {
   segments: TranscriptSegment[];
   listening: boolean;
   link: LinkStatus;
+  mic: MicStatus | null;
   notice: string | null;
   /** Null until the speaker picks one; the stage then uses its default. */
   templateId: string | null;
@@ -48,6 +50,7 @@ export interface HudController {
   key(command: KeyCommand): void;
   receive(event: WsEvent): void;
   setLink(status: LinkStatus): void;
+  setMic(status: MicStatus, problem: string | null): void;
   /** Publishes the current view again. */
   resync(): void;
   close(): void;
@@ -61,6 +64,8 @@ export interface HudControllerOptions {
   sendSync: LaneBLink["send"] | null;
   /** Optional Lane B `/trace` sink; absent in local-only tests/modes. */
   sendTrace?: LaneBLink["sendTrace"] | null;
+  /** Absent when there is no voice server to stream to. */
+  toggleMic?: () => void;
 }
 
 export function createHudController({
@@ -68,7 +73,8 @@ export function createHudController({
   whitelist,
   channel,
   sendSync,
-  sendTrace
+  sendTrace,
+  toggleMic
 }: HudControllerOptions): HudController {
   const presentationId = manifest.meta.presentation_id;
   const firstNode = manifest.nodes[0];
@@ -81,6 +87,7 @@ export function createHudController({
     segments: [],
     listening: false,
     link: "offline",
+    mic: toggleMic ? "off" : null,
     notice: null,
     templateId: loadTemplateId(presentationId)
   };
@@ -198,7 +205,8 @@ export function createHudController({
       saveTemplateId(presentationId, templateId);
       channel.publishTemplate(templateId);
       set({ templateId });
-    }
+    },
+    toggleMic: () => toggleMic?.()
   };
 
   const key = (command: KeyCommand) => {
@@ -238,6 +246,7 @@ export function createHudController({
     key,
     receive,
     setLink: (link) => set({ link }),
+    setMic: (mic, problem) => set({ mic, notice: problem }),
     resync: publish,
     close() {
       clearTimeout(countdown);

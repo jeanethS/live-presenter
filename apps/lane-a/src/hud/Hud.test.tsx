@@ -20,7 +20,7 @@ const session = (v: Partial<ConfirmedView> = {}, history: Session["history"] = [
   view: view(v), history, blacklist: null, cooldownUntil: 0, trace: []
 });
 const actions = (): HudActions => ({
-  intent: vi.fn(), acceptProposal: vi.fn(), cancelProposal: vi.fn(), setMode: vi.fn(), simulate: vi.fn(), setTemplate: vi.fn()
+  intent: vi.fn(), acceptProposal: vi.fn(), cancelProposal: vi.fn(), setMode: vi.fn(), simulate: vi.fn(), setTemplate: vi.fn(), toggleMic: vi.fn()
 });
 const proposal = (over: Partial<Proposal> = {}): Proposal => ({
   id: "p1", intent: { type: "goto", nodeId: "node_metrics" }, confidence: 0.82, stateVersion: 1, countdownEndsAt: null, ...over
@@ -30,7 +30,7 @@ function setup(over: Partial<HudProps> = {}) {
   const a = actions();
   const props: HudProps = {
     manifest, session: session(), proposal: null, mode: "copilot", segments: [], listening: false,
-    link: "online", notice: null, templateId: null, scenarios: [{ id: "s1", label: "Salto a métricas" }], actions: a, ...over
+    link: "online", mic: "off", notice: null, templateId: null, scenarios: [{ id: "s1", label: "Salto a métricas" }], actions: a, ...over
   };
   render(<Hud {...props} />);
   return a;
@@ -256,7 +256,7 @@ describe("Mode and rehearsal", () => {
 
   it("replaces the confirm button when the suggestion changes, so a click in progress cannot accept the new one", () => {
     const props = {
-      manifest, session: session(), mode: "copilot" as const, segments: [], listening: false, link: "online" as const,
+      manifest, session: session(), mode: "copilot" as const, segments: [], listening: false, link: "online" as const, mic: null,
       notice: null, templateId: null, scenarios: [], actions: actions()
     };
     const { rerender } = render(<Hud {...props} proposal={proposal()} />);
@@ -290,5 +290,24 @@ describe("Focus after click", () => {
     b.focus();
     fireEvent.click(b, { detail: 0 });
     expect(document.activeElement).toBe(b);
+  });
+});
+
+describe("Microphone", () => {
+  it("turns on and off from one button, and waits while it opens", () => {
+    const a = setup();
+    fireEvent.click(btn("Encender micrófono"));
+    expect(a.toggleMic).toHaveBeenCalledTimes(1);
+    cleanup();
+    setup({ mic: "starting" });
+    expect((btn("Abriendo micrófono…") as HTMLButtonElement).disabled).toBe(true);
+    cleanup();
+    setup({ mic: "on" });
+    expect(btn("Apagar micrófono")).toBeTruthy();
+  });
+
+  it("is absent without a voice server", () => {
+    setup({ mic: null });
+    expect(screen.queryByRole("button", { name: /micrófono/ })).toBeNull();
   });
 });

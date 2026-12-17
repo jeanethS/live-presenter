@@ -67,6 +67,8 @@ export interface TranscriptSegment {
 
 export type LinkStatus = "offline" | "connecting" | "online";
 
+export type MicStatus = "off" | "starting" | "on";
+
 /** The only messages allowed between windows. */
 export type StageMessage =
   | { kind: "view"; view: ConfirmedView }
@@ -81,4 +83,5 @@ export interface HudActions {
   setMode(mode: Mode): void;
   simulate(scenarioId: string): void;
   setTemplate(id: string): void;
+  toggleMic(): void;
 }

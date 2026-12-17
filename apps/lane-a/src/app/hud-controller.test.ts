@@ -160,3 +160,12 @@ test("changing the template leaves the view and Lane B alone, and survives a rel
   expect(reloaded.templates).toEqual(["retro"]);
   expect(reloaded.controller.getState().templateId).toBe("retro");
 });
+
+test("the microphone status reaches the HUD and a problem becomes the notice", () => {
+  const { controller } = setup();
+  expect(controller.getState().mic).toBeNull();
+  controller.setMic("off", "No se encontró ningún micrófono.");
+  expect(controller.getState()).toMatchObject({ mic: "off", notice: "No se encontró ningún micrófono." });
+  controller.setMic("on", null);
+  expect(controller.getState()).toMatchObject({ mic: "on", notice: null });
+});
