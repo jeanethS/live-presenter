@@ -8,10 +8,10 @@ export default {
   name: "Noche",
   composition: "panoramic",
   bg: "#050d20",
-  background: "radial-gradient(ellipse at 91% 61%,#195dc0 0%,#0b244b 28%,transparent 62%),linear-gradient(155deg,#030814,#081a38)",
+  background: "radial-gradient(ellipse at 91% 61%,#5539bc 0%,#152c69 32%,transparent 67%),linear-gradient(155deg,#070812,#101530)",
   ink: "#f4f7ff",
   muted: "#d0ddf4",
-  accent: "#b4d3ff",
+  accent: "#c1b2ff",
   panel: "#0a1b35",
   metal: "#2474e7",
   secondary: "#d6eaff",
@@ -24,6 +24,7 @@ export default {
   weight: 520,
   panelStyle: "glass",
   network: "orbit",
+  heroScale: 0.88,
   motion: { drift: 0.045, rotation: 0.04 },
   createHero(kind, t) {
     const blue = material(t);

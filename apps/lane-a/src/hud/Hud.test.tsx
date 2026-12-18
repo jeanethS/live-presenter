@@ -40,6 +40,14 @@ const btn = (name: RegExp | string) => screen.getByRole("button", { name });
 afterEach(cleanup);
 
 describe("Now", () => {
+  it("uses the public stage for a non-interactive monitor", () => {
+    setup({ proposal: proposal() });
+    const monitor = screen.getByTitle("Vista del escenario");
+    expect(monitor.getAttribute("src")).toBe("/stage/");
+    expect(monitor.hasAttribute("inert")).toBe(true);
+    expect(screen.getByRole("link", { name: /Abrir escenario/ }).getAttribute("href")).toBe("/stage/");
+  });
+
   it("names a step without a title in plain words", () => {
     setup();
     expect(screen.queryByText(/step_arch_code/)).toBeNull();
@@ -270,6 +278,7 @@ describe("Mode and rehearsal", () => {
   it("lists scenarios under Ensayo", () => {
     const a = setup();
     expect(screen.getByRole("heading", { name: "Ensayo" })).toBeTruthy();
+    fireEvent.click(screen.getByText("Ensayo"));
     fireEvent.click(btn("Salto a métricas"));
     expect(a.simulate).toHaveBeenCalledWith("s1");
   });

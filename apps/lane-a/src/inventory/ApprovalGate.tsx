@@ -62,34 +62,47 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
   }
   return (
     <main className="approval">
-      <h1>{manifest.meta.title}</h1>
-      {state.stale && <p className="approval-note">El contenido cambió desde la última aprobación. Hay que revisarlo y aprobarlo de nuevo.</p>}
-      <form aria-label="Revisión del contenido" onSubmit={(e) => void approve(e)} noValidate>
-        {manifest.nodes.map((node) => (
-          <section key={node.topic_id} aria-labelledby={`n-${node.topic_id}`}>
-            <h2 id={`n-${node.topic_id}`}>{node.title}</h2>
-            {node.steps.map((step) => (
-              <div key={step.step_id}>
-                <p className="approval-step-id">{step.step_id}</p>
-                <div className="approval-preview"><StepContent step={step} /></div>
+      <aside>
+        <div className="brand">Live Presenter</div>
+        <h1>{manifest.meta.title}</h1>
+        <p>Revisa las escenas y tarjetas antes de abrir el panel del ponente.</p>
+        <nav aria-label="Contenido">
+          {manifest.nodes.map((node) => <a key={node.topic_id} href={`#n-${node.topic_id}`}>{node.title}</a>)}
+          <a href="#qa-bank">Tarjetas de preguntas</a>
+        </nav>
+        <a href="#approval">Ir a la aprobación ↓</a>
+      </aside>
+      <div>
+        {state.stale && <p className="approval-note">El contenido cambió desde la última aprobación. Hay que revisarlo y aprobarlo de nuevo.</p>}
+        <form aria-label="Revisión del contenido" onSubmit={(e) => void approve(e)} noValidate>
+          {manifest.nodes.map((node) => (
+            <section key={node.topic_id} aria-labelledby={`n-${node.topic_id}`}>
+              <h2 id={`n-${node.topic_id}`}>{node.title}</h2>
+              {node.steps.map((step, index) => (
+                <div key={step.step_id}>
+                  <p className="approval-step-id" title={step.step_id}>Paso {index + 1}</p>
+                  <div className="approval-preview"><StepContent step={step} /></div>
+                </div>
+              ))}
+            </section>
+          ))}
+          <section aria-labelledby="qa-bank">
+            <h2 id="qa-bank">Tarjetas de preguntas</h2>
+            {manifest.qa_bank.map((card, index) => (
+              <div key={card.qa_id}>
+                <p className="approval-step-id" title={card.qa_id}>Tarjeta {index + 1}</p>
+                <div className="approval-preview"><QaCardContent card={card} /></div>
               </div>
             ))}
           </section>
-        ))}
-        <section aria-labelledby="qa-bank">
-          <h2 id="qa-bank">Tarjetas de preguntas</h2>
-          {manifest.qa_bank.map((card) => (
-            <div key={card.qa_id}>
-              <p className="approval-step-id">{card.qa_id}</p>
-              <div className="approval-preview"><QaCardContent card={card} /></div>
-            </div>
-          ))}
-        </section>
-        <label htmlFor="approver">Nombre de quien aprueba</label>
-        <input id="approver" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
-        {message && <p className="approval-error" role={message.alert ? "alert" : undefined}>{message.text}</p>}
-        <button type="submit">Aprobar y empezar</button>
-      </form>
+          <footer id="approval">
+            <label htmlFor="approver">Nombre de quien aprueba</label>
+            <input id="approver" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
+            {message && <p className="approval-error" role={message.alert ? "alert" : undefined}>{message.text}</p>}
+            <button type="submit">Aprobar y empezar</button>
+          </footer>
+        </form>
+      </div>
     </main>
   );
 }

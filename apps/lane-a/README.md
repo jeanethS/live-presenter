@@ -8,7 +8,7 @@ pnpm --filter @live-presenter/lane-a dev
 ```
 
 1. Open `http://localhost:5173/hud/` on the laptop, review the content and approve it.
-2. Open `http://localhost:5173/stage/` in a second window of the same browser and move it to the projector.
+2. Choose "Abrir escenario" and move the new tab to the projector. The HUD monitor mirrors the confirmed stage.
 3. Click back on the HUD. It is the window that listens to the keyboard.
 
 | Key | Action |
@@ -23,4 +23,4 @@ pnpm --filter @live-presenter/lane-a dev
 
 "Plantillas" in the HUD changes the look of the stage. The choice is remembered in that browser.
 
-The "Ensayo" buttons play simulated voice events. To use a real Lane B, set `VITE_LANE_B_URL` to its WebSocket address.
+Expand "Ensayo" to play simulated voice events. To use a real Lane B, set `VITE_LANE_B_URL` to its WebSocket address.

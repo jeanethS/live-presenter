@@ -87,6 +87,7 @@ function Transcript({ segments }: { segments: TranscriptSegment[] }) {
   }, [segments]);
   return (
     <div ref={ref} className="transcript" role="log" aria-live="off" tabIndex={0} aria-label="Transcripción">
+      {segments.length === 0 && <p className="muted">Sin transcripción</p>}
       {segments.map((s) => (
         <p key={s.segmentId} lang={s.language} data-partial={s.isFinal ? undefined : "true"}>
           {highlight(s.text, s.activePhrases)}
@@ -143,7 +144,7 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
   return (
     <div className="hud">
       <header className="hud-status">
-        <h1>Panel del ponente</h1>
+        <h1 className="brand">Panel del ponente</h1>
         <span>{listening ? "Escuchando" : "En silencio"}</span>
         <span>{LINK_TEXT[link]}</span>
         {mic && (
@@ -151,77 +152,14 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
             {MIC_TEXT[mic]}
           </button>
         )}
+        <button type="button" onClick={() => setPicking(true)}>Plantillas</button>
+        <a href="/stage/" target="_blank" rel="noopener">Abrir escenario ↗</a>
         <p role="status" className="notice">{notice}</p>
       </header>
 
       <main className="hud-main">
         <div className="col">
-        <section className="now" aria-labelledby="h-now">
-          <h2 id="h-now">Ahora: {node?.title}</h2>
-          <ol aria-label="Pasos" className="steps">
-            {steps.map((s, i) => {
-              const state = i < view.stepIndex ? "Mostrado" : i === view.stepIndex ? "Actual" : "Pendiente";
-              return (
-                <li key={s.step_id} data-state={state}>
-                  {state === "Pendiente" ? (
-                    <button type="button" disabled={cardOpen} onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: i })}>
-                      <span className="tag">{state}</span> {stepName(s)}
-                    </button>
-                  ) : (
-                    <span className="step-row"><span className="tag">{state}</span> {stepName(s)}</span>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-          {openCard && <div className="open-card"><QaCardContent card={openCard} /></div>}
-          <div className="row">
-            <button
-              type="button"
-              aria-keyshortcuts="ArrowRight"
-              disabled={cardOpen || nextIndex >= steps.length}
-              onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: nextIndex })}
-            >
-              Siguiente <Kbd>→</Kbd>
-            </button>
-            {cardOpen && (
-              <button type="button" aria-label="Cerrar tarjeta" aria-keyshortcuts="Escape" onClick={send({ type: "dismiss_qa" })}>
-                Cerrar tarjeta <Kbd>Esc</Kbd>
-              </button>
-            )}
-          </div>
-        </section>
-
-        <section className="proposal" aria-labelledby="h-prop">
-          <h2 id="h-prop">Sugerencia</h2>
-          {!proposal ? (
-            <p className="muted">Sin sugerencias</p>
-          ) : (
-            <>
-              <p className="action">{describe(proposal, manifest)}</p>
-              <div className="preview"><Preview proposal={proposal} manifest={manifest} /></div>
-              <p className="meta">
-                {proposal.confidence !== null && <span>{Math.round(proposal.confidence * 100)}%</span>}
-                {remaining !== null && <strong>Avanza solo</strong>}
-              </p>
-              {remaining !== null && (
-                <div className="countdown" aria-hidden="true">
-                  <div key={proposal.id} data-countdown className="countdown-bar" style={{ animationDelay: `${remaining - COUNTDOWN_MS}ms` }} />
-                </div>
-              )}
-              <div className="row">
-                {/* Keyed, so a click that started on a replaced suggestion does not confirm the new one. */}
-                <button key={proposal.id} type="button" className="primary" aria-keyshortcuts="Enter PageDown" onClick={press(() => actions.acceptProposal(proposal.id))}>
-                  Confirmar <Kbd>Enter</Kbd>
-                </button>
-                <button type="button" aria-keyshortcuts="Escape" onClick={press(() => actions.cancelProposal())}>
-                  Cancelar <Kbd>Esc</Kbd>
-                </button>
-              </div>
-            </>
-          )}
-        </section>
-
+        <iframe className="monitor" title="Vista del escenario" src="/stage/" tabIndex={-1} inert />
         <div className="row controls" role="group" aria-label="Deshacer y fijar">
           <button type="button" className="undo" aria-keyshortcuts="Z Backspace" disabled={history.length === 0} onClick={send({ type: "undo" })}>
             Deshacer <Kbd>Z</Kbd>
@@ -229,10 +167,20 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
           <button type="button" aria-pressed={view.pinned} aria-keyshortcuts="P" onClick={send({ type: "toggle_pin" })}>
             Fijar nodo <Kbd>P</Kbd>
           </button>
+          <button
+            type="button"
+            className="primary" aria-keyshortcuts="ArrowRight"
+            disabled={cardOpen || nextIndex >= steps.length}
+            onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: nextIndex })}
+          >
+            Siguiente <Kbd>→</Kbd>
+          </button>
+          {cardOpen && (
+            <button type="button" aria-label="Cerrar tarjeta" aria-keyshortcuts="Escape" onClick={send({ type: "dismiss_qa" })}>
+              Cerrar tarjeta <Kbd>Esc</Kbd>
+            </button>
+          )}
         </div>
-
-        </div>
-        <div className="col">
         <section className="map" aria-labelledby="h-map">
           <h2 id="h-map">Mapa</h2>
           <div className="map-canvas" role="group" aria-label="Mapa">
@@ -263,6 +211,59 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
               );
             })}
           </div>
+        </section>
+
+        </div>
+        <div className="col">
+        <section className="now" aria-labelledby="h-now">
+          <h2 id="h-now">Ahora: {node?.title}</h2>
+          <ol aria-label="Pasos" className="steps">
+            {steps.map((s, i) => {
+              const state = i < view.stepIndex ? "Mostrado" : i === view.stepIndex ? "Actual" : "Pendiente";
+              return (
+                <li key={s.step_id} data-state={state}>
+                  {state === "Pendiente" ? (
+                    <button type="button" disabled={cardOpen} onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: i })}>
+                      <span className="tag">{state}</span> {stepName(s)}
+                    </button>
+                  ) : (
+                    <span className="step-row"><span className="tag">{state}</span> {stepName(s)}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {openCard && <div className="open-card"><QaCardContent card={openCard} /></div>}
+        </section>
+
+        <section className="proposal" aria-labelledby="h-prop">
+          <h2 id="h-prop">Sugerencia</h2>
+          {!proposal ? (
+            <p className="muted">Sin sugerencias</p>
+          ) : (
+            <>
+              <p className="action">{describe(proposal, manifest)}</p>
+              <div className="preview"><Preview proposal={proposal} manifest={manifest} /></div>
+              <p className="meta">
+                {proposal.confidence !== null && <span>{Math.round(proposal.confidence * 100)}%</span>}
+                {remaining !== null && <strong>Avanza solo</strong>}
+              </p>
+              {remaining !== null && (
+                <div className="countdown" aria-hidden="true">
+                  <div key={proposal.id} data-countdown className="countdown-bar" style={{ animationDelay: `${remaining - COUNTDOWN_MS}ms` }} />
+                </div>
+              )}
+              <div className="row">
+                {/* Keyed, so a click that started on a replaced suggestion does not confirm the new one. */}
+                <button key={proposal.id} type="button" className="primary" aria-keyshortcuts="Enter PageDown" onClick={press(() => actions.acceptProposal(proposal.id))}>
+                  Confirmar <Kbd>Enter</Kbd>
+                </button>
+                <button type="button" aria-keyshortcuts="Escape" onClick={press(() => actions.cancelProposal())}>
+                  Cancelar <Kbd>Esc</Kbd>
+                </button>
+              </div>
+            </>
+          )}
         </section>
 
         <section className="cards" aria-labelledby="h-cards">
@@ -300,17 +301,16 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
             ))}
           </div>
           <p className="muted">Guiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.</p>
-          <h2 className="rehearsal">Ensayo</h2>
-          <div className="row">
-            <button type="button" className="secondary" onClick={() => setPicking(true)}>
-              Plantillas
-            </button>
-            {scenarios.map((s) => (
-              <button key={s.id} type="button" className="secondary" onClick={press(() => actions.simulate(s.id))}>
-                {s.label}
-              </button>
-            ))}
-          </div>
+          <details>
+            <summary><h2 className="rehearsal">Ensayo</h2></summary>
+            <div className="row">
+              {scenarios.map((s) => (
+                <button key={s.id} type="button" className="secondary" onClick={press(() => actions.simulate(s.id))}>
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </details>
         </section>
         </div>
       </main>

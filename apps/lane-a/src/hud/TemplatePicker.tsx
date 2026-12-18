@@ -19,14 +19,17 @@ export default function TemplatePicker({ current, choose, close }: { current: st
       onKeyDown={(e) => e.stopPropagation()}
     >
       <header>
-        <h2 id="h-templates">Plantillas</h2>
+        <div>
+          <h2 id="h-templates">Plantillas</h2>
+          <p className="muted">Los cambios se ven de inmediato en el escenario.</p>
+        </div>
         <button type="button" onClick={() => ref.current?.close()}>Cerrar</button>
       </header>
       <div className="template-grid">
         {templates.map((t) => (
           <button key={t.id} type="button" aria-pressed={t === selected} onClick={() => choose(t.id)}>
             <img src={thumbs[`../templates/thumbs/${t.id}.jpg`]} alt="" width={320} height={180} />
-            {t.name}
+            <span>{t.name}</span>
           </button>
         ))}
       </div>
