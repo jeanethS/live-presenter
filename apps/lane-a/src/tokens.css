@@ -1,3 +1,5 @@
+@import "@fontsource-variable/manrope/wght.css";
+
 :root {
   --stage-bg: #eef1f0;
   --stage-surface: #ffffff;
@@ -6,14 +8,14 @@
   --stage-line: #c3ccca;
   --stage-accent: #b8340f;
 
-  --hud-bg: #111817;
-  --hud-surface: #1b2523;
-  --hud-ink: #eaf0ee;
-  --hud-muted: #a3b1ae;
-  --hud-line: #34413e;
-  --hud-accent: #ff9a76;
+  --hud-bg: #0c0d11;
+  --hud-surface: #191b22;
+  --hud-ink: #f6f6fa;
+  --hud-muted: #a9adbf;
+  --hud-line: #333641;
+  --hud-accent: #c1b2ff;
 
-  --font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
@@ -21,3 +23,11 @@
 body { margin: 0; font-family: var(--font); }
 body[data-window="stage"] { background: var(--stage-bg); color: var(--stage-ink); overflow: hidden; }
 body[data-window="hud"] { background: var(--hud-bg); color: var(--hud-ink); }
+
+body[data-window="hud"] { color-scheme: dark; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 750; }
+.brand::before {
+  content: ""; width: 7px; height: 23px; margin-inline: 10px;
+  background: var(--hud-accent); transform: skew(-18deg);
+  box-shadow: -9px 4px #8165ec, 9px -4px #e8e1ff;
+}
