@@ -61,6 +61,9 @@ describe("Now", () => {
     const items = within(list).getAllByRole("listitem");
     expect(items.length).toBe(arch.steps.length);
     expect(items[0]!.textContent).toContain("Mostrado");
+    expect(items[0]!.textContent).toContain("Título");
+    expect(screen.getByText("Escena 3 / 4")).toBeTruthy();
+    expect(screen.getByText("Paso 2 / 3")).toBeTruthy();
     expect(items[1]!.textContent).toContain("Actual");
     expect(items[2]!.textContent).toContain("Pendiente");
   });
