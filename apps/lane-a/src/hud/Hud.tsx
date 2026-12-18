@@ -111,8 +111,14 @@ function Preview({ proposal, manifest }: { proposal: Proposal; manifest: Manifes
 
 function describe(proposal: Proposal, manifest: Manifest): string {
   const i = proposal.intent;
-  if (i.type === "goto") return `Ir a ${manifest.nodes.find((n) => n.topic_id === i.nodeId)?.title ?? i.nodeId}`;
-  if (i.type === "show_qa") return `Mostrar ${manifest.qa_bank.find((c) => c.qa_id === i.qaId)?.card_payload.title ?? i.qaId}`;
+  if (i.type === "goto") {
+    const target = manifest.nodes.find((n) => n.topic_id === i.nodeId);
+    const first = target?.steps[0];
+    return first?.component_type === "heading" && first.payload.title === target?.title
+      ? "Cambiar de escena"
+      : `Ir a ${target?.title ?? i.nodeId}`;
+  }
+  if (i.type === "show_qa") return "Mostrar tarjeta";
   const step = manifest.nodes.find((n) => n.topic_id === i.nodeId)?.steps[i.stepIndex];
   return `Revelar ${step ? stepName(step) : `paso ${i.stepIndex + 1}`}`;
 }
@@ -177,7 +183,8 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
             </button>
             <button
               type="button"
-              className="primary" aria-keyshortcuts="ArrowRight"
+              className={proposal || cardOpen || nextIndex >= steps.length ? "next" : "next primary"}
+              aria-keyshortcuts="ArrowRight"
               disabled={cardOpen || nextIndex >= steps.length}
               onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: nextIndex })}
             >
@@ -254,15 +261,14 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
         </section>
 
         <section className="panel proposal" data-active={!!proposal} aria-labelledby="h-prop">
-          <h2 id="h-prop"><Icon name="cue" /> Sugerencia</h2>
+          <h2 id="h-prop"><Icon name="cue" /> {proposal ? describe(proposal, manifest) : "Sugerencia"}</h2>
           {!proposal ? (
             <p className="muted">Sin sugerencias</p>
           ) : (
             <>
-              <p className="action">{describe(proposal, manifest)}</p>
               <div className="preview"><Preview proposal={proposal} manifest={manifest} /></div>
               <p className="meta">
-                {proposal.confidence !== null && <span>{Math.round(proposal.confidence * 100)}%</span>}
+                {proposal.confidence !== null && <span>Confianza de la sugerencia {Math.round(proposal.confidence * 100)}%</span>}
                 {remaining !== null && <strong>Avanza solo</strong>}
               </p>
               {remaining !== null && (
@@ -317,7 +323,7 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
               </button>
             ))}
           </div>
-          <p className="muted">Guiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.</p>
+          <p className="muted">En modo guiado tienes 400 ms para cancelar el avance automático.</p>
           <details>
             <summary><h2 className="rehearsal">Ensayo</h2></summary>
             <div className="row">

@@ -1,12 +1,13 @@
 .kit { max-width: 1280px; }
-.kit > h2 { font-size: clamp(34px, 5vw, 64px); letter-spacing: -.06em; line-height: 1.15; }
+.kit > h2, .kit h3, .kit .specimen { font-weight: 600; }
+.kit > h2 { font-size: clamp(32px, 5vw, 64px); letter-spacing: -.04em; line-height: 1.15; }
 .kit h3 { margin: 0 0 var(--gap); font-size: var(--heading); letter-spacing: -.03em; }
 .kit .panel { margin-top: var(--gap); padding: clamp(16px, 2vw, 28px); min-width: 0; }
 .samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
 .specimen { font-size: 40px; letter-spacing: -.05em; }
 .kit code { font: var(--caption) var(--mono); color: var(--hud-muted); }
-.swatches, .glyphs { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 14px; }
-.swatches i { display: block; height: 54px; margin-bottom: 8px; border-radius: var(--corner); border: 1px solid #ffffff20; }
+.swatches, .glyphs { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 16px; }
+.swatches i { display: block; height: 56px; margin-bottom: 8px; border-radius: var(--corner); border: 1px solid #ffffff20; }
 .glyphs { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); }
 .glyphs .icon { margin-right: 8px; color: var(--hud-ink); }
 .kit .steps, .kit .panel > button { margin-block: var(--gap); }
@@ -17,4 +18,4 @@
 .measure i { background: var(--hud-accent); border-radius: 3px; }
 @media (max-width: 800px) { .samples { grid-template-columns: 1fr; } }
 .kit code small { display: block; font: inherit; color: var(--hud-ink); }
-.swatches small { margin-top: 5px; }
+.swatches small { margin-top: 4px; }
