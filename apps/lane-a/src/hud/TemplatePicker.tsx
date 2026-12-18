@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
 import { defaultTemplate, findTemplate, templates } from "../templates";
+import { Icon } from "./Icon";
 
 const thumbs = import.meta.glob<string>("../templates/thumbs/*.jpg", { eager: true, query: "?url", import: "default" });
 
 /** Loaded on demand: the registry brings three.js with it. Choosing applies at once and keeps the list open. */
-export default function TemplatePicker({ current, choose, close }: { current: string | null; choose: (id: string) => void; close: () => void }) {
+export default function TemplatePicker({ current, choose, close, demo }: { demo?: boolean; current: string | null; choose: (id: string) => void; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => ref.current?.showModal(), []);
   const selected = findTemplate(current) ?? defaultTemplate;
@@ -21,9 +22,9 @@ export default function TemplatePicker({ current, choose, close }: { current: st
       <header>
         <div>
           <h2 id="h-templates">Plantillas</h2>
-          <p className="muted">Los cambios se ven de inmediato en el escenario.</p>
+          <p className="muted">{demo ? "Solo se aplica a este ejemplo." : "Los cambios se ven de inmediato en el escenario."}</p>
         </div>
-        <button type="button" onClick={() => ref.current?.close()}>Cerrar</button>
+        <button type="button" onClick={() => ref.current?.close()}><Icon name="close" /> Cerrar</button>
       </header>
       <div className="template-grid">
         {templates.map((t) => (

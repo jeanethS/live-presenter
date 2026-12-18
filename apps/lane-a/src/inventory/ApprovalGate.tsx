@@ -1,3 +1,4 @@
+import "../controls.css";
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import type { Manifest } from "../contracts";
 import { checkInventory, loadApproval, saveApproval } from "./approval";
@@ -56,7 +57,7 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
         <h1>Faltan recursos</h1>
         <p>No se puede aprobar hasta que estos archivos existan y sean imágenes:</p>
         <ul>{state.assets.map((a) => <li key={a}><code>{a}</code></li>)}</ul>
-        <button type="button" onClick={() => void check()}>Reintentar</button>
+        <button className="primary" type="button" onClick={() => void check()}>Reintentar</button>
       </main>
     );
   }
@@ -76,7 +77,7 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
         {state.stale && <p className="approval-note">El contenido cambió desde la última aprobación. Hay que revisarlo y aprobarlo de nuevo.</p>}
         <form aria-label="Revisión del contenido" onSubmit={(e) => void approve(e)} noValidate>
           {manifest.nodes.map((node) => (
-            <section key={node.topic_id} aria-labelledby={`n-${node.topic_id}`}>
+            <section className="panel" key={node.topic_id} aria-labelledby={`n-${node.topic_id}`}>
               <h2 id={`n-${node.topic_id}`}>{node.title}</h2>
               {node.steps.map((step, index) => (
                 <div key={step.step_id}>
@@ -86,7 +87,7 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
               ))}
             </section>
           ))}
-          <section aria-labelledby="qa-bank">
+          <section className="panel" aria-labelledby="qa-bank">
             <h2 id="qa-bank">Tarjetas de preguntas</h2>
             {manifest.qa_bank.map((card, index) => (
               <div key={card.qa_id}>
@@ -95,11 +96,11 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
               </div>
             ))}
           </section>
-          <footer id="approval">
+          <footer className="panel" id="approval">
             <label htmlFor="approver">Nombre de quien aprueba</label>
-            <input id="approver" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
-            {message && <p className="approval-error" role={message.alert ? "alert" : undefined}>{message.text}</p>}
-            <button type="submit">Aprobar y empezar</button>
+            <input id="approver" aria-invalid={message?.alert && !name.trim()} aria-describedby={message ? "approval-message" : undefined} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
+            {message && <p id="approval-message" className="approval-error" role={message.alert ? "alert" : undefined}>{message.text}</p>}
+            <button className="primary" type="submit">Aprobar y empezar</button>
           </footer>
         </form>
       </div>
