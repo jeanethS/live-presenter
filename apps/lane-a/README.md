@@ -24,3 +24,9 @@ pnpm --filter @live-presenter/lane-a dev
 "Plantillas" in the HUD changes the look of the stage. The choice is remembered in that browser.
 
 Expand "Ensayo" to play simulated voice events. To use a real Lane B, set `VITE_LANE_B_URL` to its WebSocket address.
+
+## UI kit
+
+Open [the local UI kit](http://localhost:5173/ui-kit/) with the dev server running. Try step navigation, voice states, template selection and form validation without starting a session. These examples use local state only.
+
+Use `src/tokens.css` for the palette and fonts, `src/controls.css` for private controls and panels, and `src/hud/Icon.tsx` for decorative icons alongside text labels. Keep projector styles in `src/stage/stage.css`.
