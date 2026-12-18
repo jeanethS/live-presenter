@@ -98,14 +98,17 @@ describe("Proposal", () => {
   it("has a stable empty state", () => {
     setup();
     expect(screen.getByText("Sin sugerencias")).toBeTruthy();
+    expect(btn(/Siguiente/).classList.contains("primary")).toBe(true);
     expect(screen.queryByRole("button", { name: /Confirmar/ })).toBeNull();
   });
 
   it("describes a jump, previews step 0 and shows the percentage", () => {
     const a = setup({ proposal: proposal() });
-    expect(screen.getByText("Ir a Métricas de diseño")).toBeTruthy();
+    expect(screen.getByText("Cambiar de escena")).toBeTruthy();
+    expect(btn(/Siguiente/).classList.contains("primary")).toBe(false);
+    expect(btn(/Confirmar/).classList.contains("primary")).toBe(true);
     expect(screen.getByTestId("step-preview").textContent).toBe(manifest.nodes.find((n) => n.topic_id === "node_metrics")!.steps[0]!.step_id);
-    expect(screen.getByText("82%")).toBeTruthy();
+    expect(screen.getByText("Confianza de la sugerencia 82%")).toBeTruthy();
     fireEvent.click(btn(/Confirmar/));
     expect(a.acceptProposal).toHaveBeenCalledWith("p1");
     fireEvent.click(btn(/Cancelar/));
@@ -114,7 +117,8 @@ describe("Proposal", () => {
 
   it("describes a card and a reveal; hides a null confidence", () => {
     setup({ proposal: proposal({ intent: { type: "show_qa", qaId: "qa_latency" }, confidence: null }) });
-    expect(screen.getByText("Mostrar Latencia en vivo")).toBeTruthy();
+    expect(screen.getByText("Mostrar tarjeta")).toBeTruthy();
+    expect(screen.getByTestId("card-preview").textContent).toBe("qa_latency");
     expect(screen.queryByText(/%/)).toBeNull();
     cleanup();
     setup({ proposal: proposal({ intent: { type: "reveal", nodeId: "node_arch", stepIndex: 1 } }) });

@@ -5,31 +5,31 @@
 .approval:has(aside) { display: grid; grid-template-columns: minmax(260px, 29%) minmax(0, 1fr); gap: 5%; }
 .approval aside { position: sticky; top: 2rem; align-self: start; max-height: calc(100dvh - 4rem); overflow: auto; padding: 4px; }
 .approval h1 { margin: 2rem 0 1rem; font-size: clamp(1.85rem, 2.6vw, 2.5rem); line-height: 1.09; letter-spacing: -.05em; text-wrap: balance; }
+.approval :is(h1, h2, .brand) { font-weight: 600; }
 .approval aside p, .approval nav a { color: var(--hud-muted); }
 .approval a { color: var(--hud-accent); text-decoration: none; }
 .approval nav { display: grid; margin: 2rem 0; counter-reset: scene; }
 .approval nav a { padding: .75rem 0; border-bottom: 1px solid var(--hud-line); }
-.approval nav a::before { counter-increment: scene; content: counter(scene, decimal-leading-zero); margin-right: 1rem; font: 13px var(--mono); color: var(--hud-accent); }
+.approval nav a::before { counter-increment: scene; content: counter(scene, decimal-leading-zero); margin-right: 1rem; font: var(--caption) var(--mono); color: var(--hud-muted); }
 .approval a:hover { color: white; text-decoration: underline; }
 .approval section, .approval footer {
   margin-bottom: 24px; padding: clamp(16px, 2vw, 32px);
 }
 .approval h2 { margin: 0 0 1.25rem; font-size: 1.5rem; letter-spacing: -.03em; scroll-margin-top: 3rem; }
-.approval-preview { background: #f4f4fa; color: var(--stage-ink); font-size: .925rem; padding: 1.25rem; border-radius: 10px; }
+.approval-preview { background: #f4f4fa; color: var(--stage-ink); font-size: var(--body); padding: 1.25rem; border-radius: 10px; }
 .approval-preview:has(header) {
-  padding: 8% 6%; color: white; background: radial-gradient(ellipse at 100% 110%, #735ce5, transparent 67%), #101533;
+  padding: clamp(20px, 3vw, 40px); color: var(--hud-ink); background: var(--hud-bg);
 }
-.approval .approval-preview .subtitle { color: #dedbf8; }
-.approval-preview .title { letter-spacing: -.04em; }
-.approval-step-id { color: var(--hud-muted); font-size: 0.8rem; margin: 1rem 0 .4rem; font-family: var(--mono); }
+.approval .approval-preview .subtitle { color: var(--hud-muted); }
+.approval-preview .title { letter-spacing: -.025em; }
+.approval-step-id { color: var(--hud-muted); font: var(--caption) var(--mono); margin: 0 0 8px; }
 .approval label { display: block; margin: 0 0 .5rem; }
 .approval input { width: 100%; }
 .approval button { margin-top: var(--gap); }
 .approval section:has(:target), .approval footer:target { border-color: var(--hud-accent); }
 .approval nav a:hover { background: var(--hud-surface); text-decoration: none; }
-.approval-step-id { text-transform: uppercase; letter-spacing: .09em; }
 .approval .approval-preview:has(.metric, .chart-rows, pre) { background: transparent; padding: 0; }
-.approval .approval-preview :is(.metric, .chart-rows, pre) { padding: 1.3rem; border-radius: var(--corner); border: 0; }
+.approval .approval-preview :is(.metric, .chart-rows, pre) { padding: 20px; border-radius: var(--corner); border: 0; }
 .approval .approval-preview { --stage-accent: #5234a8; }
 .approval section > div { margin-top: 1.5rem; }
 .approval nav a { display: flex; align-items: center; min-height: var(--target); }
