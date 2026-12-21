@@ -62,8 +62,13 @@ describe("ApprovalGate", () => {
   it("requires a name", async () => {
     render(ui());
     await screen.findByRole("form", { name: "Revisión del contenido" });
+    const input = screen.getByLabelText("Nombre de quien aprueba");
+    expect(input.getAttribute("name")).toBe("approver");
     fireEvent.click(screen.getByRole("button", { name: "Aprobar y empezar" }));
     expect(screen.getByText("Escribe tu nombre para aprobar.")).toBeTruthy();
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(input.getAttribute("aria-describedby")).toBe("approver-error");
+    expect(document.activeElement).toBe(input);
     expect(loadApproval("demo-pitch-5min")).toBeNull();
   });
 

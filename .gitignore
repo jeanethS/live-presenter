@@ -32,6 +32,7 @@ venv/
 .dev-ai-toolkit/
 .agents/skills/*
 !.agents/skills/live-presenter/
+!.agents/skills/live-presenter-hud/
 
 # Editors and OS
 .DS_Store

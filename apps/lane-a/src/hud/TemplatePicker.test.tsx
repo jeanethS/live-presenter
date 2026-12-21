@@ -27,6 +27,8 @@ describe("TemplatePicker", () => {
     expect(options).toHaveLength(14);
     expect(screen.getByRole("button", { pressed: true }).textContent).toContain("Picnic");
     expect(document.querySelectorAll("img[src]")).toHaveLength(15);
+    expect(document.querySelector("img[src]")?.getAttribute("loading")).toBe("lazy");
+    expect(document.querySelector("img[src]")?.getAttribute("decoding")).toBe("async");
   });
 
   it("marks the first template when nothing was chosen", () => {

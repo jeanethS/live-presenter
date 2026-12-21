@@ -7,6 +7,9 @@ import { ApprovalGate } from "../inventory/ApprovalGate";
 import { openLaneBLink, type LaneBLink } from "../live/link";
 import { scenarios } from "../live/simulator";
 import { manifest, whitelist } from "../manifest";
+import "@fontsource-variable/manrope/wght.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/600.css";
 import "../tokens.css";
 import { createHudController, type HudController } from "./hud-controller";
 

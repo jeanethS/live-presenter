@@ -25,7 +25,7 @@ export default function TemplatePicker({ current, choose, close }: { current: st
       <div className="template-grid">
         {templates.map((t) => (
           <button key={t.id} type="button" aria-pressed={t === selected} onClick={() => choose(t.id)}>
-            <img src={thumbs[`../templates/thumbs/${t.id}.jpg`]} alt="" width={320} height={180} />
+            <img src={thumbs[`../templates/thumbs/${t.id}.jpg`]} alt="" width={320} height={180} loading="lazy" decoding="async" />
             {t.name}
           </button>
         ))}

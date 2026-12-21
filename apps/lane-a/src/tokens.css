@@ -8,16 +8,26 @@
 
   --hud-bg: #111817;
   --hud-surface: #1b2523;
+  --hud-surface-hover: #243230;
   --hud-ink: #eaf0ee;
   --hud-muted: #a3b1ae;
   --hud-line: #34413e;
+  --hud-line-strong: #5f716d;
   --hud-accent: #ff9a76;
+  --hud-accent-hover: #ffb598;
+  --hud-ok: #86d9ad;
+  --hud-accent-soft: rgb(255 154 118 / 0.14);
+  --hud-accent-tint: rgb(255 154 118 / 0.08);
+  --hud-scrim: rgb(0 0 0 / 0.65);
+  --hud-proposal-height: 260px;
 
   --font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --hud-font: "Manrope Variable", "Manrope", "IBM Plex Sans", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --hud-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font); }
 body[data-window="stage"] { background: var(--stage-bg); color: var(--stage-ink); overflow: hidden; }
-body[data-window="hud"] { background: var(--hud-bg); color: var(--hud-ink); }
+body[data-window="hud"] { background: var(--hud-bg); color: var(--hud-ink); color-scheme: dark; font-family: var(--hud-font); }

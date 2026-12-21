@@ -6,7 +6,10 @@
 .approval-step-id { color: var(--hud-muted); font-size: 0.8rem; margin: 0 0 0.25rem; }
 .approval label { display: block; margin: 1.5rem 0 0.25rem; }
 .approval input { font: inherit; padding: 0.5rem; width: 20rem; max-width: 100%; background: var(--hud-surface); color: var(--hud-ink); border: 1px solid var(--hud-muted); border-radius: 0.25rem; }
-.approval button { font: inherit; padding: 0.5rem 1rem; margin: 1rem 0.5rem 0 0; background: var(--hud-accent); color: #111817; border: 0; border-radius: 0.25rem; cursor: pointer; }
-.approval :is(input, button):focus-visible { outline: 3px solid var(--hud-ink); outline-offset: 2px; }
+.approval button { font: inherit; padding: 0.5rem 1rem; margin: 1rem 0.5rem 0 0; background: var(--hud-accent); color: var(--hud-bg); border: 0; border-radius: 0.25rem; cursor: pointer; touch-action: manipulation; transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out; }
+.approval button:hover { background: var(--hud-accent-hover); }
+.approval button:active { background: var(--hud-accent); }
+@media (prefers-reduced-motion: reduce) { .approval button { transition: none; } }
+.approval :is(input, button):focus-visible { outline: 2px solid var(--hud-accent); outline-offset: 2px; }
 .approval-error { color: var(--hud-accent); margin: 0.75rem 0 0; }
 .approval-note { border-left: 4px solid var(--hud-accent); padding-left: 0.75rem; }

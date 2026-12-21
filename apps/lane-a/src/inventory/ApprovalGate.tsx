@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Manifest } from "@live-presenter/contracts";
 import { checkInventory, loadApproval, saveApproval } from "./approval";
 import { QaCardContent, StepContent } from "./content";
@@ -16,6 +16,7 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
   const [state, setState] = useState<State>({ kind: "checking" });
   const [name, setName] = useState("");
   const [message, setMessage] = useState<{ text: string; alert: boolean } | null>(null);
+  const nameInput = useRef<HTMLInputElement>(null);
 
   const check = useCallback(async () => {
     setState({ kind: "checking" });
@@ -33,12 +34,18 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
   async function approve(e: FormEvent) {
     e.preventDefault();
     if (state.kind !== "review") return;
-    if (!name.trim()) return setMessage({ text: "Escribe tu nombre para aprobar.", alert: true });
+    if (!name.trim()) {
+      setMessage({ text: "Escribe tu nombre para aprobar.", alert: true });
+      nameInput.current?.focus();
+      return;
+    }
     const now = await checkInventory(manifest);
     if (!now.ok) return setState({ kind: "missing", assets: now.missingAssets });
     if (now.fingerprint !== state.fingerprint) {
       setState({ ...state, fingerprint: now.fingerprint });
-      return setMessage({ text: "Los archivos cambiaron mientras revisabas. Revisa de nuevo y aprueba otra vez.", alert: true });
+      setMessage({ text: "Los archivos cambiaron mientras revisabas. Revisa de nuevo y aprueba otra vez.", alert: true });
+      nameInput.current?.focus();
+      return;
     }
     try {
       saveApproval({ presentationId: id, approvedBy: name.trim(), approvedAt: new Date().toISOString(), fingerprint: now.fingerprint });
@@ -86,8 +93,22 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
           ))}
         </section>
         <label htmlFor="approver">Nombre de quien aprueba</label>
-        <input id="approver" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
-        {message && <p className="approval-error" role={message.alert ? "alert" : undefined}>{message.text}</p>}
+        <input
+          id="approver"
+          name="approver"
+          ref={nameInput}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          autoComplete="name"
+          aria-invalid={message?.alert && name.trim() === "" ? true : undefined}
+          aria-describedby={message ? "approver-error" : undefined}
+          required
+        />
+        {message && (
+          <p id="approver-error" className="approval-error" role={message.alert ? "alert" : undefined}>
+            {message.text}
+          </p>
+        )}
         <button type="submit">Aprobar y empezar</button>
       </form>
     </main>
