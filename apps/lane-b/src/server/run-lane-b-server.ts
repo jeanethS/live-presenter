@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import {
   AssemblyAiAsrProvider,
@@ -57,7 +58,7 @@ async function main(): Promise<void> {
   const manifestPath =
     process.env.MANIFEST_PATH !== undefined
       ? resolve(process.env.MANIFEST_PATH)
-      : resolve(new URL("../../../../examples/manifest.example.json", import.meta.url).pathname);
+      : resolve(fileURLToPath(new URL("../../../../examples/manifest.example.json", import.meta.url)));
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest;
   const host = process.env.LANE_B_HOST ?? "127.0.0.1";
   const port = Number(process.env.LANE_B_PORT ?? "8787");

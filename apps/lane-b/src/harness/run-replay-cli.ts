@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import {
   AssemblyAiAsrProvider,
@@ -54,7 +55,7 @@ function parseArgs(argv: readonly string[]): CliArgs {
   const args: CliArgs = {
     provider: "simulated",
     wavPaths: [],
-    manifestPath: resolve(new URL("../../../../examples/manifest.example.json", import.meta.url).pathname),
+    manifestPath: resolve(fileURLToPath(new URL("../../../../examples/manifest.example.json", import.meta.url))),
     role: "mic_presenter",
     languageHint: "auto",
     pacing: DEFAULT_REPLAY_PACING,

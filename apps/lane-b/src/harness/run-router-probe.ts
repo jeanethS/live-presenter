@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { basename, relative, resolve } from "node:path";
+import { basename, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { createWhitelist, type Manifest } from "@live-presenter/contracts";
@@ -227,7 +227,8 @@ export async function runRouterProbe(options: RouterProbeOptions = {}): Promise<
     const evidence: RouterProbeEvidence = {
       probe_kind: "local-loopback-fixture",
       generated_at: new Date().toISOString(),
-      manifest: relative(REPO_ROOT, manifestPath) || basename(manifestPath),
+      manifest:
+        relative(REPO_ROOT, manifestPath).split(sep).join("/") || basename(manifestPath),
       environment_probe: {
         provider_from_process_env_before_local_config: baselineProviderState,
         provider_from_process_env_with_local_config: "defined",
