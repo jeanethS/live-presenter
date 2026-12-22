@@ -289,6 +289,16 @@ Per maintainer clarification (2026-12-16), the **minimal viable MVP** does not r
 3. Optional external local `faster-whisper` GPU worker behind `WhisperWindowTranscriber`, with real latency measurement before claiming benchmarks.
 4. Google Gemini live evaluation and Google Cloud STT V2 real gRPC transport; the explicit adapters/routes remain available for later evaluation, not MVP blockers.
 
+### Local engine E2E run (2026-12-21, local-only)
+
+A local harness drove the real `createLaneBWsServer` through `/ws/session` PCM16 audio frames (not the HUD local simulator) on the Windows test node (i5-3475S, 4 cores, 16 GB, no GPU):
+
+- **Scripted ASR (pass):** 7 utterances via `SimulatedAsrProvider`; verified `HOLD` on a negated phrase, private `ANTICIPATING` preloads for `node_metrics` and `REVEAL_STEP` (partial + final frames), HUD `ACTIVE_STATE_SYNC`/`/trace` order, two `UNDO_LAST_TRANSITION`s, 9 s blacklist `HOLD` at 3.44 s and recovery at 13.8 s. Permanent regression test: [`apps/lane-b/test/engine-ws-audio.test.ts`](../apps/lane-b/test/engine-ws-audio.test.ts).
+- **Local Whisper smoke (pass, 2 phrases):** `faster-whisper` tiny int8 CPU worker + reconstructed VAD windows; real Spanish TTS «Aún no veamos los números.» → `HOLD`; «Veamos los números.» → `ANTICIPATING node_metrics` 90% → accept → `GOTO_NODE`. Measured local only: ~1.6 s worker transcription per 1.2–1.5 s voiced phrase, 3.25 s audio start → HUD suggestion.
+- **Finding — `/ws/session` VAD forwarding blocks reliable real ASR:** `AudioAsrPipeline` forwards only voiced overlapping VAD windows (320 ms every 160 ms) to the ASR provider; `VadSegmenter` drops unvoiced/low-energy frames and `AssemblyAiAsrProvider`/`DeepgramAsrProvider` forward each window as raw PCM. Full WAV vs VAD-gated segment with the same worker/prompt changed «Siguiente punto.» into «siguiente mundo.» (tiny) / «Siguiente Rundo.» (base), «Volver atrás.» into «Volvera atrás.» / «Volver a raz.» and «Pasemos a la arquitectura.» into «Hacemos a la arquitectura.» / «Pasemos a la altura.». `LocalWhisperAsrProvider` also has its own VAD and expects raw chunks, so `/ws/session` double-VADs it; `/ws/asr-proxy` is raw but does not feed the engine. Follow-up: forward sequential raw PCM to streaming/local ASR on `/ws/session` (provider owns segmentation) and keep VAD for `LISTENING`/HUD pulse.
+
+Evidence and tools: [`apps/lane-b/evidence/2026-12-21-engine-e2e-local.md`](../apps/lane-b/evidence/2026-12-21-engine-e2e-local.md), [`apps/lane-b/tools/engine-e2e/`](../apps/lane-b/tools/engine-e2e/README.md). No cloud provider was called and no provider benchmark is claimed.
+
 ## Remaining integration for the minimal viable MVP
 
 The MVP still needs the end-to-end product integration, independent of paid provider evaluation:

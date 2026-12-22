@@ -1,0 +1,2394 @@
+{
+  "scope": "engine-e2e-scripted-asr",
+  "generated_at": "2026-12-21T23:16:15Z",
+  "hud_url": "http://localhost:5174/hud/",
+  "lane_b_url": "ws://127.0.0.1:8788/ws/session",
+  "console": [
+    "STAGE [warning] [.WebGL-0x33f400627200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "STAGE [warning] [.WebGL-0x33f400627200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "STAGE [warning] [.WebGL-0x33f400627200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "STAGE [warning] [.WebGL-0x33f400627200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "steps": [
+    {
+      "tag": "approved",
+      "time": 1797894893.167,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "Sin transcripción todavía",
+      "transcript_paragraphs": [
+        {
+          "text": "Sin transcripción todavía",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nLive Presenter"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nPropuesta de valor"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño",
+          "state": null,
+          "current": null
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Live Presenter",
+      "trace": [],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [],
+      "hud_sent_tail": [
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892189,\"active_node_id\":\"node_intro\",\"active_step_index\":1,\"pinned\":false}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892189,\"nodeId\":\"node_intro\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":null}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\nSin transcripción todavía\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    },
+    {
+      "tag": "hold-negated",
+      "time": 1797894895.505,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "aún no veamos los números",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nLive Presenter"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nPropuesta de valor"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño",
+          "state": null,
+          "current": null
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Live Presenter",
+      "trace": [],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894894.685,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.722,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.777,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.777,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.779,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.786,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.805,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.825,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.845,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.865,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.884,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.904,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.925,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.945,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.964,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.984,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894894.989,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_001",
+          "text": "aún no veamos los números",
+          "is_final": true,
+          "active_phrases": null
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892189,\"active_node_id\":\"node_intro\",\"active_step_index\":1,\"pinned\":false}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892189,\"nodeId\":\"node_intro\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":null}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    },
+    {
+      "tag": "suggest-metrics",
+      "time": 1797894896.274,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": "Ir a Métricas de diseño",
+      "confidence": "90%",
+      "transcript": "aún no veamos los números\n\nveamos los números",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nLive Presenter"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nPropuesta de valor"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nSUGERIDO",
+          "state": "Sugerido",
+          "current": null
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Live Presenter",
+      "trace": [],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894895.623,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894895.643,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_002",
+          "text": "veamos",
+          "is_final": false,
+          "active_phrases": null
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_002",
+          "text": "veamos los números",
+          "is_final": true,
+          "active_phrases": [
+            "veamos los números"
+          ]
+        },
+        {
+          "t": 1797894896.195,
+          "type": "ANTICIPATING",
+          "candidate_node_id": "node_metrics",
+          "candidate_step_index": null,
+          "confidence": 0.9
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892189,\"active_node_id\":\"node_intro\",\"active_step_index\":1,\"pinned\":false}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892189,\"nodeId\":\"node_intro\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":null}",
+      "hud_text": "PANEL DEL PONENTE\nEscuchando\nVoz conectada\n\nNueva sugerencia: Ir a Métricas de diseño, 90%.\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nIr a Métricas de diseño\n\nMétricas de diseño\n\nObjetivos, no benchmarks medidos\n\n90%\n\nConfirmar\nEnter\nCancelar\nEsc\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nSUGERIDO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido",
+      "audio_started": 1797894895.614,
+      "audio_to_suggestion_ms": 659.6
+    },
+    {
+      "tag": "accepted-metrics",
+      "time": 1797894915.081,
+      "hud_now": "Ahora: Métricas de diseño",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "aún no veamos los números\n\nveamos los números",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nMétricas de diseño"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nCiclo VAD -> ASR -> router"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nGeneración en vivo"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Métricas de diseño",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894895.623,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894895.643,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_002",
+          "text": "veamos",
+          "is_final": false,
+          "active_phrases": null
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894896.195,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_002",
+          "text": "veamos los números",
+          "is_final": true,
+          "active_phrases": [
+            "veamos los números"
+          ]
+        },
+        {
+          "t": 1797894896.195,
+          "type": "ANTICIPATING",
+          "candidate_node_id": "node_metrics",
+          "candidate_step_index": null,
+          "confidence": 0.9
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892189,\"active_node_id\":\"node_intro\",\"active_step_index\":1,\"pinned\":false}",
+        "{\"type\":\"GOTO_NODE\",\"target_id\":\"node_metrics\",\"transition_ms\":450}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892190,\"active_node_id\":\"node_metrics\",\"active_step_index\":1,\"pinned\":false}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892190,\"nodeId\":\"node_metrics\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":null}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nNueva sugerencia: Ir a Métricas de diseño, 90%.\n\nAhora: Métricas de diseño\nACTUAL\nMétricas de diseño\nPENDIENTE\nCiclo VAD -> ASR -> router\nPENDIENTE\nGeneración en vivo\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nACTIVO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido",
+      "audio_to_suggestion_ms": 659.6
+    },
+    {
+      "tag": "suggest-step",
+      "time": 1797894923.75,
+      "hud_now": "Ahora: Métricas de diseño",
+      "proposal": "Revelar Ciclo VAD -> ASR -> router",
+      "confidence": "90%",
+      "transcript": "aún no veamos los números\n\nveamos los números\n\nsiguiente punto",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "siguiente punto",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nMétricas de diseño"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nCiclo VAD -> ASR -> router"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nGeneración en vivo"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Métricas de diseño",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894923.204,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.402,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.451,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.451,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.471,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.639,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.639,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_003",
+          "text": "siguiente punto",
+          "is_final": true,
+          "active_phrases": [
+            "siguiente punto"
+          ]
+        },
+        {
+          "t": 1797894923.639,
+          "type": "ANTICIPATING",
+          "candidate_node_id": "node_metrics",
+          "candidate_step_index": 1,
+          "confidence": 0.9
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"GOTO_NODE\",\"target_id\":\"node_metrics\",\"transition_ms\":450}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892190,\"active_node_id\":\"node_metrics\",\"active_step_index\":1,\"pinned\":false}",
+        "{\"type\":\"ping\"}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892190,\"nodeId\":\"node_metrics\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":null}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nNueva sugerencia: Revelar Ciclo VAD -> ASR -> router, 90%.\n\nAhora: Métricas de diseño\nACTUAL\nMétricas de diseño\nPENDIENTE\nCiclo VAD -> ASR -> router\nPENDIENTE\nGeneración en vivo\nSiguiente\n→\nSUGERENCIA\n\nRevelar Ciclo VAD -> ASR -> router\n\nCiclo VAD -> ASR -> router\n\n500–700 ms\n\nLatencia percibida < 100 ms mediante las fases LISTENING / ANTICIPATING / TRANSITIONING\n\n90%\n\nConfirmar\nEnter\nCancelar\nEsc\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nACTIVO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido",
+      "audio_started": 1797894923.154,
+      "audio_to_suggestion_ms": 596.1
+    },
+    {
+      "tag": "accepted-step",
+      "time": 1797894928.666,
+      "hud_now": "Ahora: Métricas de diseño",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "aún no veamos los números\n\nveamos los números\n\nsiguiente punto",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "siguiente punto",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Mostrado",
+          "text": "MOSTRADO\nMétricas de diseño"
+        },
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nCiclo VAD -> ASR -> router"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nGeneración en vivo"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Métricas de diseño",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        },
+        {
+          "type": "REVEAL_STEP",
+          "target_id": "node_metrics",
+          "step_index": 1,
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894923.204,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.398,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.402,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.451,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.451,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.471,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.639,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894923.639,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_003",
+          "text": "siguiente punto",
+          "is_final": true,
+          "active_phrases": [
+            "siguiente punto"
+          ]
+        },
+        {
+          "t": 1797894923.639,
+          "type": "ANTICIPATING",
+          "candidate_node_id": "node_metrics",
+          "candidate_step_index": 1,
+          "confidence": 0.9
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"ping\"}",
+        "{\"type\":\"REVEAL_STEP\",\"target_id\":\"node_metrics\",\"step_index\":1,\"transition_ms\":450}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892191,\"active_node_id\":\"node_metrics\",\"active_step_index\":2,\"pinned\":false}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892191,\"nodeId\":\"node_metrics\",\"stepIndex\":1,\"qaId\":null,\"pinned\":false,\"undoNodeId\":null}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nNueva sugerencia: Revelar Ciclo VAD -> ASR -> router, 90%.\n\nAhora: Métricas de diseño\nMOSTRADO\nMétricas de diseño\nACTUAL\nCiclo VAD -> ASR -> router\nPENDIENTE\nGeneración en vivo\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nACTIVO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    },
+    {
+      "tag": "undo-step",
+      "time": 1797894934.931,
+      "hud_now": "Ahora: Métricas de diseño",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "aún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "siguiente punto",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nMétricas de diseño"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nCiclo VAD -> ASR -> router"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nGeneración en vivo"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Métricas de diseño",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        },
+        {
+          "type": "REVEAL_STEP",
+          "target_id": "node_metrics",
+          "step_index": 1,
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894933.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894934.01,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894934.01,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_004",
+          "text": "volver atrás",
+          "is_final": true,
+          "active_phrases": null
+        },
+        {
+          "t": 1797894934.01,
+          "type": "UNDO_LAST_TRANSITION",
+          "target_id": "node_metrics"
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"REVEAL_STEP\",\"target_id\":\"node_metrics\",\"step_index\":1,\"transition_ms\":450}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892191,\"active_node_id\":\"node_metrics\",\"active_step_index\":2,\"pinned\":false}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892192,\"active_node_id\":\"node_metrics\",\"active_step_index\":1,\"pinned\":false}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892192,\"nodeId\":\"node_metrics\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":null}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nTransición deshecha. Ahora: Métricas de diseño.\n\nAhora: Métricas de diseño\nACTUAL\nMétricas de diseño\nPENDIENTE\nCiclo VAD -> ASR -> router\nPENDIENTE\nGeneración en vivo\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nACTIVO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    },
+    {
+      "tag": "undo-node",
+      "time": 1797894940.044,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "aún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nvolver atrás",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "siguiente punto",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nLive Presenter"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nPropuesta de valor"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nDESHECHO",
+          "state": "Deshecho",
+          "current": null
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Live Presenter",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        },
+        {
+          "type": "REVEAL_STEP",
+          "target_id": "node_metrics",
+          "step_index": 1,
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894939.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894939.428,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_005",
+          "text": "volver atrás",
+          "is_final": true,
+          "active_phrases": null
+        },
+        {
+          "t": 1797894939.428,
+          "type": "UNDO_LAST_TRANSITION",
+          "target_id": "node_metrics"
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892191,\"active_node_id\":\"node_metrics\",\"active_step_index\":2,\"pinned\":false}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892192,\"active_node_id\":\"node_metrics\",\"active_step_index\":1,\"pinned\":false}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892193,\"active_node_id\":\"node_intro\",\"active_step_index\":1,\"pinned\":false,\"undo_node_id\":\"node_metrics\"}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892193,\"nodeId\":\"node_intro\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":\"node_metrics\"}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nTransición deshecha. Ahora: Live Presenter.\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nDESHECHO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nvolver atrás\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    },
+    {
+      "tag": "blacklist-hold",
+      "time": 1797894943.214,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "aún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nvolver atrás\n\nveamos los números",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "siguiente punto",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nLive Presenter"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nPropuesta de valor"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nDESHECHO",
+          "state": "Deshecho",
+          "current": null
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Live Presenter",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        },
+        {
+          "type": "REVEAL_STEP",
+          "target_id": "node_metrics",
+          "step_index": 1,
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.521,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.522,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.522,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.522,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.522,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894942.522,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_006",
+          "text": "veamos los números",
+          "is_final": true,
+          "active_phrases": null
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892191,\"active_node_id\":\"node_metrics\",\"active_step_index\":2,\"pinned\":false}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892192,\"active_node_id\":\"node_metrics\",\"active_step_index\":1,\"pinned\":false}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892193,\"active_node_id\":\"node_intro\",\"active_step_index\":1,\"pinned\":false,\"undo_node_id\":\"node_metrics\"}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892193,\"nodeId\":\"node_intro\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":\"node_metrics\"}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nTransición deshecha. Ahora: Live Presenter.\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nDESHECHO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nvolver atrás\n\nveamos los números\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido",
+      "since_blacklist_ms": 3440.8
+    },
+    {
+      "tag": "suggest-after-blacklist",
+      "time": 1797894953.577,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": "Ir a Métricas de diseño",
+      "confidence": "90%",
+      "transcript": "aún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nvolver atrás\n\nveamos los números\n\nveamos los números",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "siguiente punto",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nLive Presenter"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nPropuesta de valor"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nSUGERIDO",
+          "state": "Sugerido",
+          "current": null
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Live Presenter",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        },
+        {
+          "type": "REVEAL_STEP",
+          "target_id": "node_metrics",
+          "step_index": 1,
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894950.518,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.199,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.199,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.199,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_007",
+          "text": "veamos los números",
+          "is_final": true,
+          "active_phrases": [
+            "veamos los números"
+          ]
+        },
+        {
+          "t": 1797894951.199,
+          "type": "ANTICIPATING",
+          "candidate_node_id": "node_metrics",
+          "candidate_step_index": null,
+          "confidence": 0.9
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892192,\"active_node_id\":\"node_metrics\",\"active_step_index\":1,\"pinned\":false}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892193,\"active_node_id\":\"node_intro\",\"active_step_index\":1,\"pinned\":false,\"undo_node_id\":\"node_metrics\"}",
+        "{\"type\":\"ping\"}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892193,\"nodeId\":\"node_intro\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":\"node_metrics\"}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nNueva sugerencia: Ir a Métricas de diseño, 90%.\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nIr a Métricas de diseño\n\nMétricas de diseño\n\nObjetivos, no benchmarks medidos\n\n90%\n\nConfirmar\nEnter\nCancelar\nEsc\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nSUGERIDO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nvolver atrás\n\nveamos los números\n\nveamos los números\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido",
+      "since_blacklist_ms": 13803.6
+    },
+    {
+      "tag": "accepted-after-blacklist",
+      "time": 1797894967.322,
+      "hud_now": "Ahora: Métricas de diseño",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "aún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nvolver atrás\n\nveamos los números\n\nveamos los números",
+      "transcript_paragraphs": [
+        {
+          "text": "aún no veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "siguiente punto",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        },
+        {
+          "text": "volver atrás",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        },
+        {
+          "text": "veamos los números",
+          "partial": null
+        }
+      ],
+      "steps": [
+        {
+          "state": "Actual",
+          "text": "ACTUAL\nMétricas de diseño"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nCiclo VAD -> ASR -> router"
+        },
+        {
+          "state": "Pendiente",
+          "text": "PENDIENTE\nGeneración en vivo"
+        }
+      ],
+      "map_nodes": [
+        {
+          "text": "1\nLive Presenter",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "2\nEl problema",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "3\nArquitectura en dos tiempos",
+          "state": null,
+          "current": null
+        },
+        {
+          "text": "4\nMétricas de diseño\nACTIVO",
+          "state": "Activo",
+          "current": "true"
+        }
+      ],
+      "link": "Voz conectada",
+      "stage_active": "Métricas de diseño",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        },
+        {
+          "type": "REVEAL_STEP",
+          "target_id": "node_metrics",
+          "step_index": 1,
+          "transition_ms": 450
+        },
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797894950.518,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.198,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.199,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.199,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797894951.199,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "seg_007",
+          "text": "veamos los números",
+          "is_final": true,
+          "active_phrases": [
+            "veamos los números"
+          ]
+        },
+        {
+          "t": 1797894951.199,
+          "type": "ANTICIPATING",
+          "candidate_node_id": "node_metrics",
+          "candidate_step_index": null,
+          "confidence": 0.9
+        }
+      ],
+      "hud_sent_tail": [
+        "{\"type\":\"ping\"}",
+        "{\"type\":\"GOTO_NODE\",\"target_id\":\"node_metrics\",\"transition_ms\":450}",
+        "{\"type\":\"ACTIVE_STATE_SYNC\",\"state_version\":1797894892194,\"active_node_id\":\"node_metrics\",\"active_step_index\":1,\"pinned\":false}"
+      ],
+      "session_view": "{\"stateVersion\":1797894892194,\"nodeId\":\"node_metrics\",\"stepIndex\":0,\"qaId\":null,\"pinned\":false,\"undoNodeId\":null}",
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nNueva sugerencia: Ir a Métricas de diseño, 90%.\n\nAhora: Métricas de diseño\nACTUAL\nMétricas de diseño\nPENDIENTE\nCiclo VAD -> ASR -> router\nPENDIENTE\nGeneración en vivo\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nACTIVO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\naún no veamos los números\n\nveamos los números\n\nsiguiente punto\n\nvolver atrás\n\nvolver atrás\n\nveamos los números\n\nveamos los números\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    }
+  ],
+  "ws_events": [
+    {
+      "t": 1797894894.685,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.722,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.777,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.777,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.779,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.786,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.805,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.825,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.845,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.865,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.884,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.904,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.925,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.945,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.964,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.984,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894894.989,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "seg_001",
+      "text": "aún no veamos los números",
+      "is_final": true,
+      "active_phrases": null
+    },
+    {
+      "t": 1797894895.623,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894895.643,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "seg_002",
+      "text": "veamos",
+      "is_final": false,
+      "active_phrases": null
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894896.195,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "seg_002",
+      "text": "veamos los números",
+      "is_final": true,
+      "active_phrases": [
+        "veamos los números"
+      ]
+    },
+    {
+      "t": 1797894896.195,
+      "type": "ANTICIPATING",
+      "candidate_node_id": "node_metrics",
+      "candidate_step_index": null,
+      "confidence": 0.9
+    },
+    {
+      "t": 1797894923.204,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.398,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.402,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.451,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.451,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.471,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.639,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894923.639,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "seg_003",
+      "text": "siguiente punto",
+      "is_final": true,
+      "active_phrases": [
+        "siguiente punto"
+      ]
+    },
+    {
+      "t": 1797894923.639,
+      "type": "ANTICIPATING",
+      "candidate_node_id": "node_metrics",
+      "candidate_step_index": 1,
+      "confidence": 0.9
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894933.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894934.01,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894934.01,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "seg_004",
+      "text": "volver atrás",
+      "is_final": true,
+      "active_phrases": null
+    },
+    {
+      "t": 1797894934.01,
+      "type": "UNDO_LAST_TRANSITION",
+      "target_id": "node_metrics"
+    },
+    {
+      "t": 1797894939.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894939.428,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "seg_005",
+      "text": "volver atrás",
+      "is_final": true,
+      "active_phrases": null
+    },
+    {
+      "t": 1797894939.428,
+      "type": "UNDO_LAST_TRANSITION",
+      "target_id": "node_metrics"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.521,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.522,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.522,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.522,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.522,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894942.522,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "seg_006",
+      "text": "veamos los números",
+      "is_final": true,
+      "active_phrases": null
+    },
+    {
+      "t": 1797894950.518,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.198,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.199,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.199,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797894951.199,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "seg_007",
+      "text": "veamos los números",
+      "is_final": true,
+      "active_phrases": [
+        "veamos los números"
+      ]
+    },
+    {
+      "t": 1797894951.199,
+      "type": "ANTICIPATING",
+      "candidate_node_id": "node_metrics",
+      "candidate_step_index": null,
+      "confidence": 0.9
+    }
+  ]
+}

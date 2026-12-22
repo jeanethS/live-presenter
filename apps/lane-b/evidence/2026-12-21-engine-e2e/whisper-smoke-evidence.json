@@ -1,0 +1,2128 @@
+{
+  "scope": "engine-e2e-local-whisper-tiny-smoke",
+  "generated_at": "2026-12-21T23:31:42Z",
+  "model": "faster-whisper tiny (CTranslate2 int8, CPU 4 threads)",
+  "worker_warmup_ms": 1724.6,
+  "hud_url": "http://localhost:5174/hud/",
+  "lane_b_url": "ws://127.0.0.1:8788/ws/session",
+  "console": [],
+  "steps": [
+    {
+      "tag": "approved",
+      "time": 1797895889.185,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "Sin transcripción todavía",
+      "stage_active": "Live Presenter",
+      "trace": [],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [],
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\nSin transcripción todavía\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    },
+    {
+      "tag": "hold-negated",
+      "time": 1797895893.572,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "Aún no veamos los números.",
+      "stage_active": "Live Presenter",
+      "trace": [],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797895889.538,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.557,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.577,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.596,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.617,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.637,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.657,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.677,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.697,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.717,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.736,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.757,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.777,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.797,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.816,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.836,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.857,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.877,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.896,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.917,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.937,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.956,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.977,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895889.997,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.017,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.037,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.057,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.077,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.096,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.118,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.137,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.157,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.177,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.197,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.217,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.242,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.257,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.277,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.297,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.318,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.337,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.357,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.376,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.397,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.417,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.437,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.456,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.478,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.497,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.517,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.557,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.576,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.6,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.617,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.637,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.657,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.677,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.697,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.717,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.736,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.757,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.777,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.797,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.817,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.857,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.877,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.897,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.977,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895890.997,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895891.016,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895891.037,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895891.057,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895891.077,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895892.959,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "whisper_001",
+          "text": "Aún no veamos los números.",
+          "is_final": true
+        }
+      ],
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\nAún no veamos los números.\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    },
+    {
+      "tag": "suggest-metrics",
+      "time": 1797895896.904,
+      "hud_now": "Ahora: Live Presenter",
+      "proposal": "Ir a Métricas de diseño",
+      "confidence": "90%",
+      "transcript": "Aún no veamos los números.\n\nVeamos los números.",
+      "stage_active": "Live Presenter",
+      "trace": [],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797895893.82,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.84,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.86,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.88,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.9,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.92,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.94,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.96,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.98,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.001,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.02,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.04,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.06,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.08,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.1,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.12,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.14,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.16,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.18,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.2,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.22,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.24,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.26,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.28,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.3,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.32,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.34,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.36,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.38,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.4,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.42,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.44,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.46,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.48,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.5,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.52,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.54,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.56,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.58,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.6,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.62,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.64,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.66,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.68,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.7,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.72,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.74,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.76,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.78,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.82,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.84,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.86,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.88,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.92,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.94,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.96,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.98,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895895.0,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895895.02,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895895.04,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895896.869,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "whisper_002",
+          "text": "Veamos los números.",
+          "is_final": true,
+          "active_phrases": [
+            "veamos los números"
+          ]
+        },
+        {
+          "t": 1797895896.87,
+          "type": "ANTICIPATING",
+          "candidate_node_id": "node_metrics",
+          "confidence": 0.9
+        }
+      ],
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nNueva sugerencia: Ir a Métricas de diseño, 90%.\n\nAhora: Live Presenter\nACTUAL\nLive Presenter\nPENDIENTE\nPropuesta de valor\nSiguiente\n→\nSUGERENCIA\n\nIr a Métricas de diseño\n\nMétricas de diseño\n\nObjetivos, no benchmarks medidos\n\n90%\n\nConfirmar\nEnter\nCancelar\nEsc\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\nACTIVO\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nSUGERIDO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\nAún no veamos los números.\n\nVeamos los números.\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido",
+      "audio_started": 1797895893.619,
+      "audio_finished": 1797895895.98,
+      "audio_start_to_suggestion_ms": 3250.7,
+      "audio_end_to_suggestion_ms": 890.2
+    },
+    {
+      "tag": "accepted-metrics",
+      "time": 1797895897.96,
+      "hud_now": "Ahora: Métricas de diseño",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "Aún no veamos los números.\n\nVeamos los números.",
+      "stage_active": "Métricas de diseño",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797895893.82,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.84,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.86,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.88,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.9,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.92,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.94,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.96,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895893.98,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.001,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.02,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.04,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.06,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.08,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.1,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.12,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.14,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.16,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.18,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.2,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.22,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.24,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.26,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.28,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.3,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.32,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.34,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.36,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.38,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.4,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.42,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.44,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.46,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.48,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.5,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.52,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.54,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.56,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.58,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.6,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.62,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.64,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.66,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.68,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.7,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.72,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.74,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.76,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.78,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.82,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.84,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.86,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.88,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.92,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.94,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.96,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895894.98,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895895.0,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895895.02,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895895.04,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895896.869,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "whisper_002",
+          "text": "Veamos los números.",
+          "is_final": true,
+          "active_phrases": [
+            "veamos los números"
+          ]
+        },
+        {
+          "t": 1797895896.87,
+          "type": "ANTICIPATING",
+          "candidate_node_id": "node_metrics",
+          "confidence": 0.9
+        }
+      ],
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nNueva sugerencia: Ir a Métricas de diseño, 90%.\n\nAhora: Métricas de diseño\nACTUAL\nMétricas de diseño\nPENDIENTE\nCiclo VAD -> ASR -> router\nPENDIENTE\nGeneración en vivo\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nACTIVO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\nAún no veamos los números.\n\nVeamos los números.\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    },
+    {
+      "tag": "hold-negated-on-metrics",
+      "time": 1797895902.29,
+      "hud_now": "Ahora: Métricas de diseño",
+      "proposal": null,
+      "confidence": null,
+      "transcript": "Aún no veamos los números.\n\nVeamos los números.\n\nAún no veamos los números.",
+      "stage_active": "Métricas de diseño",
+      "trace": [
+        {
+          "type": "GOTO_NODE",
+          "target_id": "node_metrics",
+          "transition_ms": 450
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "presentationId": "demo-pitch-5min",
+        "asrState": "listening",
+        "safeHold": false
+      },
+      "ws_events": [
+        {
+          "t": 1797895898.327,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.347,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.367,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.387,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.407,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.447,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.467,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.488,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.507,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.527,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.547,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.568,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.587,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.607,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.627,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.648,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.668,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.687,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.707,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.727,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.749,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.767,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.787,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.808,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.827,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.847,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.867,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.887,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.907,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.927,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.947,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.967,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895898.988,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.007,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.028,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.047,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.068,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.088,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.108,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.128,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.148,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.167,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.187,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.207,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.228,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.247,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.267,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.289,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.308,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.328,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.347,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.367,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.388,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.407,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.427,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.448,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.468,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.487,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.507,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.527,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.548,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.567,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.587,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.607,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.647,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.667,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.687,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.747,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.767,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.787,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.808,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.828,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895899.847,
+          "type": "LISTENING"
+        },
+        {
+          "t": 1797895901.738,
+          "type": "TRANSCRIPT_UPDATE",
+          "segment_id": "whisper_003",
+          "text": "Aún no veamos los números.",
+          "is_final": true
+        }
+      ],
+      "hud_text": "PANEL DEL PONENTE\nEn silencio\nVoz conectada\n\nNueva sugerencia: Ir a Métricas de diseño, 90%.\n\nAhora: Métricas de diseño\nACTUAL\nMétricas de diseño\nPENDIENTE\nCiclo VAD -> ASR -> router\nPENDIENTE\nGeneración en vivo\nSiguiente\n→\nSUGERENCIA\n\nSin sugerencias\n\nDeshacer\nZ\nFijar nodo\nP\nMAPA\n1\nLive Presenter\n2\nEl problema\n3\nArquitectura en dos tiempos\n4\nMétricas de diseño\nACTIVO\nTARJETAS\nQ1\nLatencia en vivo\nQ2\nModo local y offline\nQ3\nZero Unseen Flows\nTRANSCRIPCIÓN\n\nAún no veamos los números.\n\nVeamos los números.\n\nAún no veamos los números.\n\nMODO\nCopiloto\nGuiado\n\nGuiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.\n\nENSAYO\nPlantillas\nVeamos los números\nSiguiente punto\nPregunta sobre la latencia\nVolver atrás\nFrase negada: no propone nada\nCandidato corregido"
+    }
+  ],
+  "whisper_provider_log": [
+    "[whisper-provider] window=5120 new-segment buffer=320ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=480ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=640ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=800ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=960ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=1120ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=1280ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=1440ms",
+    "[whisper-provider] window=5120 overlap=4800 appended=320 buffer=1460ms tail -> finalize",
+    "[whisper-provider] segment queued reason=tail windows=9 audio=1460ms",
+    "[whisper-provider] whisper_001 audio=1460ms transcribe=1604ms text=\"Aún no veamos los números.\"",
+    "[whisper-provider] window=5120 new-segment buffer=320ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=480ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=640ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=800ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=960ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=1120ms",
+    "[whisper-provider] window=5120 overlap=3840 appended=1280 buffer=1200ms tail -> finalize",
+    "[whisper-provider] segment queued reason=tail windows=7 audio=1200ms",
+    "[whisper-provider] whisper_002 audio=1200ms transcribe=1582ms text=\"Veamos los números.\"",
+    "[whisper-provider] window=5120 new-segment buffer=320ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=480ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=640ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=800ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=960ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=1120ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=1280ms",
+    "[whisper-provider] window=5120 overlap=2560 appended=2560 buffer=1440ms",
+    "[whisper-provider] window=5120 overlap=4480 appended=640 buffer=1480ms tail -> finalize",
+    "[whisper-provider] segment queued reason=tail windows=9 audio=1480ms",
+    "[whisper-provider] whisper_003 audio=1480ms transcribe=1643ms text=\"Aún no veamos los números.\""
+  ],
+  "ws_events": [
+    {
+      "t": 1797895889.538,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.557,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.577,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.596,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.617,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.637,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.657,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.677,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.697,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.717,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.736,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.757,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.777,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.797,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.816,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.836,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.857,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.877,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.896,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.917,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.937,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.956,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.977,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895889.997,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.017,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.037,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.057,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.077,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.096,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.118,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.137,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.157,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.177,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.197,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.217,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.242,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.257,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.277,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.297,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.318,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.337,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.357,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.376,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.397,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.417,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.437,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.456,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.478,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.497,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.517,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.557,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.576,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.6,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.617,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.637,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.657,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.677,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.697,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.717,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.736,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.757,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.777,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.797,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.817,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.857,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.877,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.897,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.977,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895890.997,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895891.016,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895891.037,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895891.057,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895891.077,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895892.959,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "whisper_001",
+      "text": "Aún no veamos los números.",
+      "is_final": true
+    },
+    {
+      "t": 1797895893.82,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895893.84,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895893.86,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895893.88,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895893.9,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895893.92,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895893.94,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895893.96,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895893.98,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.001,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.02,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.04,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.06,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.08,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.1,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.12,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.14,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.16,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.18,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.2,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.22,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.24,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.26,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.28,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.3,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.32,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.34,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.36,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.38,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.4,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.42,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.44,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.46,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.48,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.5,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.52,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.54,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.56,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.58,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.6,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.62,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.64,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.66,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.68,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.7,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.72,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.74,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.76,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.78,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.82,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.84,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.86,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.88,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.92,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.94,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.96,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895894.98,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895895.0,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895895.02,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895895.04,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895896.869,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "whisper_002",
+      "text": "Veamos los números.",
+      "is_final": true,
+      "active_phrases": [
+        "veamos los números"
+      ]
+    },
+    {
+      "t": 1797895896.87,
+      "type": "ANTICIPATING",
+      "candidate_node_id": "node_metrics",
+      "confidence": 0.9
+    },
+    {
+      "t": 1797895898.327,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.347,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.367,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.387,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.407,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.447,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.467,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.488,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.507,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.527,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.547,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.568,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.587,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.607,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.627,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.648,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.668,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.687,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.707,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.727,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.749,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.767,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.787,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.808,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.827,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.847,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.867,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.887,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.907,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.927,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.947,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.967,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895898.988,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.007,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.028,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.047,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.068,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.088,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.108,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.128,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.148,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.167,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.187,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.207,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.228,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.247,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.267,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.289,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.308,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.328,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.347,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.367,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.388,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.407,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.427,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.448,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.468,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.487,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.507,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.527,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.548,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.567,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.587,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.607,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.647,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.667,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.687,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.747,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.767,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.787,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.808,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.828,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895899.847,
+      "type": "LISTENING"
+    },
+    {
+      "t": 1797895901.738,
+      "type": "TRANSCRIPT_UPDATE",
+      "segment_id": "whisper_003",
+      "text": "Aún no veamos los números.",
+      "is_final": true
+    }
+  ]
+}

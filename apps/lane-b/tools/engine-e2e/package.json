@@ -1,0 +1,5 @@
+{
+  "name": "engine-e2e-tools",
+  "private": true,
+  "type": "module"
+}
