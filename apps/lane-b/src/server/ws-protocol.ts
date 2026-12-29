@@ -90,13 +90,28 @@ export function decodeClosePayload(payload: Uint8Array): { readonly code: number
   return { code, reason };
 }
 
+/** Invalid framing. `closeCode` is the RFC 6455 status to close the connection with. */
+export class WebSocketProtocolError extends Error {
+  readonly closeCode = 1002;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "WebSocketProtocolError";
+  }
+}
+
+const MAX_CONTROL_PAYLOAD_BYTES = 125;
+
 /**
- * Streaming RFC 6455 frame receiver handling fragmented TCP reads,
- * client/server masking, and max payload bounds.
+ * Streaming RFC 6455 receiver handling fragmented TCP reads, client/server
+ * masking and fragmented messages. `push` returns whole messages plus control
+ * frames, which may arrive between fragments. `maxPayloadBytes` bounds each
+ * frame and each reassembled message; exceeding it throws `RangeError`.
  */
 export class WebSocketFrameReceiver {
   private buffer: Uint8Array = new Uint8Array(0);
   private readonly maxPayloadBytes: number;
+  private fragments: { readonly opcode: number; readonly parts: Uint8Array[]; bytes: number } | undefined;
 
   constructor(maxPayloadBytes: number = DEFAULT_MAX_WS_PAYLOAD_BYTES) {
     this.maxPayloadBytes = maxPayloadBytes;
@@ -121,6 +136,12 @@ export class WebSocketFrameReceiver {
       const opcode = b0 & 0x0f;
       const masked = (b1 & 0x80) !== 0;
       let payloadLen = b1 & 0x7f;
+      if ((b0 & 0x70) !== 0) {
+        throw new WebSocketProtocolError("WebSocket extensions were not negotiated");
+      }
+      if (opcode >= WS_OPCODE_CLOSE && (!fin || payloadLen > MAX_CONTROL_PAYLOAD_BYTES)) {
+        throw new WebSocketProtocolError("WebSocket control frames must be short and unfragmented");
+      }
       let cursor = offset + 2;
 
       if (payloadLen === 126) {
@@ -170,10 +191,55 @@ export class WebSocketFrameReceiver {
       }
 
       offset = cursor + payloadLen;
-      frames.push({ opcode, payload, fin });
+      const message = this.assemble({ opcode, payload, fin });
+      if (message !== undefined) {
+        frames.push(message);
+      }
     }
 
     this.buffer = offset === 0 ? this.buffer : this.buffer.slice(offset);
     return frames;
+  }
+
+  /** Returns a complete message or control frame, or `undefined` while fragments are pending. */
+  private assemble(frame: DecodedWsFrame): DecodedWsFrame | undefined {
+    const { opcode, payload, fin } = frame;
+    if (opcode === WS_OPCODE_CLOSE || opcode === WS_OPCODE_PING || opcode === WS_OPCODE_PONG) {
+      return frame;
+    }
+    if (opcode === WS_OPCODE_TEXT || opcode === WS_OPCODE_BINARY) {
+      if (this.fragments !== undefined) {
+        throw new WebSocketProtocolError("New WebSocket message before the previous one finished");
+      }
+      if (fin) {
+        return frame;
+      }
+      this.fragments = { opcode, parts: [], bytes: 0 };
+    } else if (opcode !== WS_OPCODE_CONTINUATION) {
+      throw new WebSocketProtocolError(`Unknown WebSocket opcode ${opcode}`);
+    }
+
+    const pending = this.fragments;
+    if (pending === undefined) {
+      throw new WebSocketProtocolError("WebSocket continuation without a message");
+    }
+    if (pending.bytes + payload.byteLength > this.maxPayloadBytes) {
+      throw new RangeError(`WebSocket message exceeds maxPayloadBytes (${this.maxPayloadBytes})`);
+    }
+    if (payload.byteLength > 0) {
+      pending.parts.push(payload);
+      pending.bytes += payload.byteLength;
+    }
+    if (!fin) {
+      return undefined;
+    }
+    this.fragments = undefined;
+    const message = new Uint8Array(pending.bytes);
+    let offset = 0;
+    for (const part of pending.parts) {
+      message.set(part, offset);
+      offset += part.byteLength;
+    }
+    return { opcode: pending.opcode, payload: message, fin: true };
   }
 }

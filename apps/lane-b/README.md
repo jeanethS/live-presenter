@@ -51,6 +51,10 @@ request URLs, including WebSocket upgrades, get HTTP 400.
 | `/health` | HTTP `GET` | JSON health snapshot: `{ status, presentationId, asrState, safeHold }`. |
 | `/trace` | HTTP `GET` | Chronological JSON array of executed, whitelisted transition events (`R-SC-06`). |
 
+Both WebSocket endpoints accept fragmented messages up to the same size limit as
+whole ones. Invalid framing closes the client with code 1002, and an oversized
+message with 1009. Stopping the server closes every client with code 1001.
+
 ## Negation and undo
 
 - **Negation (`R-RT-06`):** a presenter phrase that is negated or postponed («aún
@@ -121,6 +125,12 @@ without double-VAD or overlap duplication. Set `QA_ASR_ENABLED=1` to also start
 an isolated `mic_qa` ASR provider on `/ws/session?role=mic_qa`. Its segment ids
 have their own prefix (for example `whisper_qa_001`), so Q&A text never
 overwrites presenter text.
+
+Each role on `/ws/session` has one audio source at a time. Audio from a second
+client with the same role is ignored and logged once, but that client keeps its
+connection because it may be a HUD with manual controls (`R-AU-07`). It can take
+over when the first client disconnects or sends no audio for 2 s. The client is
+not told, because contract `0.3.0` has no event for it.
 
 `GoogleCloudSttV2AsrProvider` is available behind its injectable stream
 transport and is not wired into the default server startup yet.
