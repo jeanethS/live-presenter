@@ -46,12 +46,14 @@ Embeddings score a phrase and its negation as very similar. Before emitting a no
 - `"hoy no vamos a entrar en métricas de costos"` must **not** trigger `node_metrics`.
 - `"a diferencia de la arquitectura anterior..."` must **not** jump to an old-architecture node.
 
+Lane B checks common Spanish and English cues in code before it calls the model. Irony and negation without such a cue still depend on the model.
+
 ### Cooldown and UNDO blacklist (`R-RT-05`, `R-RT-07`)
 
 | Mechanism | Duration | Behaviour |
 | --- | --- | --- |
 | Post-transition cooldown | 1,200 ms after a standard transition completes | New transition decisions are ignored |
-| UNDO blacklist | 8–10 s after `UNDO_LAST_TRANSITION` | `UNDO` returns immediately to the previous node; the reverted node ignores incoming candidates (even high-similarity embeddings) while the speaker clarifies |
+| UNDO blacklist | 8–10 s after `UNDO_LAST_TRANSITION` | `UNDO` returns immediately to the previous node; the reverted node ignores incoming candidates (even high-similarity embeddings) while the speaker clarifies. Undoing a step inside a node blocks nothing |
 
 `UNDO_LAST_TRANSITION` fires from key `Z` or `Backspace`, the prominent HUD button, or the voice phrase `"volver atrás"`.
 
