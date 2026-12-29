@@ -40,6 +40,6 @@ Source: proposal §5, §10, §11.3, plus issues detected while deriving the cont
 
 ## 4. Decision process
 
-- Architecture decisions live in [`adr/`](./adr/README.md). All current ADRs are **Proposed** because the source proposal is at idea/concept stage; accept an ADR once the MVP validates it or both lanes explicitly agree.
+- Architecture decisions live in [`adr/`](./adr/README.md). ADR-0008 is **Accepted** (2026-12-16). ADRs 0001–0007 are still **Proposed** because the source proposal is at idea/concept stage; accept an ADR once the MVP validates it or both lanes explicitly agree.
 - When a decision changes a contract, update schema + example + [`03-data-contracts.md`](./03-data-contracts.md) in the same commit (`R-SC-02`).
 - Log resolved items here (or remove them from §3 with a log line in the ADR/commit).

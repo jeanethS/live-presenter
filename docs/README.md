@@ -16,6 +16,6 @@ Structured specifications derived from the original proposal (`00-proposal-origi
 | [`09-competitive-review.md`](./09-competitive-review.md) | Competitor evidence, spec review and interruption rehearsal | §5–§11, vendor documentation |
 | [`10-ai-usage.md`](./10-ai-usage.md) | AI governance, pre-code audit findings and joint human decision ledger | §9.2.5, §11.1 |
 | [`11-audio-provider-evaluation.md`](./11-audio-provider-evaluation.md) | Audio/intelligence provider candidates, evaluation protocol and Lane B status | D5, `D-06` |
-| [`adr/`](./adr/README.md) | Architecture Decision Records (all currently Proposed) | — |
+| [`adr/`](./adr/README.md) | Architecture Decision Records (0001–0007 Proposed, 0008 Accepted) | — |
 
 Related directories: [`../rules/`](../rules/README.md) (normative invariants), [`../schemas/`](../schemas/README.md) (JSON Schemas), [`../examples/`](../examples/README.md) (reference payloads).
