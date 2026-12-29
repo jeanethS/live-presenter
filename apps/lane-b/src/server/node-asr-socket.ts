@@ -31,6 +31,7 @@ class NodeAsrWebSocket implements AsrSocket {
 
   private rawSocket: Duplex | undefined;
   private closed = false;
+  private readonly request: http.ClientRequest;
 
   constructor(urlString: string, options: AsrSocketConnectOptions) {
     const parsed = new URL(urlString);
@@ -63,7 +64,13 @@ class NodeAsrWebSocket implements AsrSocket {
 
     const req = isSecure ? https.request(requestOptions) : http.request(requestOptions);
 
+    this.request = req;
+
     req.on("upgrade", (res, socket, head) => {
+      if (this.closed) {
+        socket.destroy();
+        return;
+      }
       const accept = res.headers["sec-websocket-accept"];
       if (accept !== expectedAccept) {
         socket.destroy();
@@ -120,6 +127,10 @@ class NodeAsrWebSocket implements AsrSocket {
       socket.end();
     }
     this.emitClose(code, reason);
+    if (socket === undefined) {
+      // Still connecting: cancel the handshake instead of leaving it open.
+      this.request.destroy();
+    }
   }
 
   addEventListener(type: string, listener: SocketListener): void {
@@ -154,6 +165,9 @@ class NodeAsrWebSocket implements AsrSocket {
   }
 
   private emitErrorAndClose(reason: string): void {
+    if (this.closed) {
+      return;
+    }
     this.emit("error", { message: reason });
     this.emitClose(1006, reason);
   }
