@@ -32,7 +32,7 @@ export const LOCAL_ROUTER_PROBE_UTTERANCES: readonly LocalRouterProbeUtterance[]
   },
   {
     id: "ambiguous",
-    text: "tal vez veamos algo después",
+    text: "tal vez veamos algo",
     expectedKind: "HOLD",
     expectedReason: "AMBIGUOUS"
   }
@@ -53,7 +53,7 @@ const FIXTURE_RESPONSES = new Map<string, string>([
     JSON.stringify({ decision: "HOLD", reason: "NEGATED_OR_DEFERRED" })
   ],
   [
-    "tal vez veamos algo después",
+    "tal vez veamos algo",
     JSON.stringify({ decision: "HOLD", reason: "AMBIGUOUS" })
   ]
 ]);

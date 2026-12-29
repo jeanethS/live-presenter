@@ -29,7 +29,7 @@ TypeScript strict, `pnpm` only, zero runtime npm dependencies. Shared contract
 | `typecheck` | `pnpm --filter @live-presenter/lane-b typecheck` | Strict TypeScript check with `tsc --noEmit`. |
 | `test` | `pnpm --filter @live-presenter/lane-b test` | Deterministic `node:test` suite via `tsx` (includes `engine-ws-audio.test.ts`: audio frames over `/ws/session` → VAD → scripted ASR → router preloads, undo blacklist and `/trace`). |
 | `replay` | `pnpm --filter @live-presenter/lane-b replay -- --smoke --format console` | Offline bilingual WAV replay harness (`run-replay-cli.ts`). Preflights every WAV before reading credentials (`--preflight-only` validates without replay; `--allow-warnings` requires explicit confirmation after silent/clipping warnings); `--markdown-out <path>` writes the D-07 evidence table. |
-| `router-probe` | `pnpm --filter @live-presenter/lane-b router-probe -- --out evidence/<file>.json` | Bounded local `127.0.0.1` scripted OpenAI-compatible fixture probe through `createCloudRouterProviderFromEnv(process.env)`, `CloudSemanticRouterProvider` and `RouterEngine`; verifies fixed decisions and `HOLD` fail-safe on local error/timeout. `--provider gemini` exercises the explicit `ROUTER_PROVIDER=gemini` + `GEMINI_API_KEY` branch locally. Local contract/transport probe, not a real model benchmark. |
+| `router-probe` | `pnpm --filter @live-presenter/lane-b router-probe -- --out evidence/<file>.json` | Bounded local `127.0.0.1` scripted OpenAI-compatible fixture probe through `createCloudRouterProviderFromEnv(process.env)`, `CloudSemanticRouterProvider` and `RouterEngine`; verifies fixed decisions and `HOLD` fail-safe on local error/timeout. The negated phrase is held by the engine before any request. `--provider gemini` exercises the explicit `ROUTER_PROVIDER=gemini` + `GEMINI_API_KEY` branch locally. Local contract/transport probe, not a real model benchmark. |
 | `verify-i1` | `pnpm --filter @live-presenter/lane-b verify-i1 -- --out evidence/2026-12-16-i1-automated-verification.json` | Deterministic local loopback I1 protocol harness: HUD `ACTIVE_STATE_SYNC` state tracking, `/trace` execution order, `HOLD` producing no candidate/trace entry, immediate undo during cooldown and 8–10 s node blacklist. Evidence in [`evidence/2026-12-16-i1-automated-verification.json`](./evidence/2026-12-16-i1-automated-verification.json); browser/display and human I3 sign-off remain manual. |
 | `proxy` | `pnpm --filter @live-presenter/lane-b proxy` | Start the localhost Lane B server (`run-lane-b-server.ts`). |
 
@@ -50,6 +50,18 @@ request URLs, including WebSocket upgrades, get HTTP 400.
 | `/ws/asr-proxy` | WebSocket | Server-side ASR credential proxy. Accepts binary PCM16 mono 16 kHz frames and forwards provider `TRANSCRIPT_UPDATE` JSON. API keys stay in server environment variables and never reach browser clients; requires a configured `createProxyAsrProvider`. Optional `?role=mic_qa`. |
 | `/health` | HTTP `GET` | JSON health snapshot: `{ status, presentationId, asrState, safeHold }`. |
 | `/trace` | HTTP `GET` | Chronological JSON array of executed, whitelisted transition events (`R-SC-06`). |
+
+## Negation and undo
+
+- **Negation (`R-RT-06`):** a presenter phrase that is negated or postponed («aún
+  no veamos los números») is held with `NEGATED_OR_DEFERRED` before the semantic
+  model is called. In «no hablemos de X, hablemos de Y» only X is rejected. The
+  check uses a fixed list of Spanish and English cues in `router/polarity.ts`;
+  irony and negation without a cue still depend on the model.
+- **Undo (`R-RT-07`):** the node left by an undo is blocked for 9 s only when the
+  undo changed nodes, so «siguiente punto» works after undoing a step. The server
+  blocks the node for up to 1 s until the HUD's `ACTIVE_STATE_SYNC` shows which
+  case it was.
 
 ## ASR failure behavior
 

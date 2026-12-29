@@ -10,6 +10,7 @@ import type {
 } from "@live-presenter/contracts";
 import { ActiveStateSyncTracker, type ActiveStateSyncResult } from "../state/active-state-sync.js";
 import { matchLexicalDecision, normalizeTranscript } from "./lexical.js";
+import { createPolarityFilter, type PolarityAssessment } from "./polarity.js";
 import {
   buildRouterProviderContext,
   parseRouterProviderDecision,
@@ -20,6 +21,8 @@ import {
 export const DEFAULT_TRANSITION_COOLDOWN_MS = 1_200;
 export const DEFAULT_UNDO_BLACKLIST_MS = 9_000;
 export const DEFAULT_SEMANTIC_TIMEOUT_MS = 2_500;
+/** How long an UNDO blocks its node while waiting for the HUD to report what it reverted. */
+export const UNDO_CONFIRMATION_MS = 1_000;
 
 export type RouterLane = "lexical" | "semantic";
 
@@ -131,6 +134,9 @@ export class RouterEngine {
   private pinned = false;
   private activeQaId: string | undefined;
   private undoNodeId: string | undefined;
+  /** UNDO already sent to the HUD whose result is not known yet. */
+  private pendingUndo: { readonly nodeId: string; readonly untilMs: number } | undefined;
+  private readonly assessPolarity: (transcript: string) => PolarityAssessment;
   private cooldownUntilMs = 0;
   private asrState: AsrProviderState = "listening";
   private safeHold = false;
@@ -154,6 +160,7 @@ export class RouterEngine {
     if (!Number.isFinite(this.semanticTimeoutMs) || this.semanticTimeoutMs <= 0) {
       throw new RangeError("semanticTimeoutMs must be a positive finite number");
     }
+    this.assessPolarity = createPolarityFilter(manifest);
     this.tracker = new ActiveStateSyncTracker(whitelist);
   }
 
@@ -239,8 +246,7 @@ export class RouterEngine {
       return { accepted: false, reason: "NOT_WHITELISTED" };
     }
     if (targetNode !== undefined && this.whitelist.hasNode(targetNode)) {
-      this.undoNodeId = targetNode;
-      this.blacklistNode(targetNode, atMs);
+      this.expectUndo(targetNode, atMs);
     }
     return {
       accepted: true,
@@ -266,9 +272,7 @@ export class RouterEngine {
     this.pinned = event.pinned;
     this.activeQaId = event.active_qa_id;
     this.undoNodeId = event.undo_node_id;
-    if (event.undo_node_id !== undefined) {
-      this.blacklistNode(event.undo_node_id, atMs);
-    }
+    this.settleUndo(event, atMs);
     return result;
   }
 
@@ -286,6 +290,9 @@ export class RouterEngine {
   }
 
   isBlacklisted(nodeId: string, atMs: number = this.now()): boolean {
+    if (this.pendingUndo?.nodeId === nodeId && atMs < this.pendingUndo.untilMs) {
+      return true;
+    }
     const until = this.blacklistUntilByNode.get(nodeId);
     if (until === undefined) {
       return false;
@@ -368,7 +375,7 @@ export class RouterEngine {
       }
       const revertedNodeId = this.activeNodeId;
       if (revertedNodeId !== undefined) {
-        this.blacklistNode(revertedNodeId, atMs);
+        this.expectUndo(revertedNodeId, atMs);
       }
       return {
         kind: "UNDO",
@@ -461,7 +468,15 @@ export class RouterEngine {
     if (this.isInCooldown(atMs)) {
       return { kind: "HOLD", lane: "semantic", reason: "COOLDOWN" };
     }
-    const context = this.buildSemanticContext(transcriptSentences);
+    const sentences = transcriptSentences.filter((sentence) => sentence.trim().length > 0);
+    const polarity = this.assessPolarity(sentences.at(-1) ?? "");
+    if (polarity.hold) {
+      return { kind: "HOLD", lane: "semantic", reason: "NEGATED_OR_DEFERRED" };
+    }
+    // Earlier negated sentences would still tempt an over-eager model (`R-RT-06`).
+    const context = this.buildSemanticContext(
+      sentences.filter((sentence) => !this.assessPolarity(sentence).hold)
+    );
     if (context.transcriptWindow.length === 0) {
       return { kind: "HOLD", lane: "semantic", reason: "NO_TRANSCRIPT" };
     }
@@ -512,6 +527,9 @@ export class RouterEngine {
       if (!this.whitelist.hasNode(targetId)) {
         return { kind: "HOLD", lane: "semantic", reason: "NOT_WHITELISTED" };
       }
+      if (polarity.negatedNodeIds.has(targetId)) {
+        return { kind: "HOLD", lane: "semantic", reason: "NEGATED_TARGET" };
+      }
       const suppression = this.suppressionReason(targetId, atMs);
       if (suppression !== undefined) {
         return { kind: "HOLD", lane: "semantic", reason: suppression };
@@ -561,6 +579,27 @@ export class RouterEngine {
       ...(this.activeNodeId === undefined ? {} : { activeNodeId: this.activeNodeId }),
       activeStepIndex: this.activeStepIndex
     });
+  }
+
+  /**
+   * The HUD owns the undo history, so only its next state says whether the undo
+   * left the node or just a step or card inside it. Until then the node is
+   * blocked briefly, because the usual case is leaving it.
+   */
+  private expectUndo(nodeId: string, atMs: number): void {
+    this.pendingUndo = { nodeId, untilMs: atMs + UNDO_CONFIRMATION_MS };
+  }
+
+  /** Applies the `R-RT-07` block only when an undo changed the active node, as the HUD does. */
+  private settleUndo(event: ActiveStateSyncEvent, atMs: number): void {
+    const pending = this.pendingUndo;
+    this.pendingUndo = undefined;
+    const revertedNodeId =
+      event.undo_node_id ??
+      (pending !== undefined && atMs < pending.untilMs ? pending.nodeId : undefined);
+    if (revertedNodeId !== undefined && revertedNodeId !== event.active_node_id) {
+      this.blacklistNode(revertedNodeId, atMs);
+    }
   }
 
   private createSegmentState(segmentId: string, normalizedText: string): SegmentLexicalState {
