@@ -27,6 +27,7 @@ export * from "./asr/google-cloud-stt-v2-asr-provider.js";
 export * from "./asr/local-whisper-asr-provider.js";
 export * from "./asr/http-whisper-transcriber.js";
 export * from "./asr/openai-whisper-transcriber.js";
+export * from "./asr/reconnecting-asr-provider.js";
 export * from "./asr/create-asr-provider-from-env.js";
 export * from "./harness/replay-harness.js";
 export * from "./harness/preflight-wav.js";

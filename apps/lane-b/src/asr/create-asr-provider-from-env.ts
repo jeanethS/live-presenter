@@ -18,6 +18,7 @@ import {
   DEFAULT_OPENAI_WHISPER_MODEL,
   OpenAiWhisperTranscriber
 } from "./openai-whisper-transcriber.js";
+import { ReconnectingAsrProvider } from "./reconnecting-asr-provider.js";
 import {
   SimulatedAsrProvider,
   type SimulatedUtterance
@@ -100,6 +101,11 @@ export function createAsrProviderFromEnv(
   const env = options.env ?? process.env;
   const role: AudioRole = options.role ?? "mic_presenter";
   const mode = options.mode ?? "server";
+  // Both microphones share the HUD transcript, which merges segments by id.
+  const segmentPrefix = (base: string): string => (role === "mic_qa" ? `${base}_qa` : base);
+  // Replays measure one connection, so only the live server reconnects.
+  const withReconnect = (provider: AsrProvider): AsrProvider =>
+    mode === "server" ? new ReconnectingAsrProvider(provider) : provider;
   const choice = (options.providerOverride ?? readEnv(env, "ASR_PROVIDER") ?? "simulated")
     .trim()
     .toLowerCase();
@@ -132,7 +138,7 @@ export function createAsrProviderFromEnv(
         : [];
     return {
       label: "simulated",
-      provider: new SimulatedAsrProvider(utterances)
+      provider: new SimulatedAsrProvider(utterances, { segmentIdPrefix: segmentPrefix("seg") })
     };
   }
 
@@ -141,7 +147,7 @@ export function createAsrProviderFromEnv(
       role === "mic_qa" ? DEFAULT_DEMO_QA_UTTERANCES : DEFAULT_DEMO_PRESENTER_UTTERANCES;
     return {
       label: "scripted",
-      provider: new SimulatedAsrProvider(utterances)
+      provider: new SimulatedAsrProvider(utterances, { segmentIdPrefix: segmentPrefix("seg") })
     };
   }
 
@@ -157,12 +163,15 @@ export function createAsrProviderFromEnv(
         : "assemblyai-stt-3-7-realtime";
     return {
       label: `assemblyai:${speechModel}`,
-      provider: new AssemblyAiAsrProvider({
-        apiKey,
-        speechModel,
-        authMode: "header",
-        socketFactory: options.socketFactory ?? createNodeAsrSocketFactory()
-      })
+      provider: withReconnect(
+        new AssemblyAiAsrProvider({
+          apiKey,
+          speechModel,
+          authMode: "header",
+          segmentIdPrefix: segmentPrefix("aai"),
+          socketFactory: options.socketFactory ?? createNodeAsrSocketFactory()
+        })
+      )
     };
   }
 
@@ -174,12 +183,15 @@ export function createAsrProviderFromEnv(
     const model = options.modelOverride ?? readEnv(env, "DEEPGRAM_MODEL") ?? "nova-3";
     return {
       label: `deepgram:${model}`,
-      provider: new DeepgramAsrProvider({
-        apiKey,
-        model,
-        authMode: "header",
-        socketFactory: options.socketFactory ?? createNodeAsrSocketFactory()
-      })
+      provider: withReconnect(
+        new DeepgramAsrProvider({
+          apiKey,
+          model,
+          authMode: "header",
+          segmentIdPrefix: segmentPrefix("dg"),
+          socketFactory: options.socketFactory ?? createNodeAsrSocketFactory()
+        })
+      )
     };
   }
 
@@ -202,6 +214,7 @@ export function createAsrProviderFromEnv(
       provider: new LocalWhisperAsrProvider({
         transcriber,
         emitPartials,
+        segmentIdPrefix: segmentPrefix("whisper"),
         ...(idleFlushMs === undefined ? {} : { idleFlushMs })
       })
     };
@@ -242,6 +255,7 @@ export function createAsrProviderFromEnv(
       provider: new LocalWhisperAsrProvider({
         transcriber,
         emitPartials,
+        segmentIdPrefix: segmentPrefix("whisper"),
         ...(idleFlushMs === undefined ? {} : { idleFlushMs })
       })
     };

@@ -71,7 +71,7 @@ which also carries HUD state and manual controls (`R-AU-07`).
 | Failure | Behavior |
 | --- | --- |
 | Whisper request fails | The failed window is dropped and `degraded` is reported once per outage. The provider keeps listening and reports `listening` on the next successful request. |
-| AssemblyAI / Deepgram connection drops | The provider reports `degraded` and stays off until it is started again; the server does not reconnect it. |
+| AssemblyAI / Deepgram connection drops | The provider reports `degraded` and reconnects after 500 ms, doubling up to 30 s. Speech during the outage is lost, not replayed. If the first connection fails, startup fails, so a wrong key is noticed. The replay harness never reconnects. |
 | Presenter push throws | Router safe-hold until the provider reports `listening`, or until a push is delivered if the provider reported nothing itself. |
 | `mic_qa` push throws or reports `degraded` | Q&A becomes manual only (`R-AU-03`); presenter routing is unaffected. |
 | `/ws/asr-proxy` push throws | Only that client is closed, with code 1011. |
@@ -90,11 +90,17 @@ and a blank key does not hide its fallback. `ASR_PROVIDER` selects:
 - `whisper` / `local-whisper` / `http-whisper` (`LocalWhisperAsrProvider` + `HttpWhisperWindowTranscriber`, configured via `WHISPER_WORKER_URL`, optional `WHISPER_API_KEY` / `RUNPOD_API_KEY`, `WHISPER_EMIT_PARTIALS`, `WHISPER_IDLE_FLUSH_MS`)
 - `openai-whisper` / `runpod-whisper` (`LocalWhisperAsrProvider` + `OpenAiWhisperTranscriber` multipart WAV `/audio/transcriptions`, configured via `WHISPER_BASE_URL`, `WHISPER_MODEL`, and the keys below; `runpod-whisper` requires `WHISPER_BASE_URL`)
 
+Deepgram gets a `KeepAlive` message every 4 s while no audio is sent.
+AssemblyAI does not need one. Both connect when the server starts and stay
+connected.
+
 Streaming cloud providers and `LocalWhisperAsrProvider` declare
 `audioInputMode = "raw-pcm"`, so `AudioAsrPipeline` uses VAD only for
 `LISTENING` events (`R-AU-06`) and forwards sequential, gapless PCM16 audio
 without double-VAD or overlap duplication. Set `QA_ASR_ENABLED=1` to also start
-an isolated `mic_qa` ASR provider on `/ws/session?role=mic_qa`.
+an isolated `mic_qa` ASR provider on `/ws/session?role=mic_qa`. Its segment ids
+have their own prefix (for example `whisper_qa_001`), so Q&A text never
+overwrites presenter text.
 
 `GoogleCloudSttV2AsrProvider` is available behind its injectable stream
 transport and is not wired into the default server startup yet.

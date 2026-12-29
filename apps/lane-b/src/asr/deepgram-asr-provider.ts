@@ -23,6 +23,8 @@ import {
 export const DEEPGRAM_LISTEN_ENDPOINT = "wss://api.deepgram.com/v1/listen";
 
 const MAX_KEYTERMS = 100;
+/** Deepgram asks for a text `KeepAlive` every 3-5 s while no audio is sent. */
+const DEFAULT_KEEP_ALIVE_INTERVAL_MS = 4_000;
 
 export interface DeepgramAsrProviderOptions {
   readonly apiKey: string;
@@ -33,6 +35,8 @@ export interface DeepgramAsrProviderOptions {
   readonly utteranceEndMs?: number;
   readonly authMode?: "header" | "subprotocol";
   readonly segmentIdPrefix?: string;
+  /** How often a connection without audio sends `KeepAlive` (default 4 s). */
+  readonly keepAliveIntervalMs?: number;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -121,6 +125,7 @@ export class DeepgramAsrProvider implements AsrProvider {
   private readonly utteranceEndMs: number;
   private readonly authMode: "header" | "subprotocol";
   private readonly segmentIdPrefix: string;
+  private readonly keepAliveIntervalMs: number;
 
   private readonly transcriptListeners = new Set<TranscriptListener>();
   private readonly statusListeners = new Set<AsrStatusListener>();
@@ -135,6 +140,8 @@ export class DeepgramAsrProvider implements AsrProvider {
   private stopping = false;
   private failed = false;
   private configurePending = false;
+  private keepAliveTimer: ReturnType<typeof setInterval> | undefined;
+  private sentAudioSinceTick = false;
 
   private currentSegmentId: string | undefined;
   private segmentCounter = 0;
@@ -154,9 +161,13 @@ export class DeepgramAsrProvider implements AsrProvider {
     this.utteranceEndMs = options.utteranceEndMs ?? 1_000;
     this.authMode = options.authMode ?? "header";
     this.segmentIdPrefix = options.segmentIdPrefix ?? "dg";
+    this.keepAliveIntervalMs = options.keepAliveIntervalMs ?? DEFAULT_KEEP_ALIVE_INTERVAL_MS;
 
     if (!Number.isFinite(this.endpointingMs) || this.endpointingMs < 0) {
       throw new RangeError("endpointingMs must be a non-negative finite number");
+    }
+    if (!Number.isFinite(this.keepAliveIntervalMs) || this.keepAliveIntervalMs <= 0) {
+      throw new RangeError("keepAliveIntervalMs must be a positive finite number");
     }
     if (!Number.isFinite(this.utteranceEndMs) || this.utteranceEndMs <= 0) {
       throw new RangeError("utteranceEndMs must be a positive finite number");
@@ -212,6 +223,7 @@ export class DeepgramAsrProvider implements AsrProvider {
         return;
       }
       this.listening = true;
+      this.startKeepAlive(socket);
       const pending = this.pendingStart;
       this.pendingStart = undefined;
       this.emitStatus({ state: "listening" });
@@ -250,6 +262,7 @@ export class DeepgramAsrProvider implements AsrProvider {
 
   async stop(): Promise<void> {
     this.stopping = true;
+    this.stopKeepAlive();
     const pending = this.pendingStart;
     this.pendingStart = undefined;
     if (pending !== undefined) {
@@ -285,6 +298,7 @@ export class DeepgramAsrProvider implements AsrProvider {
     }
     try {
       this.socket.send(pcm16ToBytes(chunk));
+      this.sentAudioSinceTick = true;
     } catch (error) {
       this.handleFailure(`Deepgram audio send failed: ${toErrorMessage(error)}`);
     }
@@ -501,6 +515,7 @@ export class DeepgramAsrProvider implements AsrProvider {
     }
     this.failed = true;
     this.listening = false;
+    this.stopKeepAlive();
     const pending = this.pendingStart;
     this.pendingStart = undefined;
     this.emitStatus({ state: "degraded", reason });
@@ -516,6 +531,28 @@ export class DeepgramAsrProvider implements AsrProvider {
         // Ignore transport errors while reporting degradation.
       }
     }
+  }
+
+  private startKeepAlive(socket: AsrSocket): void {
+    this.stopKeepAlive();
+    this.sentAudioSinceTick = false;
+    this.keepAliveTimer = setInterval(() => {
+      if (this.sentAudioSinceTick) {
+        this.sentAudioSinceTick = false;
+        return;
+      }
+      try {
+        socket.send(JSON.stringify({ type: "KeepAlive" }));
+      } catch (error) {
+        this.handleFailure(`Deepgram keep-alive failed: ${toErrorMessage(error)}`);
+      }
+    }, this.keepAliveIntervalMs);
+    this.keepAliveTimer.unref?.();
+  }
+
+  private stopKeepAlive(): void {
+    clearInterval(this.keepAliveTimer);
+    this.keepAliveTimer = undefined;
   }
 
   private emitStatus(status: AsrProviderStatus): void {
