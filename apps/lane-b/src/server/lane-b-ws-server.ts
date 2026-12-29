@@ -34,6 +34,7 @@ import {
   WS_OPCODE_PONG,
   WS_OPCODE_TEXT,
   WebSocketFrameReceiver,
+  WebSocketProtocolError,
   computeWebSocketAccept,
   encodeClosePayload,
   encodeWebSocketFrame
@@ -41,6 +42,10 @@ import {
 
 const DEFAULT_MAX_BINARY_AUDIO_BYTES = 256 * 1024;
 const MAX_FINALIZED_PRESENTER_SENTENCES = 8;
+/** A microphone that sends nothing for this long releases its role to another client. */
+const AUDIO_SOURCE_IDLE_MS = 2_000;
+/** How long a peer may take to finish the closing handshake before its socket is destroyed. */
+const CLOSE_GRACE_MS = 1_000;
 const LOCALHOST_ORIGIN_PATTERN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
 
 export interface LaneBWsServerOptions {
@@ -197,6 +202,10 @@ function acceptWebSocketUpgrade(
         // Ignore shutdown write errors.
       }
       socket.end();
+      // A peer that never hangs up would otherwise keep `server.close()` waiting forever.
+      const forceClose = setTimeout(() => socket.destroy(), CLOSE_GRACE_MS);
+      forceClose.unref();
+      socket.once("close", () => clearTimeout(forceClose));
       onClose();
     }
   };
@@ -205,11 +214,18 @@ function acceptWebSocketUpgrade(
     let frames;
     try {
       frames = receiver.push(new Uint8Array(chunk));
-    } catch {
-      client.close(1009, "Frame too large");
+    } catch (error) {
+      if (error instanceof WebSocketProtocolError) {
+        client.close(error.closeCode, "Protocol error");
+      } else {
+        client.close(1009, "Message too large");
+      }
       return;
     }
     for (const frame of frames) {
+      if (closed) {
+        return;
+      }
       if (frame.opcode === WS_OPCODE_TEXT) {
         onText(decoder.decode(frame.payload));
       } else if (frame.opcode === WS_OPCODE_BINARY) {
@@ -264,10 +280,9 @@ export async function createLaneBWsServer(
   });
 
   const sessionClients = new Set<ServerWsClient>();
-  const activeAudioClientsByRole: Record<AudioRole, Set<ServerWsClient>> = {
-    mic_presenter: new Set<ServerWsClient>(),
-    mic_qa: new Set<ServerWsClient>()
-  };
+  /** The one client per role whose audio is used; mixing two streams would garble both. */
+  const audioSources = new Map<AudioRole, { readonly client: ServerWsClient; lastAudioAtMs: number }>();
+  const proxyClients = new Set<ServerWsClient>();
   const proxyCleanups = new Set<() => Promise<void>>();
   const finalizedPresenterSentences: string[] = [];
 
@@ -346,6 +361,38 @@ export async function createLaneBWsServer(
     } catch {
       // The provider reports its own status; a failed flush must not stop the server.
     }
+  };
+
+  /** Ends the current utterance of a role, when its microphone leaves or is replaced. */
+  const flushRole = (role: AudioRole): void => {
+    const pipeline = role === "mic_qa" ? qaPipeline : presenterPipeline;
+    const provider = role === "mic_qa" ? options.qaAsrProvider : options.presenterAsrProvider;
+    if (pipeline === undefined || provider === undefined) {
+      return;
+    }
+    forwardAudio(role, () => {
+      pipeline.flush();
+      return pipeline.drainToProvider();
+    });
+    void flushProvider(provider);
+  };
+
+  /** Whether `client` is, or now becomes, the audio source of `role`. */
+  const claimAudioSource = (role: AudioRole, client: ServerWsClient): boolean => {
+    const atMs = now();
+    const source = audioSources.get(role);
+    if (source?.client === client) {
+      source.lastAudioAtMs = atMs;
+      return true;
+    }
+    if (source !== undefined && atMs - source.lastAudioAtMs < AUDIO_SOURCE_IDLE_MS) {
+      return false;
+    }
+    if (source !== undefined) {
+      flushRole(role);
+    }
+    audioSources.set(role, { client, lastAudioAtMs: atMs });
+    return true;
   };
 
   const unbindPresenterTranscript = options.presenterAsrProvider.onTranscript((frame) => {
@@ -503,19 +550,23 @@ export async function createLaneBWsServer(
 
     if (url.pathname === "/ws/session") {
       let clientRef: ServerWsClient | undefined;
-      let sentBinaryAudio = false;
+      let warnedDuplicate = false;
       clientRef = acceptWebSocketUpgrade(
         req,
         socket,
         (text) => handleInboundSessionJson(text),
         (binary) => {
           const samples = bytesToInt16Le(binary);
-          if (samples.length === 0) {
+          if (samples.length === 0 || clientRef === undefined) {
             return;
           }
-          if (!sentBinaryAudio && clientRef !== undefined) {
-            sentBinaryAudio = true;
-            activeAudioClientsByRole[role].add(clientRef);
+          if (!claimAudioSource(role, clientRef)) {
+            // Only its audio is ignored: the session may carry HUD controls (`R-AU-07`).
+            if (!warnedDuplicate) {
+              warnedDuplicate = true;
+              console.warn(`[lane-b] Ignoring audio from a second ${role} client`);
+            }
+            return;
           }
           const pipeline = role === "mic_qa" ? qaPipeline : presenterPipeline;
           if (pipeline !== undefined) {
@@ -528,18 +579,9 @@ export async function createLaneBWsServer(
         () => {
           if (clientRef !== undefined) {
             sessionClients.delete(clientRef);
-            activeAudioClientsByRole[role].delete(clientRef);
-          }
-          if (sentBinaryAudio && activeAudioClientsByRole[role].size === 0) {
-            const pipeline = role === "mic_qa" ? qaPipeline : presenterPipeline;
-            const provider =
-              role === "mic_qa" ? options.qaAsrProvider : options.presenterAsrProvider;
-            if (pipeline !== undefined && provider !== undefined) {
-              forwardAudio(role, () => {
-                pipeline.flush();
-                return pipeline.drainToProvider();
-              });
-              void flushProvider(provider);
+            if (audioSources.get(role)?.client === clientRef) {
+              audioSources.delete(role);
+              flushRole(role);
             }
           }
         }
@@ -609,6 +651,9 @@ export async function createLaneBWsServer(
           }
         },
         () => {
+          if (clientRef !== undefined) {
+            proxyClients.delete(clientRef);
+          }
           void cleanup();
         }
       );
@@ -618,6 +663,7 @@ export async function createLaneBWsServer(
         return;
       }
 
+      proxyClients.add(clientRef);
       proxyCleanups.add(cleanup);
       void proxyProvider
         .start(createAsrStartOptionsFromManifest(options.manifest.meta, languageHint))
@@ -670,7 +716,12 @@ export async function createLaneBWsServer(
         client.close(1001, "Server shutting down");
       }
       sessionClients.clear();
-      await Promise.all([...proxyCleanups].map((cleanup) => cleanup()));
+      // Start the cleanups first: closing a client also triggers its own, unawaited.
+      const cleanups = [...proxyCleanups].map((cleanup) => cleanup());
+      for (const client of [...proxyClients]) {
+        client.close(1001, "Server shutting down");
+      }
+      await Promise.all(cleanups);
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
   };
