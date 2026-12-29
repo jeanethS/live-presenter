@@ -15,8 +15,8 @@ import {
 import { LocalWhisperAsrProvider } from "./local-whisper-asr-provider.js";
 import {
   DEFAULT_OPENAI_WHISPER_BASE_URL,
-  DEFAULT_OPENAI_WHISPER_MODEL,
-  OpenAiWhisperTranscriber
+  OpenAiWhisperTranscriber,
+  resolveTranscriptionModel
 } from "./openai-whisper-transcriber.js";
 import { ReconnectingAsrProvider } from "./reconnecting-asr-provider.js";
 import {
@@ -199,6 +199,10 @@ export function createAsrProviderFromEnv(
     const endpointUrl = readEnv(env, "WHISPER_WORKER_URL") ?? DEFAULT_HTTP_WHISPER_WORKER_URL;
     const apiKey = readWhisperApiKey(env, endpointUrl);
     const timeoutMs = parseOptionalPositiveNumber(env.WHISPER_TIMEOUT_MS, "WHISPER_TIMEOUT_MS");
+    const maxSegmentMs = parseOptionalPositiveNumber(
+      env.WHISPER_MAX_SEGMENT_MS,
+      "WHISPER_MAX_SEGMENT_MS"
+    );
     const emitPartials = parseBooleanEnv(env.WHISPER_EMIT_PARTIALS, true);
     const idleFlushMs =
       parseOptionalPositiveNumber(env.WHISPER_IDLE_FLUSH_MS, "WHISPER_IDLE_FLUSH_MS") ??
@@ -215,6 +219,7 @@ export function createAsrProviderFromEnv(
         transcriber,
         emitPartials,
         segmentIdPrefix: segmentPrefix("whisper"),
+        ...(maxSegmentMs === undefined ? {} : { vad: { maxSegmentMs } }),
         ...(idleFlushMs === undefined ? {} : { idleFlushMs })
       })
     };
@@ -230,8 +235,10 @@ export function createAsrProviderFromEnv(
           : "ASR_PROVIDER=runpod-whisper cannot use an OpenAI WHISPER_BASE_URL"
       );
     }
-    const model =
-      options.modelOverride ?? readEnv(env, "WHISPER_MODEL") ?? DEFAULT_OPENAI_WHISPER_MODEL;
+    const model = resolveTranscriptionModel(
+      baseUrl,
+      options.modelOverride ?? readEnv(env, "WHISPER_MODEL")
+    );
     const apiKey = readWhisperApiKey(env, baseUrl);
     if (!apiKey && isOpenAiUrl(baseUrl)) {
       throw new Error(
@@ -239,6 +246,10 @@ export function createAsrProviderFromEnv(
       );
     }
     const timeoutMs = parseOptionalPositiveNumber(env.WHISPER_TIMEOUT_MS, "WHISPER_TIMEOUT_MS");
+    const maxSegmentMs = parseOptionalPositiveNumber(
+      env.WHISPER_MAX_SEGMENT_MS,
+      "WHISPER_MAX_SEGMENT_MS"
+    );
     const emitPartials = parseBooleanEnv(env.WHISPER_EMIT_PARTIALS, false);
     const idleFlushMs =
       parseOptionalPositiveNumber(env.WHISPER_IDLE_FLUSH_MS, "WHISPER_IDLE_FLUSH_MS") ??
@@ -256,6 +267,7 @@ export function createAsrProviderFromEnv(
         transcriber,
         emitPartials,
         segmentIdPrefix: segmentPrefix("whisper"),
+        ...(maxSegmentMs === undefined ? {} : { vad: { maxSegmentMs } }),
         ...(idleFlushMs === undefined ? {} : { idleFlushMs })
       })
     };

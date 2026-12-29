@@ -4,8 +4,10 @@ import type {
   WhisperWindowResponse,
   WhisperWindowTranscriber
 } from "./local-whisper-asr-provider.js";
+import { DEFAULT_WHISPER_TIMEOUT_MS, requestWhisperJson } from "./whisper-http.js";
 
-export const DEFAULT_HTTP_WHISPER_WORKER_URL = "http://127.0.0.1:8788/transcribe";
+/** Port of the local worker in `tools/engine-e2e/whisper_worker.py`; 8788 is the harness server. */
+export const DEFAULT_HTTP_WHISPER_WORKER_URL = "http://127.0.0.1:8790/transcribe";
 
 export type WhisperHttpFetchFn = (
   input: string | URL,
@@ -19,6 +21,7 @@ export type WhisperHttpFetchFn = (
 export interface HttpWhisperWindowTranscriberOptions {
   readonly endpointUrl?: string;
   readonly apiKey?: string;
+  /** Covers the whole exchange, body included (default 15 s). */
   readonly timeoutMs?: number;
   readonly fetchFn?: WhisperHttpFetchFn;
   readonly headers?: Readonly<Record<string, string>>;
@@ -66,7 +69,7 @@ function hasAuthorizationHeader(headers: Readonly<Record<string, string>>): bool
 export class HttpWhisperWindowTranscriber implements WhisperWindowTranscriber {
   private readonly endpointUrl: string;
   private readonly apiKey: string | undefined;
-  private readonly timeoutMs: number | undefined;
+  private readonly timeoutMs: number;
   private readonly fetchFn: WhisperHttpFetchFn;
   private readonly headers: Readonly<Record<string, string>>;
 
@@ -84,7 +87,7 @@ export class HttpWhisperWindowTranscriber implements WhisperWindowTranscriber {
     const trimmedKey = options.apiKey?.trim();
     this.endpointUrl = endpointUrl;
     this.apiKey = trimmedKey && trimmedKey.length > 0 ? trimmedKey : undefined;
-    this.timeoutMs = options.timeoutMs;
+    this.timeoutMs = options.timeoutMs ?? DEFAULT_WHISPER_TIMEOUT_MS;
     this.fetchFn = options.fetchFn ?? (globalThis.fetch as unknown as WhisperHttpFetchFn);
     this.headers = options.headers ?? {};
   }
@@ -99,15 +102,10 @@ export class HttpWhisperWindowTranscriber implements WhisperWindowTranscriber {
       headers.authorization = `Bearer ${this.apiKey}`;
     }
 
-    const controller = this.timeoutMs !== undefined ? new AbortController() : undefined;
-    const timer =
-      this.timeoutMs !== undefined && controller !== undefined
-        ? setTimeout(() => controller.abort(), this.timeoutMs)
-        : undefined;
-
-    let response;
-    try {
-      response = await this.fetchFn(this.endpointUrl, {
+    const payload = await requestWhisperJson({
+      fetchFn: this.fetchFn,
+      url: this.endpointUrl,
+      init: {
         method: "POST",
         headers,
         body: JSON.stringify({
@@ -117,20 +115,12 @@ export class HttpWhisperWindowTranscriber implements WhisperWindowTranscriber {
           initialPrompt: request.initialPrompt,
           languageHint: request.languageHint,
           isSegmentFinal: request.isSegmentFinal
-        }),
-        ...(controller === undefined ? {} : { signal: controller.signal })
-      });
-    } finally {
-      if (timer !== undefined) {
-        clearTimeout(timer);
-      }
-    }
-
-    if (!response.ok) {
-      throw new Error(`Whisper worker HTTP ${response.status}`);
-    }
-
-    const payload: unknown = await response.json();
+        })
+      },
+      timeoutMs: this.timeoutMs,
+      signal: request.signal,
+      label: "Whisper worker"
+    });
     if (!isRecord(payload) || typeof payload.text !== "string") {
       throw new Error("Whisper worker response missing text");
     }
