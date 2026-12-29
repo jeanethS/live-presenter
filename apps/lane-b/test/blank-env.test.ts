@@ -60,7 +60,7 @@ for (const [label, blank] of [["empty", ""], ["whitespace-only", "  \t"]] as con
       createAsrProviderFromEnv({
         env: { ...env, ASR_PROVIDER: "openai-whisper", OPENAI_API_KEY: "openai-key" }
       }).label,
-      "openai-whisper:whisper-large-v3-turbo"
+      "openai-whisper:gpt-transcribe"
     );
     assert.equal(
       createAsrProviderFromEnv({

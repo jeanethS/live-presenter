@@ -149,7 +149,7 @@ test("Whisper sends each key only to its own provider", async () => {
     [{ ASR_PROVIDER: "runpod-whisper", WHISPER_BASE_URL: CUSTOM, ...OPENAI }, "pod.proxy.runpod.net", undefined],
     [{ ASR_PROVIDER: "runpod-whisper", WHISPER_BASE_URL: CUSTOM, ...OPENAI, ...RUNPOD }, "pod.proxy.runpod.net", "runpod-key"],
     [{ ASR_PROVIDER: "runpod-whisper", WHISPER_BASE_URL: CUSTOM, ...all }, "pod.proxy.runpod.net", "whisper-key"],
-    [{ ASR_PROVIDER: "whisper", ...OPENAI }, "127.0.0.1:8788", undefined],
+    [{ ASR_PROVIDER: "whisper", ...OPENAI }, "127.0.0.1:8790", undefined],
     [{ ASR_PROVIDER: "whisper", WHISPER_WORKER_URL: `${CUSTOM}/run`, ...OPENAI, ...RUNPOD }, "pod.proxy.runpod.net", "runpod-key"],
     [{ ASR_PROVIDER: "whisper", WHISPER_WORKER_URL: `${CUSTOM}/run`, ...all }, "pod.proxy.runpod.net", "whisper-key"]
   ];

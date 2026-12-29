@@ -71,6 +71,7 @@ which also carries HUD state and manual controls (`R-AU-07`).
 | Failure | Behavior |
 | --- | --- |
 | Whisper request fails | The failed window is dropped and `degraded` is reported once per outage. The provider keeps listening and reports `listening` on the next successful request. |
+| Whisper server stalls | The request is cancelled after `WHISPER_TIMEOUT_MS` (15 s by default, response body included) and counts as failed. |
 | AssemblyAI / Deepgram connection drops | The provider reports `degraded` and reconnects after 500 ms, doubling up to 30 s. Speech during the outage is lost, not replayed. If the first connection fails, startup fails, so a wrong key is noticed. The replay harness never reconnects. |
 | Presenter push throws | Router safe-hold until the provider reports `listening`, or until a push is delivered if the provider reported nothing itself. |
 | `mic_qa` push throws or reports `degraded` | Q&A becomes manual only (`R-AU-03`); presenter routing is unaffected. |
@@ -87,8 +88,27 @@ and a blank key does not hide its fallback. `ASR_PROVIDER` selects:
 
 - `simulated` (default, empty on server) or `scripted` (built-in demo utterances over `/ws/session`)
 - `assemblyai` (`ASSEMBLYAI_API_KEY`, `ASSEMBLYAI_MODEL`) or `deepgram` (`DEEPGRAM_API_KEY`, `DEEPGRAM_MODEL`)
-- `whisper` / `local-whisper` / `http-whisper` (`LocalWhisperAsrProvider` + `HttpWhisperWindowTranscriber`, configured via `WHISPER_WORKER_URL`, optional `WHISPER_API_KEY` / `RUNPOD_API_KEY`, `WHISPER_EMIT_PARTIALS`, `WHISPER_IDLE_FLUSH_MS`)
+- `whisper` / `local-whisper` / `http-whisper` (`LocalWhisperAsrProvider` + `HttpWhisperWindowTranscriber`, configured via `WHISPER_WORKER_URL`, default `http://127.0.0.1:8790/transcribe`, the port of the local worker in `tools/engine-e2e`; optional `WHISPER_API_KEY` / `RUNPOD_API_KEY`)
 - `openai-whisper` / `runpod-whisper` (`LocalWhisperAsrProvider` + `OpenAiWhisperTranscriber` multipart WAV `/audio/transcriptions`, configured via `WHISPER_BASE_URL`, `WHISPER_MODEL`, and the keys below; `runpod-whisper` requires `WHISPER_BASE_URL`)
+
+Default `WHISPER_MODEL` for `openai-whisper` / `runpod-whisper`:
+
+| URL | Default model | Notes |
+| --- | --- | --- |
+| OpenAI | `gpt-transcribe` | Open-weight names such as `whisper-large-v3-turbo` are refused at startup, because OpenAI does not serve them. |
+| Custom | `whisper-large-v3-turbo` | Set the name your server uses. |
+
+Both Whisper routes also accept `WHISPER_TIMEOUT_MS`, `WHISPER_EMIT_PARTIALS`,
+`WHISPER_IDLE_FLUSH_MS` and `WHISPER_MAX_SEGMENT_MS`:
+
+- Speech without a pause is cut after 8 s (`WHISPER_MAX_SEGMENT_MS`, below
+  20 s), at the quietest point of the last second. No audio is lost or
+  repeated. With partials off (the default for `openai-whisper` and
+  `runpod-whisper`), such speech shows no text until the cut; a lower limit
+  shows it sooner but cuts more often.
+- At most one partial waits behind a running request, and a newer one replaces
+  it. A final cancels the running partial of its own segment. Finals are never
+  dropped.
 
 Deepgram gets a `KeepAlive` message every 4 s while no audio is sent.
 AssemblyAI does not need one. Both connect when the server starts and stay

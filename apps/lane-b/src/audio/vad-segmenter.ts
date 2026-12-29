@@ -24,6 +24,12 @@ export interface VadSegmenterOptions {
   readonly overlapMs?: number;
   readonly silenceTimeoutMs?: number;
   readonly maxSegmentMs?: number;
+  /**
+   * When `maxSegmentMs` is reached, cut at the quietest frame within this much
+   * trailing audio (at most half of `maxSegmentMs`) and carry the rest into the
+   * next segment. 0 (default) cuts exactly at the limit, possibly mid-word.
+   */
+  readonly splitSearchMs?: number;
   readonly rmsThreshold?: number;
   readonly role?: AudioRole;
   /** Number of silent frames kept before speech onset to protect leading consonants (0..10). */
@@ -82,6 +88,7 @@ export class VadSegmenter {
   readonly overlapMs: number;
   readonly silenceTimeoutMs: number;
   readonly maxSegmentMs: number;
+  readonly splitSearchMs: number;
   readonly rmsThreshold: number;
   readonly preRollFrames: number;
   readonly preserveIntraSpeechSilence: boolean;
@@ -92,6 +99,8 @@ export class VadSegmenter {
   private readonly hopSamples: number;
   private readonly silenceTimeoutSamples: number;
   private readonly maxSegmentSamples: number;
+  private readonly frameSamples: number;
+  private readonly splitSearchSamples: number;
   private readonly segmentBuffer: Int16Array;
 
   private inSpeech = false;
@@ -110,6 +119,7 @@ export class VadSegmenter {
     this.overlapMs = options.overlapMs ?? DEFAULT_VAD_OVERLAP_MS;
     this.silenceTimeoutMs = options.silenceTimeoutMs ?? DEFAULT_VAD_SILENCE_TIMEOUT_MS;
     this.maxSegmentMs = options.maxSegmentMs ?? DEFAULT_VAD_MAX_SEGMENT_MS;
+    this.splitSearchMs = options.splitSearchMs ?? 0;
     this.rmsThreshold = options.rmsThreshold ?? DEFAULT_VAD_RMS_THRESHOLD;
     this.preRollFrames = options.preRollFrames ?? 0;
     this.preserveIntraSpeechSilence = options.preserveIntraSpeechSilence ?? false;
@@ -119,6 +129,9 @@ export class VadSegmenter {
     assertPositiveFinite(this.windowMs, "windowMs");
     assertPositiveFinite(this.maxSegmentMs, "maxSegmentMs");
     assertPositiveFinite(this.silenceTimeoutMs, "silenceTimeoutMs");
+    if (!Number.isFinite(this.splitSearchMs) || this.splitSearchMs < 0) {
+      throw new RangeError("splitSearchMs must be a non-negative finite number");
+    }
     if (!Number.isInteger(this.preRollFrames) || this.preRollFrames < 0 || this.preRollFrames > 10) {
       throw new RangeError("preRollFrames must be an integer within [0, 10]");
     }
@@ -150,6 +163,11 @@ export class VadSegmenter {
     if (this.maxSegmentSamples < frameSamples) {
       throw new RangeError("maxSegmentMs must resolve to at least one frame");
     }
+    this.frameSamples = frameSamples;
+    this.splitSearchSamples =
+      this.splitSearchMs === 0
+        ? 0
+        : Math.min(samplesForDurationMs(this.splitSearchMs), Math.floor(this.maxSegmentSamples / 2));
     this.assembler = new PcmFrameAssembler(frameSamples);
     this.segmentBuffer = new Int16Array(this.maxSegmentSamples);
   }
@@ -246,12 +264,37 @@ export class VadSegmenter {
       this.beginSegment();
     }
     if (this.segmentSamples + frame.length > this.maxSegmentSamples) {
+      const cut = this.findSplitPoint();
+      const carried = this.segmentBuffer.slice(cut, this.segmentSamples);
+      this.segmentSamples = cut;
+      this.currentWindows = this.currentWindows.filter((window) => window.endSample <= cut);
       this.finalizeSegment(output);
       this.beginSegment();
+      this.segmentBuffer.set(carried);
+      this.segmentSamples = carried.length;
     }
     this.segmentBuffer.set(frame, this.segmentSamples);
     this.segmentSamples += frame.length;
     this.emitReadyWindows(output);
+  }
+
+  /** Middle of the quietest frame near the end of a full segment, or its end when not searching. */
+  private findSplitPoint(): number {
+    let cut = this.segmentSamples;
+    let quietest = Number.POSITIVE_INFINITY;
+    const earliest = this.segmentSamples - this.splitSearchSamples;
+    for (
+      let start = this.segmentSamples - this.frameSamples;
+      start >= earliest && start > 0;
+      start -= this.frameSamples
+    ) {
+      const rms = computeRmsLevel(this.segmentBuffer.subarray(start, start + this.frameSamples));
+      if (rms < quietest) {
+        quietest = rms;
+        cut = start + Math.floor(this.frameSamples / 2);
+      }
+    }
+    return cut;
   }
 
   private beginSegment(): void {

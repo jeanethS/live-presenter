@@ -1,4 +1,3 @@
-import { DropOldestBuffer } from "../audio/drop-oldest-buffer.js";
 import { PCM_SAMPLE_RATE_HZ } from "../audio/pcm.js";
 import {
   VadSegmenter,
@@ -20,12 +19,20 @@ import { toErrorMessage } from "./streaming-transport.js";
 
 const MAX_WHISPER_PROMPT_CHARS = 800;
 
+/**
+ * Longest stretch of speech without a pause sent as one utterance. Longer keeps
+ * phrases whole; shorter gives results sooner when partials are off.
+ */
+export const DEFAULT_WHISPER_MAX_SEGMENT_MS = 8_000;
+
 export interface WhisperWindowRequest {
   readonly samples: Int16Array;
   readonly sampleRate: typeof PCM_SAMPLE_RATE_HZ;
   readonly initialPrompt: string;
   readonly languageHint: AsrLanguageHint;
   readonly isSegmentFinal: boolean;
+  /** Aborted when the result is no longer needed; honoring it is optional. */
+  readonly signal?: AbortSignal;
 }
 
 export interface WhisperWindowResponse {
@@ -45,7 +52,6 @@ export interface WhisperWindowTranscriber {
 export interface LocalWhisperAsrProviderOptions {
   readonly transcriber: WhisperWindowTranscriber;
   readonly vad?: Omit<VadSegmenterOptions, "role">;
-  readonly queueCapacity?: number;
   readonly segmentIdPrefix?: string;
   /** Emit cumulative partial transcriptions mid-utterance (default true). Set false for remote WAN workers. */
   readonly emitPartials?: boolean;
@@ -85,7 +91,10 @@ export function buildWhisperDomainPrompt(
  *   consonant preservation) so silence never causes Whisper hallucinations.
  * - Sends the full finalized utterance on segment end (never just the tail
  *   window) and cumulative speech on partials when `emitPartials` is enabled.
- * - Uses a bounded `DropOldestBuffer` so producers never block on slow inference.
+ * - Never blocks producers on slow inference: only the newest partial of a segment
+ *   waits, a final cancels its segment's partials, and finals are never dropped.
+ * - Cuts speech that never pauses at the quietest point of the last second before
+ *   `maxSegmentMs`, without losing or repeating samples.
  * - Builds a bounded domain + glossary `initialPrompt` and defaults to multilingual
  *   `"auto"` (never hardcoding Spanish).
  * - Keeps listening after a failed transcription: reports `degraded` once per
@@ -97,7 +106,10 @@ export class LocalWhisperAsrProvider implements AsrProvider {
 
   private readonly transcriber: WhisperWindowTranscriber;
   private readonly segmenter: VadSegmenter;
-  private readonly queue: DropOldestBuffer<PendingWindowJob>;
+  /** Finals in order, then at most one partial, which belongs to the segment still open. */
+  private queue: PendingWindowJob[] = [];
+  private inFlight: { readonly job: PendingWindowJob; readonly controller: AbortController } | undefined;
+  private supersededPartials = 0;
   private readonly segmentIdPrefix: string;
   private readonly emitPartials: boolean;
   private readonly idleFlushMs: number | undefined;
@@ -128,19 +140,20 @@ export class LocalWhisperAsrProvider implements AsrProvider {
       windowMs: 480,
       overlapMs: 160,
       silenceTimeoutMs: 240,
-      maxSegmentMs: 4_000,
+      maxSegmentMs: DEFAULT_WHISPER_MAX_SEGMENT_MS,
+      splitSearchMs: 1_000,
       preRollFrames: 2,
       preserveIntraSpeechSilence: true,
       ...options.vad
     });
-    this.queue = new DropOldestBuffer<PendingWindowJob>(options.queueCapacity ?? 8);
     this.segmentIdPrefix = options.segmentIdPrefix ?? "whisper";
     this.emitPartials = options.emitPartials ?? true;
     this.idleFlushMs = options.idleFlushMs;
   }
 
+  /** Partials skipped because a newer partial or their final replaced them. */
   get droppedWindows(): number {
-    return this.queue.droppedCount;
+    return this.supersededPartials;
   }
 
   async start(options: AsrStartOptions): Promise<void> {
@@ -159,7 +172,8 @@ export class LocalWhisperAsrProvider implements AsrProvider {
     this.languageHint = languageHint;
     this.clearIdleFlushTimer();
     this.segmenter.reset();
-    this.queue.reset();
+    this.queue = [];
+    this.supersededPartials = 0;
     this.currentSegmentId = undefined;
     this.degraded = false;
     this.listening = true;
@@ -170,7 +184,8 @@ export class LocalWhisperAsrProvider implements AsrProvider {
     this.listening = false;
     this.clearIdleFlushTimer();
     this.segmenter.reset();
-    this.queue.clear();
+    this.queue = [];
+    this.inFlight?.controller.abort();
     this.currentSegmentId = undefined;
     if (this.drainPromise !== undefined) {
       await this.drainPromise;
@@ -238,7 +253,7 @@ export class LocalWhisperAsrProvider implements AsrProvider {
     if (output.segments.length > 0) {
       for (const segment of output.segments) {
         const segmentId = this.ensureSegmentId();
-        this.queue.push({
+        this.enqueue({
           segmentId,
           samples: segment.samples,
           isSegmentFinal: true
@@ -249,20 +264,34 @@ export class LocalWhisperAsrProvider implements AsrProvider {
       const segmentId = this.ensureSegmentId();
       if (this.emitPartials) {
         const active = this.segmenter.getActiveSegmentSamples();
-        for (const window of output.windows) {
-          const end = Math.min(active.length, window.endSample);
-          const samples = end > 0 ? active.slice(0, end) : window.samples;
-          this.queue.push({
-            segmentId,
-            samples,
-            isSegmentFinal: false
-          });
+        const newest = output.windows.at(-1);
+        if (newest !== undefined) {
+          const end = Math.min(active.length, newest.endSample);
+          const samples = end > 0 ? active.slice(0, end) : newest.samples;
+          this.enqueue({ segmentId, samples, isSegmentFinal: false });
         }
       }
     }
 
-    if (this.queue.size > 0 && !this.draining) {
+    if (this.queue.length > 0 && !this.draining) {
       this.drainPromise = this.drainQueue();
+    }
+  }
+
+  private enqueue(job: PendingWindowJob): void {
+    const finals = this.queue.filter((pending) => pending.isSegmentFinal);
+    this.supersededPartials += this.queue.length - finals.length;
+    this.queue = [...finals, job];
+    const running = this.inFlight;
+    if (
+      job.isSegmentFinal &&
+      running !== undefined &&
+      !running.job.isSegmentFinal &&
+      !running.controller.signal.aborted
+    ) {
+      // The final contains everything the running partial would report.
+      this.supersededPartials += 1;
+      running.controller.abort();
     }
   }
 
@@ -289,14 +318,12 @@ export class LocalWhisperAsrProvider implements AsrProvider {
   private async drainQueue(): Promise<void> {
     this.draining = true;
     try {
-      while (this.listening && this.queue.size > 0) {
-        const jobs = this.queue.drain();
-        for (const job of jobs) {
-          if (!this.listening) {
-            return;
-          }
-          await this.runJob(job);
+      while (this.listening) {
+        const job = this.queue.shift();
+        if (job === undefined) {
+          return;
         }
+        await this.runJob(job);
       }
     } finally {
       this.draining = false;
@@ -308,17 +335,21 @@ export class LocalWhisperAsrProvider implements AsrProvider {
     const initialPrompt = buildWhisperDomainPrompt(this.domainContext, this.glossaryBias);
     let response: WhisperWindowResponse;
     let text: string;
+    const controller = new AbortController();
+    this.inFlight = { job, controller };
     try {
       response = await this.transcriber.transcribeWindow({
         samples: job.samples,
         sampleRate: PCM_SAMPLE_RATE_HZ,
         initialPrompt,
         languageHint: this.languageHint,
-        isSegmentFinal: job.isSegmentFinal
+        isSegmentFinal: job.isSegmentFinal,
+        signal: controller.signal
       });
       text = response.text.trim();
     } catch (error) {
-      if (this.listening && !this.degraded) {
+      // A cancelled request says nothing about the health of the worker.
+      if (this.listening && !this.degraded && !controller.signal.aborted) {
         this.degraded = true;
         this.emitStatus({
           state: "degraded",
@@ -326,6 +357,8 @@ export class LocalWhisperAsrProvider implements AsrProvider {
         });
       }
       return;
+    } finally {
+      this.inFlight = undefined;
     }
 
     // Leave safe-hold before emitting, so this transcript can be routed.
