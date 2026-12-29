@@ -14,13 +14,13 @@ Set up the cloud workspace with `Jrgil20/dev-ai-toolkit` and the `Jrgil20/live-p
 
 | # | Prompt/instruction (summary) | Generated output (summary) | Accepted as-is |
 | --- | --- | --- | --- |
-| 1 | Set up the environment, install `Jrgil20/dev-ai-toolkit`, and remember `Jrgil20/live-presenter` is a fork of `jeanethS/live-presenter`. | Configured `pyyaml`, initialized `dev-ai-toolkit` submodules and skill symlinks for Antigravity and Claude Code, added `upstream` remote (`jeanethS/live-presenter`), installed `pnpm` dependencies, verified both repos, and persisted `/home/antigravity/env-setup.sh`. | Yes (project-scoped setup script selected by user) |
+| 1 | Set up the environment, install `Jrgil20/dev-ai-toolkit`, and remember `Jrgil20/live-presenter` is a fork of `jeanethS/live-presenter`. | Configured `pyyaml`, initialized `dev-ai-toolkit` submodules and skill symlinks for Antigravity and Claude Code, added `upstream` remote (`jeanethS/live-presenter`), installed `pnpm` dependencies, verified both repos, and persisted `<local-home>/env-setup.sh`. | Yes (project-scoped setup script selected by user) |
 | 2 | Improve Lane B and take care of everything remaining outside RunPod model hosting. | Implemented `audioInputMode` (`"raw-pcm"` \| `"vad-windows"`) and `flush?()` on `AsrProvider`; updated `AudioAsrPipeline` for gapless raw-PCM forwarding while preserving VAD `LISTENING` pulses; added `preRollFrames` and `preserveIntraSpeechSilence` to `VadSegmenter`; fixed `LocalWhisperAsrProvider` full-utterance finalization, `emitPartials` and `idleFlushMs`; added `OpenAiWhisperTranscriber`, `createAsrProviderFromEnv`, `ROUTER_PROVIDER=runpod\|vllm`, `ROUTER_JSON_MODE=false`, `<think>` stripping, bounded server context (`8` sentences), `/ws/session` disconnect flush, `QA_ASR_ENABLED=1` wiring, and regression tests (`runpod-and-raw-audio.test.ts`). | Yes |
 | 3 | Document the changes and merge them into `main`. | Updated `README.md`, `STATUS.md`, `docs/10-ai-usage.md`, `docs/11-audio-provider-evaluation.md`, `apps/lane-b/evidence/2026-12-21-engine-e2e-local.md`, `odd/tasks/minimal-mvp-handoff.md`, `ai-usage/INDEX.md`, and this report; fast-forward merged into `main` and pushed to `origin/main`. | Yes |
 
 ## Human modifications
 
-None to generated files. Human directives: selected project-scoped `/home/antigravity/env-setup.sh` so upstream git history stayed clean; scoped the implementation to Lane B while reserving live RunPod model deployment for the maintainer; requested documentation and merge into fork `main`.
+None to generated files. Human directives: selected project-scoped `<local-home>/env-setup.sh` so upstream git history stayed clean; scoped the implementation to Lane B while reserving live RunPod model deployment for the maintainer; requested documentation and merge into fork `main`.
 
 ## Validation performed
 
@@ -48,5 +48,5 @@ None to generated files. Human directives: selected project-scoped `/home/antigr
 ## Session summary
 
 - **Estimated duration**: 4 user turns; wall-clock duration not measured.
-- **Key human decisions**: Persist setup via project-scoped `/home/antigravity/env-setup.sh`; keep live RunPod model deployment separate from Lane B code hardening; document and merge into fork `main`.
+- **Key human decisions**: Persist setup via project-scoped `<local-home>/env-setup.sh`; keep live RunPod model deployment separate from Lane B code hardening; document and merge into fork `main`.
 - **Usage pattern**: Directive — scoped environment setup, Lane B hardening, and documentation/merge.

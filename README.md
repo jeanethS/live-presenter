@@ -75,7 +75,7 @@ live-presenter/
 ├── docs/                  # Structured specifications derived from the proposal
 │   ├── 00-proposal-original.md
 │   ├── 01-vision-and-scope.md ... 11-audio-provider-evaluation.md
-│   └── adr/               # Architecture Decision Records (Proposed)
+│   └── adr/               # Architecture Decision Records (0001–0007 Proposed, 0008 Accepted)
 ├── apps/lane-a/           # Lane A React/Vite stage, private HUD, 15 templates, tests
 ├── apps/lane-b/           # Lane B TypeScript package (audio/ASR/router, WS server, replay harness)
 ├── packages/contracts/    # Shared contract 0.3.0 TypeScript types + whitelist (@live-presenter/contracts)
@@ -118,7 +118,7 @@ Lane split: **Lane A** frontend/HUD (Jean) and **Lane B** audio/router/whitelist
 | [`docs/10-ai-usage.md`](./docs/10-ai-usage.md) | AI governance, audit findings and live Jesús + Jean decision ledger |
 | [`docs/11-audio-provider-evaluation.md`](./docs/11-audio-provider-evaluation.md) | Audio/intelligence provider candidates, evaluation protocol and Lane B status |
 | [`rules/`](./rules/README.md) | Normative rules (`R-CI`, `R-AU`, `R-RT`, `R-UI`, `R-SC`) |
-| [`docs/adr/`](./docs/adr/README.md) | Decision records, currently Proposed |
+| [`docs/adr/`](./docs/adr/README.md) | Decision records: 0001–0007 Proposed, 0008 Accepted |
 
 ## Contributing
 

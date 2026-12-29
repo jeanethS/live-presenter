@@ -6,7 +6,7 @@ Real-time AI presentation copilot: a pre-compiled scene graph plus a semantic ro
 
 ## Status
 
-Both lane slices are implemented and the minimal-MVP integration is in progress (2026-12-16): Lane A stage/HUD/templates and Lane B audio/ASR/router/WS server are on `main`, with HUD trace sync wired and open contract/integration points remaining. Real cloud provider benchmarks, real-key semantic validation and Google STT/Gemini live integrations are post-MVP. See `STATUS.md`. The original proposal is preserved verbatim in `docs/00-proposal-original.md`; structured specs live in `docs/` and normative agent rules in `rules/`.
+Both lane slices are implemented and the minimal-MVP integration is in progress (2026-12-29): Lane A stage/HUD/templates and Lane B audio/ASR/router/WS server are on `main`, with HUD trace sync wired and open contract/integration points remaining. Real cloud provider benchmarks, real-key semantic validation and Google STT/Gemini live integrations are post-MVP. See `STATUS.md`. The original proposal is preserved verbatim in `docs/00-proposal-original.md`; structured specs live in `docs/` and normative agent rules in `rules/`.
 
 ## Start here
 
@@ -23,7 +23,7 @@ Both lane slices are implemented and the minimal-MVP integration is in progress 
 | `docs/09-competitive-review.md` | Competitor comparison, pre-freeze findings and interruption rehearsal |
 | `docs/10-ai-usage.md` | AI governance, audit findings and joint human decision ledger |
 | `docs/11-audio-provider-evaluation.md` | Audio/intelligence provider candidates, evaluation protocol and Lane B status |
-| `docs/adr/` | Architecture Decision Records (currently Proposed) |
+| `docs/adr/` | Architecture Decision Records (0001–0007 Proposed, 0008 Accepted) |
 | `rules/` | Hard invariants; IDs (`R-*`) are referenced by docs and tests |
 | `schemas/` | Normative JSON Schemas for the shared contract |
 | `examples/manifest.example.json` | Valid reference manifest for the MVP (4 nodes + 3 QA cards) |

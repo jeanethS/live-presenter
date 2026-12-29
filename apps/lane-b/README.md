@@ -85,10 +85,29 @@ which also carries HUD state and manual controls (`R-AU-07`).
 
 ## Environment
 
-Copy root `.env.example` to `.env` (never commit secrets) or export the
-variables in the shell. Every variable is optional, and a blank or
-whitespace-only value counts as unset: a blank `LANE_B_HOST` stays on loopback
-and a blank key does not hide its fallback. `ASR_PROVIDER` selects:
+Nothing loads `.env` automatically. Copy the root `.env.example` to `.env`
+(never commit it), then start the server in one of these ways.
+
+With Node reading the file, on any system:
+
+```bash
+cd apps/lane-b
+node --env-file=../../.env --import tsx src/server/run-lane-b-server.ts
+```
+
+Or, in a POSIX shell at the repository root, by exporting it first:
+
+```bash
+set -a; . ./.env; set +a
+pnpm --filter @live-presenter/lane-b proxy
+```
+
+The second form runs the file as shell code, so quote values with spaces or
+symbols. Variables exported by hand work too.
+
+Every variable is optional, and a blank or whitespace-only value counts as
+unset: a blank `LANE_B_HOST` stays on loopback and a blank key does not hide its
+fallback. `ASR_PROVIDER` selects:
 
 - `simulated` (default, empty on server) or `scripted` (built-in demo utterances over `/ws/session`)
 - `assemblyai` (`ASSEMBLYAI_API_KEY`, `ASSEMBLYAI_MODEL`) or `deepgram` (`DEEPGRAM_API_KEY`, `DEEPGRAM_MODEL`)

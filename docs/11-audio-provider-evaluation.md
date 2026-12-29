@@ -316,7 +316,7 @@ Both RunPod/OpenAI-compatible seams were run against real GPU Pods from the loca
 | Semantic router (`ROUTER_PROVIDER=vllm`) | vLLM `v0.32.0`, `Qwen/Qwen2.5-3B-Instruct`, NVIDIA RTX 4090 | 6 utterances: correct `HOLD` on the negated and off-domain phrases and the next pending step for «siguiente punto»; missed both node jumps and preloaded a step on the ambiguous phrase. 1,316–3,753 ms per call. |
 
 - **ASR quality:** `faster-whisper-small` produced Spanish recognition errors, English and Urdu-script drift, and glossary-prompt hallucinations. Some take3 `HOLD`s come from hallucinated text, so they are not a false-positive measurement.
-- **Router quality:** the 3B model is unreliable for this task, and two of six calls exceeded the default 2,500 ms semantic timeout. An earlier attempt during endpoint warm-up confirmed live that provider timeouts and errors fail safe to `HOLD`.
+- **Router quality:** the 3B model is unreliable for this task, and two of six calls exceeded the default 2,500 ms semantic timeout ([details](../apps/lane-b/evidence/2026-12-29-live-runpod-validation.md)), so with that default they would end in `HOLD`. An earlier attempt during endpoint warm-up confirmed live that provider timeouts and errors fail safe to `HOLD`.
 - **Not covered:** the keyed RunPod queue gateway (`/openai/v1`), `/ws/session` with live ASR, `mic_qa`, and any real-key cloud provider.
 - **`D-07` table:** the `faster-whisper` column above stays `Pending`. Replay delivery latency is measured from the last chunk sent, not from speech end.
 
