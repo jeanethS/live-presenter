@@ -1,15 +1,16 @@
 .approval {
-  max-width: 82rem; margin: auto; padding: clamp(20px, 4vw, 64px);
+  max-width: 82rem; margin: auto; padding: clamp(20px, 3vw, 40px);
   line-height: 1.5; overflow-wrap: anywhere;
 }
-.approval:has(aside) { display: grid; grid-template-columns: minmax(260px, 29%) minmax(0, 1fr); gap: 5%; }
-.approval aside { position: sticky; top: 2rem; align-self: start; max-height: calc(100dvh - 4rem); overflow: auto; padding: 4px; }
-.approval h1 { margin: 2rem 0 1rem; font-size: clamp(1.85rem, 2.6vw, 2.5rem); line-height: 1.09; letter-spacing: -.05em; text-wrap: balance; }
+.approval form { display: grid; grid-template-columns: minmax(260px, 29%) minmax(0, 1fr); gap: 5%; }
+.approval aside { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; height: calc(100dvh - 48px); }
+.approval h1 { margin: 1.5rem 0 .75rem; font-size: clamp(1.6rem, 2.2vw, 2.25rem); line-height: 1.09; letter-spacing: -.05em; text-wrap: balance; }
 .approval :is(h1, h2, .brand) { font-weight: 600; }
-.approval aside p, .approval nav a { color: var(--hud-muted); }
+.approval nav a { color: var(--hud-muted); }
 .approval a { color: var(--hud-accent); text-decoration: none; }
-.approval nav { display: grid; margin: 2rem 0; counter-reset: scene; }
-.approval nav a { padding: .75rem 0; border-bottom: 1px solid var(--hud-line); }
+/* A long talk scrolls here, so the approval box below never leaves the screen. */
+.approval nav { flex: 0 1 auto; min-height: 0; overflow: auto; margin: 1rem 0; counter-reset: scene; }
+.approval nav a { padding: .5rem 0; border-bottom: 1px solid var(--hud-line); }
 .approval nav a::before { counter-increment: scene; content: counter(scene, decimal-leading-zero); margin-right: 1rem; font: var(--caption) var(--mono); color: var(--hud-muted); }
 .approval a:hover { color: white; text-decoration: underline; }
 .approval section {
@@ -36,21 +37,23 @@
 .approval-error { color: var(--danger); margin: 0.75rem 0 0; }
 .approval-note { border-left: 4px solid var(--hud-accent); padding-left: 0.75rem; }
 .approval [tabindex="-1"]:focus-visible { outline: 3px solid var(--hud-accent); outline-offset: 3px; }
-/* Always in view, so the reviewer sees what is left to do. */
-.approval-actions { position: sticky; bottom: 12px; z-index: 1; display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; border-color: var(--hud-line-strong); }
-.approval-actions > div { flex: 1 1 14rem; }
-.approval .approval-actions button { margin: 0; }
-.approval-actions > p { flex-basis: 100%; margin: 0; font-size: var(--body); }
+.approval-actions { flex: none; display: grid; gap: 12px; margin-top: auto; border-color: var(--hud-line-strong); }
+.approval .approval-actions button { width: 100%; margin: 0; }
+.approval-actions > p { margin: 0; font-size: var(--body); }
 .approval-hint, .approval-summary { color: var(--hud-muted); }
-/* Very short windows and high zoom: the bar would cover the content it asks to review. */
-@media (max-height: 420px) { .approval-actions { position: static; } }
+.approval aside .approval-summary { margin: 0; }
 .content-review { width: min(70rem, 94vw); max-height: 92dvh; margin: auto; padding: 0 20px 20px; overflow: auto; overscroll-behavior: contain; color: var(--hud-ink); background: var(--hud-bg); border: 1px solid var(--hud-line); border-radius: var(--radius); }
 .content-review::backdrop { background: var(--hud-scrim); }
 .content-review > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding-block: 16px; background: var(--hud-bg); }
 .content-review > header :is(h2, button, p) { margin: 0; }
 
 @media (max-width: 760px), (max-height: 660px) {
-  .approval:has(aside) { display: block; }
-  .approval aside { position: static; max-height: none; margin-bottom: 2rem; }
+  /* One column: the approval box leaves the side panel and stays at the bottom of the window. */
+  .approval form { display: flex; flex-direction: column; gap: 0; }
+  .approval aside { display: contents; }
+  .approval-actions { order: 1; position: sticky; bottom: 12px; z-index: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 12px; }
+  .approval-actions > p { grid-column: 1 / -1; }
   .approval .qa-card[data-image] { display: flex; flex-direction: column; }
 }
+/* Very short windows and high zoom: the box would cover the content it asks to review. */
+@media (max-height: 420px) { .approval-actions { position: static; } }

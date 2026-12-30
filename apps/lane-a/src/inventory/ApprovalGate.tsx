@@ -101,22 +101,18 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
   }
   return (
     <main className="approval">
-      <aside>
-        <div className="brand">Live Presenter</div>
-        <h1 tabIndex={-1} ref={(el) => { landing.current = el; }}>{manifest.meta.title}</h1>
-        <p className="approval-summary">
-          Revisa todo antes de aprobar: {describeInventory(manifest)}. Es lo único que podrá verse en el escenario.
-        </p>
-        <nav aria-label="Contenido">
-          {manifest.nodes.map((node) => <a key={node.topic_id} href={`#n-${node.topic_id}`}>{node.title}</a>)}
-          <a href="#qa-bank">Tarjetas de preguntas</a>
-        </nav>
-      </aside>
-      <div>
-        {state.stale && <p className="approval-note">El contenido cambió desde la última aprobación. Hay que revisarlo y aprobarlo de nuevo.</p>}
-        <form aria-label="Revisión del contenido" onSubmit={(e) => void approve(e)} noValidate>
-          <InventoryList manifest={manifest} />
-          {/* Sticky, so the reviewer always sees what is left to do. */}
+      <form aria-label="Revisión del contenido" onSubmit={(e) => void approve(e)} noValidate>
+        <aside>
+          <div className="brand">Live Presenter</div>
+          <h1 tabIndex={-1} ref={(el) => { landing.current = el; }}>{manifest.meta.title}</h1>
+          <p className="approval-summary">
+            Revisa todo antes de aprobar: {describeInventory(manifest)}. Es lo único que podrá verse en el escenario.
+          </p>
+          <nav aria-label="Contenido">
+            {manifest.nodes.map((node) => <a key={node.topic_id} href={`#n-${node.topic_id}`}>{node.title}</a>)}
+            <a href="#qa-bank">Tarjetas de preguntas</a>
+          </nav>
+          {/* Always in view, so the reviewer sees what is left to do. */}
           <footer className="panel approval-actions">
             <div>
               <label htmlFor="approver">Nombre de quien aprueba</label>
@@ -144,8 +140,12 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
               <p id="approver-hint" className="approval-hint">Obligatorio. Al aprobar se abre el panel.</p>
             )}
           </footer>
-        </form>
-      </div>
+        </aside>
+        <div>
+          {state.stale && <p className="approval-note">El contenido cambió desde la última aprobación. Hay que revisarlo y aprobarlo de nuevo.</p>}
+          <InventoryList manifest={manifest} />
+        </div>
+      </form>
     </main>
   );
 }
