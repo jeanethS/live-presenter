@@ -162,8 +162,8 @@ test("AssemblyAiAsrProvider builds streaming config, maps turn_order to segment_
   ]);
 
   provider.pushAudioChunk(Int16Array.from([1, -1]));
-  const binary = socket.sent.find((entry): entry is Uint8Array => entry instanceof Uint8Array);
-  assert.deepEqual(Array.from(binary ?? []), [1, 0, 255, 255]);
+  // Below the 50 ms target frame: buffered until more audio arrives or stop() flushes it.
+  assert.equal(socket.sent.some((entry) => entry instanceof Uint8Array), false);
 
   provider.updateBias({ glossaryBias: ["embedding"] });
   assert.deepEqual(jsonSent(socket).at(-1), {
@@ -172,6 +172,11 @@ test("AssemblyAiAsrProvider builds streaming config, maps turn_order to segment_
   });
 
   await provider.stop();
+  const binaries = socket.sent.filter((entry): entry is Uint8Array => entry instanceof Uint8Array);
+  assert.equal(binaries.length, 1);
+  // The tail is padded to AssemblyAI's 20 ms minimum instead of an invalid 0.125 ms frame.
+  assert.equal(binaries[0]?.byteLength, 640);
+  assert.deepEqual(Array.from(binaries[0]!.subarray(0, 4)), [1, 0, 255, 255]);
   assert.deepEqual(jsonSent(socket).at(-1), { type: "Terminate" });
   assert.equal(socket.closed, true);
   assert.equal(statuses.at(-1)?.state, "stopped");

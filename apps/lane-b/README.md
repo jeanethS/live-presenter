@@ -110,7 +110,7 @@ unset: a blank `LANE_B_HOST` stays on loopback and a blank key does not hide its
 fallback. `ASR_PROVIDER` selects:
 
 - `simulated` (default, empty on server) or `scripted` (built-in demo utterances over `/ws/session`)
-- `assemblyai` (`ASSEMBLYAI_API_KEY`, `ASSEMBLYAI_MODEL`) or `deepgram` (`DEEPGRAM_API_KEY`, `DEEPGRAM_MODEL`)
+- `assemblyai` (`ASSEMBLYAI_API_KEY`, `ASSEMBLYAI_MODEL`) or `deepgram` (`DEEPGRAM_API_KEY`, `DEEPGRAM_MODEL`); AssemblyAI audio is re-framed into 20–1000 ms binary messages (large chunks split at 1000 ms, a sub-20 ms tail is zero-padded to 20 ms on stop)
 - `whisper` / `local-whisper` / `http-whisper` (`LocalWhisperAsrProvider` + `HttpWhisperWindowTranscriber`, configured via `WHISPER_WORKER_URL`, default `http://127.0.0.1:8790/transcribe`, the port of the local worker in `tools/engine-e2e`; optional `WHISPER_API_KEY` / `RUNPOD_API_KEY`)
 - `openai-whisper` / `runpod-whisper` (`LocalWhisperAsrProvider` + `OpenAiWhisperTranscriber` multipart WAV `/audio/transcriptions`, configured via `WHISPER_BASE_URL`, `WHISPER_MODEL`, and the keys below; `runpod-whisper` requires `WHISPER_BASE_URL`)
 

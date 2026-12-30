@@ -1,4 +1,5 @@
 import type { TranscriptUpdateEvent } from "@live-presenter/contracts";
+import { samplesForDurationMs } from "../audio/pcm.js";
 import {
   DEFAULT_ASR_LANGUAGE_HINT,
   type AsrBiasUpdate,
@@ -21,6 +22,11 @@ import {
 } from "./streaming-transport.js";
 
 export const ASSEMBLYAI_STREAMING_ENDPOINT = "wss://streaming.assemblyai.com/v3/ws";
+/** AssemblyAI v3 rejects binary audio messages outside 20–1000 ms. */
+export const ASSEMBLYAI_MIN_AUDIO_MESSAGE_MS = 20;
+export const ASSEMBLYAI_MAX_AUDIO_MESSAGE_MS = 1_000;
+const MIN_AUDIO_MESSAGE_SAMPLES = samplesForDurationMs(ASSEMBLYAI_MIN_AUDIO_MESSAGE_MS);
+const MAX_AUDIO_MESSAGE_SAMPLES = samplesForDurationMs(ASSEMBLYAI_MAX_AUDIO_MESSAGE_MS);
 
 const MAX_PROMPT_CHARS = 400;
 const MAX_KEYTERMS = 100;
@@ -44,6 +50,13 @@ export interface AssemblyAiAsrProviderOptions {
 
 function normalizePrompt(text: string): string {
   return text.trim().slice(0, MAX_PROMPT_CHARS);
+}
+
+function concatSamples(first: Int16Array, second: Int16Array): Int16Array {
+  const combined = new Int16Array(first.length + second.length);
+  combined.set(first, 0);
+  combined.set(second, first.length);
+  return combined;
 }
 
 function getCloseCode(event: unknown): number | undefined {
@@ -84,6 +97,7 @@ export class AssemblyAiAsrProvider implements AsrProvider {
   private listening = false;
   private stopping = false;
   private failed = false;
+  private pendingAudio: Int16Array = new Int16Array(0);
 
   constructor(options: AssemblyAiAsrProviderOptions) {
     if (options.apiKey.trim().length === 0) {
@@ -120,6 +134,7 @@ export class AssemblyAiAsrProvider implements AsrProvider {
     this.stopping = false;
     this.failed = false;
     this.listening = false;
+    this.pendingAudio = new Int16Array(0);
     this.emitStatus({ state: "connecting" });
 
     let socket: AsrSocket;
@@ -180,14 +195,22 @@ export class AssemblyAiAsrProvider implements AsrProvider {
       pending.reject(new Error("AssemblyAiAsrProvider stopped before start completed"));
     }
     const socket = this.socket;
-    this.socket = undefined;
-    if (socket !== undefined) {
+    if (socket !== undefined && this.listening && !this.failed) {
       try {
-        if (this.listening && !this.failed) {
-          socket.send(JSON.stringify({ type: "Terminate" }));
-        }
+        // Flush the buffered tail before Terminate (padded to the 20 ms minimum if needed).
+        this.drainAudio(true);
       } catch {
         // Ignore transport errors during shutdown.
+      }
+    }
+    this.socket = undefined;
+    if (socket !== undefined) {
+      if (this.listening && !this.failed) {
+        try {
+          socket.send(JSON.stringify({ type: "Terminate" }));
+        } catch {
+          // Ignore transport errors during shutdown.
+        }
       }
       try {
         socket.close();
@@ -195,6 +218,7 @@ export class AssemblyAiAsrProvider implements AsrProvider {
         // Ignore transport errors during shutdown.
       }
     }
+    this.pendingAudio = new Int16Array(0);
     this.listening = false;
     this.emitStatus({ state: "stopped" });
   }
@@ -206,11 +230,47 @@ export class AssemblyAiAsrProvider implements AsrProvider {
     if (chunk.length === 0) {
       return;
     }
+    this.pendingAudio =
+      this.pendingAudio.length === 0 ? chunk : concatSamples(this.pendingAudio, chunk);
     try {
-      this.socket.send(pcm16ToBytes(chunk));
+      this.drainAudio(false);
     } catch (error) {
       this.handleFailure(`AssemblyAI audio send failed: ${toErrorMessage(error)}`);
     }
+  }
+
+  /**
+   * Sends buffered audio in valid AssemblyAI frames (20–1000 ms). Any buffered
+   * block of at least 20 ms is sent immediately (up to 1000 ms per message);
+   * larger blocks are split into 1000 ms frames. On flush, a tail shorter than
+   * 20 ms is padded with silence instead of sending an undersized binary
+   * message that would close the session.
+   */
+  private drainAudio(flush: boolean): void {
+    const socket = this.socket;
+    if (socket === undefined) {
+      return;
+    }
+    const samples = this.pendingAudio;
+    let offset = 0;
+    while (samples.length - offset >= MIN_AUDIO_MESSAGE_SAMPLES) {
+      const frameLength = Math.min(samples.length - offset, MAX_AUDIO_MESSAGE_SAMPLES);
+      socket.send(pcm16ToBytes(samples.subarray(offset, offset + frameLength)));
+      offset += frameLength;
+    }
+    let remainder = samples.subarray(offset);
+    if (flush && remainder.length > 0) {
+      let tail = remainder;
+      if (tail.length < MIN_AUDIO_MESSAGE_SAMPLES) {
+        tail = new Int16Array(MIN_AUDIO_MESSAGE_SAMPLES);
+        tail.set(remainder);
+      }
+      socket.send(pcm16ToBytes(tail));
+      remainder = new Int16Array(0);
+    } else if (remainder.length > 0) {
+      remainder = remainder.slice();
+    }
+    this.pendingAudio = remainder.length === 0 ? new Int16Array(0) : remainder;
   }
 
   updateBias(update: AsrBiasUpdate): void {
@@ -377,6 +437,7 @@ export class AssemblyAiAsrProvider implements AsrProvider {
     }
     this.failed = true;
     this.listening = false;
+    this.pendingAudio = new Int16Array(0);
     const pending = this.pendingStart;
     this.pendingStart = undefined;
     this.emitStatus({ state: "degraded", reason });
