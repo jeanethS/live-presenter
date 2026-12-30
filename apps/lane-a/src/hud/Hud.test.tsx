@@ -21,7 +21,7 @@ const session = (v: Partial<ConfirmedView> = {}, history: Session["history"] = [
   view: view(v), history, blacklist: null, cooldownUntil: 0, trace: []
 });
 const actions = (): HudActions => ({
-  intent: vi.fn(), acceptProposal: vi.fn(), cancelProposal: vi.fn(), setMode: vi.fn(), simulate: vi.fn(), setTemplate: vi.fn(), takeControl: vi.fn()
+  intent: vi.fn(), acceptProposal: vi.fn(), cancelProposal: vi.fn(), setMode: vi.fn(), simulate: vi.fn(), setTemplate: vi.fn(), takeControl: vi.fn(), toggleMic: vi.fn()
 });
 const proposal = (over: Partial<Proposal> = {}): Proposal => ({
   id: "p1", intent: { type: "goto", nodeId: "node_metrics" }, confidence: 0.82, stateVersion: 1, countdownEndsAt: null, ...over
@@ -31,7 +31,7 @@ function setup(over: Partial<HudProps> = {}) {
   const a = actions();
   const props: HudProps = {
     manifest, session: session(), proposal: null, mode: "copilot", segments: [], listening: false,
-    link: "online", notice: null, templateId: null, scenarios: [{ id: "s1", label: "Salto a métricas" }], actions: a, ...over
+    link: "online", mic: "off", notice: null, templateId: null, scenarios: [{ id: "s1", label: "Salto a métricas" }], actions: a, ...over
   };
   render(<Hud {...props} />);
   return a;
@@ -44,6 +44,14 @@ const isDisabled = (el: HTMLElement) => el.getAttribute("aria-disabled") === "tr
 afterEach(cleanup);
 
 describe("Now", () => {
+  it("uses the public stage for a non-interactive monitor", () => {
+    setup({ proposal: proposal() });
+    const monitor = screen.getByTitle("Vista del escenario");
+    expect(monitor.getAttribute("src")).toBe("/stage/");
+    expect(monitor.hasAttribute("inert")).toBe(true);
+    expect(screen.getByRole("link", { name: /Abrir escenario/ }).getAttribute("href")).toBe("/stage/");
+  });
+
   it("names a step without a title in plain words", () => {
     setup();
     expect(screen.queryByText(/step_arch_code/)).toBeNull();
@@ -57,6 +65,9 @@ describe("Now", () => {
     const items = within(list).getAllByRole("listitem");
     expect(items.length).toBe(arch.steps.length);
     expect(items[0]!.textContent).toContain("Mostrado");
+    expect(items[0]!.textContent).toContain("Título");
+    expect(screen.getByText("Escena 3 / 4")).toBeTruthy();
+    expect(screen.getByText("Paso 2 / 3")).toBeTruthy();
     expect(items[1]!.textContent).toContain("Actual");
     expect(items[2]!.textContent).toContain("Pendiente");
   });
@@ -91,12 +102,15 @@ describe("Proposal", () => {
   it("has a stable empty state", () => {
     setup();
     expect(screen.getByText("Sin sugerencias")).toBeTruthy();
+    expect(btn(/Siguiente/).classList.contains("primary")).toBe(true);
     expect(screen.queryByRole("button", { name: /Confirmar/ })).toBeNull();
   });
 
   it("describes a jump, previews step 0 and shows the percentage", () => {
     const a = setup({ proposal: proposal() });
     expect(screen.getByText("Ir a Métricas de diseño")).toBeTruthy();
+    expect(btn(/Siguiente/).classList.contains("primary")).toBe(false);
+    expect(btn(/Confirmar/).classList.contains("primary")).toBe(true);
     expect(screen.getByTestId("step-preview").textContent).toBe(manifest.nodes.find((n) => n.topic_id === "node_metrics")!.steps[0]!.step_id);
     expect(screen.getByText("82%")).toBeTruthy();
     fireEvent.click(btn(/Confirmar/));
@@ -108,6 +122,7 @@ describe("Proposal", () => {
   it("describes a card and a reveal; hides a null confidence", () => {
     setup({ proposal: proposal({ intent: { type: "show_qa", qaId: "qa_latency" }, confidence: null }) });
     expect(screen.getByText("Mostrar Latencia en vivo")).toBeTruthy();
+    expect(screen.getByTestId("card-preview").textContent).toBe("qa_latency");
     expect(screen.queryByText(/%/)).toBeNull();
     cleanup();
     setup({ proposal: proposal({ intent: { type: "reveal", nodeId: "node_arch", stepIndex: 1 } }) });
@@ -245,7 +260,7 @@ describe("Status", () => {
 
   describe("voice alert", () => {
     const props = {
-      manifest, session: session(), proposal: null, mode: "copilot" as const, segments: [], listening: false,
+      manifest, session: session(), proposal: null, mode: "copilot" as const, segments: [], listening: false, mic: null,
       notice: null, templateId: null, scenarios: [], actions: actions()
     };
     const alertText = () => screen.queryByRole("alert")?.textContent;
@@ -284,7 +299,7 @@ describe("Status", () => {
 
   it("announces new suggestions in a polite live region", () => {
     const props = {
-      manifest, session: session(), mode: "copilot" as const, segments: [], listening: false, link: "online" as const,
+      manifest, session: session(), mode: "copilot" as const, segments: [], listening: false, link: "online" as const, mic: null,
       notice: null, templateId: null, scenarios: [], actions: actions()
     };
     render(<Hud {...props} proposal={proposal()} />);
@@ -294,7 +309,7 @@ describe("Status", () => {
 
   it("announces undo in a polite live region", () => {
     const props = {
-      manifest, mode: "copilot" as const, segments: [], listening: false, link: "online" as const,
+      manifest, mode: "copilot" as const, segments: [], listening: false, link: "online" as const, mic: null,
       proposal: null, notice: null, templateId: null, scenarios: [], actions: actions()
     };
     const history = [{ nodeId: "node_intro", stepIndex: 0, qaId: null }];
@@ -327,7 +342,7 @@ describe("Mode and rehearsal", () => {
 
   it("replaces the confirm button when the suggestion changes, so a click in progress cannot accept the new one", () => {
     const props = {
-      manifest, session: session(), mode: "copilot" as const, segments: [], listening: false, link: "online" as const,
+      manifest, session: session(), mode: "copilot" as const, segments: [], listening: false, link: "online" as const, mic: null,
       notice: null, templateId: null, scenarios: [], actions: actions()
     };
     const { rerender } = render(<Hud {...props} proposal={proposal()} />);
@@ -341,6 +356,7 @@ describe("Mode and rehearsal", () => {
   it("lists scenarios under Ensayo", () => {
     const a = setup();
     expect(screen.getByRole("heading", { name: "Ensayo" })).toBeTruthy();
+    fireEvent.click(screen.getByText("Ensayo"));
     fireEvent.click(btn("Salto a métricas"));
     expect(a.simulate).toHaveBeenCalledWith("s1");
   });
@@ -376,7 +392,7 @@ describe("Focus after click", () => {
 
 describe("Focus when controls run out", () => {
   const props = {
-    manifest, mode: "copilot" as const, segments: [], listening: false, link: "online" as const,
+    manifest, mode: "copilot" as const, segments: [], listening: false, link: "online" as const, mic: null,
     proposal: null, notice: null, templateId: null, scenarios: []
   };
   const history = [{ nodeId: "node_intro", stepIndex: 0, qaId: null }];
@@ -411,6 +427,14 @@ describe("Focus when controls run out", () => {
     btn(/Confirmar/).focus();
     rerender(<Hud {...props} actions={a} session={session({ stepIndex: 1 })} />);
     expect(document.activeElement).toBe(screen.getByRole("region", { name: "Sugerencia" }));
+  });
+
+  it("moves focus to the monitor section when the card closes from its button", () => {
+    const a = actions();
+    const { rerender } = render(<Hud {...props} actions={a} session={session({ qaId: "qa_latency" })} />);
+    btn("Cerrar tarjeta").focus();
+    rerender(<Hud {...props} actions={a} session={session()} />);
+    expect(document.activeElement).toBe(screen.getByRole("region", { name: "Escenario" }));
   });
 
   it("does not take focus after a pointer click", () => {
@@ -469,7 +493,7 @@ describe("Notices, shortcuts and countdown", () => {
   it("replaces the node of a repeated notice inside the same live region, so it is announced again", () => {
     const props = {
       manifest, session: session(), proposal: null, mode: "copilot" as const, segments: [], listening: false,
-      link: "online" as const, templateId: null, scenarios: [], actions: actions()
+      link: "online" as const, mic: null, templateId: null, scenarios: [], actions: actions()
     };
     const { rerender } = render(<Hud {...props} notice={{ id: 1, text: "Ya está en pantalla." }} />);
     const region = screen.getByRole("status");
@@ -499,11 +523,31 @@ describe("Content review", () => {
     HTMLDialogElement.prototype.showModal = function () { this.open = true; };
     HTMLDialogElement.prototype.close = function () { this.dispatchEvent(new Event("close")); };
     const a = setup();
+    fireEvent.click(screen.getByText("Ensayo"));
     fireEvent.click(btn("Revisar contenido"));
     const dialog = screen.getByRole("dialog", { name: "Contenido aprobado" });
     expect(within(dialog).getAllByTestId("step-preview")).toHaveLength(10);
     fireEvent.click(within(dialog).getByRole("button", { name: "Cerrar" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(a.intent).not.toHaveBeenCalled();
+  });
+});
+
+describe("Microphone", () => {
+  it("turns on and off from one button, and waits while it opens", () => {
+    const a = setup();
+    fireEvent.click(btn("Encender micrófono"));
+    expect(a.toggleMic).toHaveBeenCalledTimes(1);
+    cleanup();
+    setup({ mic: "starting" });
+    expect(isDisabled(btn("Abriendo micrófono…"))).toBe(true);
+    cleanup();
+    setup({ mic: "on" });
+    expect(btn("Apagar micrófono")).toBeTruthy();
+  });
+
+  it("is absent without a voice server", () => {
+    setup({ mic: null });
+    expect(screen.queryByRole("button", { name: /micrófono/ })).toBeNull();
   });
 });

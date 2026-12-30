@@ -1,3 +1,5 @@
+@import "@fontsource-variable/manrope/wght.css";
+
 :root {
   --stage-bg: #eef1f0;
   --stage-surface: #ffffff;
@@ -6,29 +8,30 @@
   --stage-line: #c3ccca;
   --stage-accent: #b8340f;
 
-  --hud-bg: #111817;
-  --hud-surface: #1b2523;
-  --hud-surface-hover: #243230;
-  --hud-ink: #eaf0ee;
-  --hud-muted: #a3b1ae;
-  --hud-line: #34413e;
-  --hud-line-strong: #5f716d;
-  --hud-accent: #ff9a76;
-  --hud-accent-hover: #ffb598;
-  --hud-ok: #86d9ad;
-  --hud-accent-soft: rgb(255 154 118 / 0.14);
-  --hud-accent-tint: rgb(255 154 118 / 0.08);
-  --hud-scrim: rgb(0 0 0 / 0.65);
-  --hud-proposal-height: 260px;
+  --hud-bg: #0c0d11;
+  --hud-surface: #18191f;
+  --hud-surface-hover: #25272f;
+  --hud-ink: #f6f6fa;
+  --hud-muted: #a9adbf;
+  --hud-line: #363741;
+  --hud-line-strong: #6b6d7c;
+  --hud-accent: #c1b2ff;
+  --hud-accent-soft: rgb(193 178 255 / 0.14);
+  --hud-scrim: rgb(4 5 9 / 0.8);
 
-  --font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --hud-font: "Manrope Variable", "Manrope", "IBM Plex Sans", system-ui, sans-serif;
+  --font: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --hud-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font); }
 /* Dark, so the projector never flashes white before the stage paints over it. */
 body[data-window="stage"] { background: var(--hud-bg); color: var(--stage-ink); overflow: hidden; }
-body:is([data-window="hud"], [data-window="home"]) { background: var(--hud-bg); color: var(--hud-ink); color-scheme: dark; font-family: var(--hud-font); }
+body:is([data-window="hud"], [data-window="home"]) { background: var(--hud-bg); color: var(--hud-ink); color-scheme: dark; }
+
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 750; }
+.brand::before {
+  content: ""; width: 7px; height: 23px; margin-inline: 10px;
+  background: var(--hud-accent); transform: skew(-18deg);
+  box-shadow: -9px 4px #8165ec, 9px -4px #e8e1ff;
+}

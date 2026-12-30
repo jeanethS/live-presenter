@@ -12,5 +12,5 @@
 .home table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .home :is(th, td) { padding: 8px 12px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hud-line); }
 .home th { font-size: 13px; color: var(--hud-muted); }
-.home kbd { white-space: nowrap; font-family: var(--hud-mono); font-size: 13px; padding: 1px 6px; border: 1px solid var(--hud-muted); border-radius: 4px; }
+.home kbd { white-space: nowrap; font-family: var(--mono); font-size: 13px; padding: 1px 6px; border: 1px solid var(--hud-muted); border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { .home nav a { transition: none; } }

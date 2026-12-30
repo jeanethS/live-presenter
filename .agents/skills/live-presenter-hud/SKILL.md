@@ -27,30 +27,27 @@ Use only CSS custom properties defined in `apps/lane-a/src/tokens.css`. Never
 hardcode hex or `rgb()` colors in component stylesheets.
 
 - **Base palette:**
-  - `--hud-bg`: `#111817` (canvas)
-  - `--hud-surface`: `#1b2523` (panels)
-  - `--hud-surface-hover`: `#243230`
-  - `--hud-ink`: `#eaf0ee`
-  - `--hud-muted`: `#a3b1ae`
-  - `--hud-line`: `#34413e`
-  - `--hud-line-strong`: `#5f716d`
-  - `--hud-accent`: `#ff9a76` (attention, guided countdown, primary action)
-  - `--hud-accent-hover`: `#ffb598`
-  - `--hud-ok`: `#86d9ad` (connected / success)
-- **Derived tokens:** `--hud-accent-soft`, `--hud-accent-tint`, `--hud-scrim`,
-  `--hud-proposal-height` (fixed suggestion box height, currently `260px`).
-- **Fonts:** `--hud-font` = `Manrope Variable` (self-hosted via Fontsource,
-  already in `apps/lane-a`); `--hud-mono` = `IBM Plex Mono` (self-hosted via
-  `@fontsource/ibm-plex-mono`). Numeric readouts (confidence `%`, `400 ms`,
-  keycaps `<kbd>`, transcript-adjacent counters) must use
-  `font-variant-numeric: tabular-nums`.
-- **Geometry and type:** 1px borders, `8px`–`10px` radii, section headings in
-  small uppercase with subtle tracking (`0.06em`–`0.08em`), muted secondary color.
+  - `--hud-bg`: `#0c0d11` (canvas)
+  - `--hud-surface`: `#18191f` (panels)
+  - `--hud-surface-hover`: `#25272f` (controls)
+  - `--hud-ink`: `#f6f6fa`
+  - `--hud-muted`: `#a9adbf`
+  - `--hud-line`: `#363741`
+  - `--hud-line-strong`: `#6b6d7c`
+  - `--hud-accent`: `#c1b2ff` (attention, guided countdown, primary action)
+- **Derived tokens:** `--hud-accent-soft`, `--hud-scrim`.
+- **Control tokens** (`apps/lane-a/src/controls.css`): `--control`, `--selected`,
+  `--success`, `--warning`, `--danger`, `--gap`, `--radius`, `--corner`,
+  `--target` and the `--caption` / `--body` / `--heading` sizes. Buttons, inputs,
+  `.panel`, `.signal` and `kbd` are styled there once. `/ui-kit/` shows them.
+- **Fonts:** `--font` = `Manrope Variable` (self-hosted via Fontsource); `--mono`
+  = the system monospace. Numeric readouts use `font-variant-numeric: tabular-nums`.
+- **Geometry and type:** 1px borders, `8px`–`16px` radii, sentence-case headings.
 - **Interactive targets:** `min-height: 44px; min-width: 44px;`.
 - **Motion:** max `150ms ease-out` for state feedback only. Guided countdown
   `400ms` uses `transform: scaleX()` (never `width`), inside a permanently
   reserved slot. Mandatory `@media (prefers-reduced-motion: reduce)` fallback.
-- **Focus:** `outline: 2px solid var(--hud-accent); outline-offset: 2px` on
+- **Focus:** `outline: 3px solid var(--hud-accent); outline-offset: 3px` on
   `:focus-visible`.
 
 ## 3. Explicit ban list (zero AI slop)
@@ -67,32 +64,23 @@ Reject or remove on sight:
 
 ## 4. Layout and information hierarchy
 
-- **Desktop (`>= 900px`):** stable 2-column grid plus slim top status bar.
-  - **Header:** "Panel del ponente", listening pill (`Escuchando` / `En silencio`
-    with `Mic`/`MicOff`), voice connection pill (`Voz conectada` / `Conectando` /
-    `Sin conexión de voz` with `Wifi`/`WifiOff`), accessible status notice.
-  - **Left column (execution and action):** `Ahora` (active node with explicit
-    step states `Mostrado` / `Actual` / `Pendiente`, action row, then open Q&A
-    card region), `Sugerencia` (private router: action, preview, confidence `%`,
-    reserved `400 ms` countdown slot and `Confirmar` / `Cancelar`), safety controls
-    `Deshacer (Z)` and `Fijar nodo (P)`.
-  - **Right column (context and navigation):** `Mapa` (2D 4-node graph with
-    `Activo` / `Sugerido` / `Deshecho` and keycaps `1`–`4`), `Tarjetas` Q&A
-    (`Q1`–`Q3`), `Transcripción` (partial vs final styling, highlighted trigger
-    phrases), `Modo` (`Copiloto` / `Guiado`) and `Ensayo` (voice simulation +
-    15-template dialog).
+- **Desktop (`> 960px`):** 2-column grid plus a top bar.
+  - **Header:** "Panel del ponente", `.signal` for listening and for the voice link,
+    microphone button (only with a voice server), `Plantillas` and
+    `Abrir escenario`. The warning about another HUD window appears here.
+  - **Left column:** `Escenario` (inert live monitor with `Deshacer (Z)`,
+    `Fijar nodo (P)`, `Siguiente (→)` and `Cerrar tarjeta (Esc)`), then `Mapa`
+    (`Activo` / `Sugerido` / `Deshecho`, keycaps `1`–`4`).
+  - **Right column:** `Ahora` (steps `Mostrado` / `Actual` / `Pendiente`),
+    `Sugerencia` (action, preview, confidence, countdown, `Confirmar` / `Cancelar`),
+    `Tarjetas` (`Q1`–`Q3`), `Transcripción`, `Modo` and a collapsed `Ensayo`
+    (simulated voice and `Revisar contenido`).
 - **Layout stability rules:**
-  - Left column uses fixed grid rows: `minmax(0, 1fr) var(--hud-proposal-height) auto`.
-  - `Sugerencia` always renders the same fixed-height box, including its empty state.
-  - The countdown slot (`5px`) is always reserved; only `[data-countdown]` appears.
-  - `Ahora` action row sits before the open card; opening a card must not move buttons.
-  - State emphasis uses `box-shadow: inset` or border style, never border-width changes.
-  - Map nodes reserve a `.tag-slot` (`min-height`) and use uniform width so state
-    tags do not resize the node.
-- **Responsive:** at `>= 1250px` the map is an absolute 2D node graph with a visible
-  SVG edge layer; at `<= 1250px` it reflows to a 2×2 grid with edges hidden. At
-  `< 900px` the whole HUD collapses to one column keeping `Ahora` and `Sugerencia`
-  above the fold.
+  - Only one primary button at a time: `Confirmar` with a suggestion, else `Siguiente`.
+  - The countdown slot is reserved while a suggestion shows; only `[data-countdown]` appears.
+  - The notice and the keyboard hint sit in the gap under the header and never move the controls.
+- **Responsive:** at `<= 960px` the HUD is one column, monitor and `Sugerencia`
+  first, and the map becomes a 2×2 grid without edges.
 
 ## 5. Keyboard and accessibility contract
 
@@ -109,10 +97,8 @@ Reject or remove on sight:
 
 ## 6. Icons and assets
 
-- Mono-line SVGs only (`16px`–`20px`, `stroke-width: 1.75`, `stroke="currentColor"`).
-- Use `lucide-react` (ISC) with named imports only: `Mic`, `MicOff`, `Wifi`,
-  `WifiOff`, `ArrowRight`, `Check`, `X`, `Undo2`, `Pin`, `LayoutTemplate`.
-  Pass `size={16}`, `strokeWidth={1.75}`, `aria-hidden="true"`.
+- Mono-line SVGs only, from `apps/lane-a/src/hud/Icon.tsx`. Add a path there when one
+  is missing. They sit next to a text label and are `aria-hidden`.
 - Do not add icon libraries globally or import whole icon packs.
 
 ## 7. Pre-delivery verification checklist
