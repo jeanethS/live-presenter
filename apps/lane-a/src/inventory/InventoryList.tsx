@@ -7,7 +7,7 @@ export function InventoryList({ manifest }: { manifest: Manifest }) {
   return (
     <>
       {manifest.nodes.map((node) => (
-        <section key={node.topic_id} aria-labelledby={`n-${node.topic_id}`}>
+        <section className="panel" key={node.topic_id} aria-labelledby={`n-${node.topic_id}`}>
           <h2 id={`n-${node.topic_id}`}>{node.title}</h2>
           {node.steps.map((step, i) => (
             <div key={step.step_id}>
@@ -17,7 +17,7 @@ export function InventoryList({ manifest }: { manifest: Manifest }) {
           ))}
         </section>
       ))}
-      <section aria-labelledby="qa-bank">
+      <section className="panel" aria-labelledby="qa-bank">
         <h2 id="qa-bank">Tarjetas de preguntas</h2>
         {manifest.qa_bank.map((card, i) => (
           <div key={card.qa_id}>

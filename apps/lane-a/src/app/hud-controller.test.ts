@@ -468,3 +468,15 @@ test("taking control waits for the stage, then publishes this view under a newer
   expect(synced.at(-1)?.state_version).toBe(Date.now());
   expect(templates).toEqual(["lima", "lima"]);
 });
+
+test("the microphone status reaches the HUD and a problem becomes the notice", () => {
+  const { controller } = setup();
+  expect(controller.getState().mic).toBeNull();
+  controller.setMic("off", "No se encontró ningún micrófono.");
+  expect(controller.getState()).toMatchObject({ mic: "off", notice: { text: "No se encontró ningún micrófono." } });
+  controller.setMic("on", null);
+  expect(controller.getState()).toMatchObject({ mic: "on", notice: null });
+  controller.setMic("off", "Se desconectó el micrófono.");
+  vi.advanceTimersByTime(NOTICE_MS);
+  expect(controller.getState().notice).toBeNull();
+});

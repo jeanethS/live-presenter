@@ -1,16 +1,16 @@
+import "../controls.css";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { Manifest, ManifestNode, ManifestStep } from "@live-presenter/contracts";
-import { ArrowRight, Check, ExternalLink, Eye, Keyboard, LayoutTemplate, Mic, MicOff, Pin, Undo2, Wifi, WifiOff, X } from "lucide-react";
 import { QaCardContent, StepContent } from "../inventory/content";
 import { ContentReview } from "../inventory/ContentReview";
 import { stepTypeLabel } from "../inventory/labels";
 import { COUNTDOWN_MS } from "../live/proposals";
-import type { HudActions, HudControl, Intent, LinkStatus, Mode, Notice, Proposal, Session, TranscriptSegment } from "../types";
+import type { HudActions, HudControl, Intent, LinkStatus, MicStatus, Mode, Notice, Proposal, Session, TranscriptSegment } from "../types";
+import { Icon } from "./Icon";
 import { TemplatePickerLoader } from "./TemplatePickerLoader";
 import { useKeepFocus, useWindowFocus } from "./focus";
 import "./hud.css";
 
-const ICON = { size: 16, strokeWidth: 1.75, "aria-hidden": true } as const;
 const VOICE_LOST_TEXT = "Se perdió la conexión de voz. El teclado sigue funcionando.";
 const VOICE_FAILED_TEXT = "No se pudo conectar con la voz. El teclado sigue funcionando.";
 
@@ -22,6 +22,8 @@ export interface HudProps {
   segments: TranscriptSegment[];
   listening: boolean;
   link: LinkStatus;
+  /** Null when no voice server is configured. */
+  mic: MicStatus | null;
   /** Last rejected or ignored input, in Spanish. */
   notice: Notice | null;
   control?: HudControl;
@@ -40,6 +42,12 @@ const LINK_TEXT: Record<LinkStatus, string> = {
   offline: "Sin conexión de voz. El teclado funciona.",
   connecting: "Conectando con la voz…",
   online: "Voz conectada"
+};
+
+const MIC_TEXT: Record<MicStatus, string> = {
+  off: "Encender micrófono",
+  starting: "Abriendo micrófono…",
+  on: "Apagar micrófono"
 };
 
 function stepName(step: ManifestStep): string {
@@ -97,7 +105,7 @@ function Transcript({ segments }: { segments: TranscriptSegment[] }) {
   return (
     <div ref={ref} className="transcript" role="log" aria-live="off" tabIndex={0} aria-label="Transcripción">
       {segments.length === 0 ? (
-        <p className="transcript-empty">Sin transcripción todavía</p>
+        <p className="muted">Sin transcripción todavía</p>
       ) : (
         segments.map((s) => (
           <p key={s.segmentId} lang={s.language} data-partial={s.isFinal ? undefined : "true"}>
@@ -144,7 +152,7 @@ function useVoiceAlert(link: LinkStatus): string | null {
   return alert;
 }
 
-export function Hud({ manifest, session, proposal, mode, segments, listening, link, notice, control = "sole", templateId, scenarios, actions }: HudProps) {
+export function Hud({ manifest, session, proposal, mode, segments, listening, link, mic, notice, control = "sole", templateId, scenarios, actions }: HudProps) {
   const [picking, setPicking] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const templatesButton = useRef<HTMLButtonElement>(null);
@@ -171,7 +179,8 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
   }, [history.length, currentTitle]);
 
   const send = (intent: Intent, disabled = false) => press(() => actions.intent(intent), disabled);
-  const node: ManifestNode | undefined = manifest.nodes.find((n) => n.topic_id === view.nodeId);
+  const scene = manifest.nodes.findIndex((n) => n.topic_id === view.nodeId);
+  const node: ManifestNode | undefined = manifest.nodes[scene];
   const steps = node?.steps ?? [];
   const cardOpen = view.qaId !== null;
   const openCard = manifest.qa_bank.find((c) => c.qa_id === view.qaId);
@@ -180,7 +189,6 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
   const noUndo = history.length === 0;
   const proposedNode = proposal?.intent.type === "goto" ? proposal.intent.nodeId : null;
   const proposedCard = proposal?.intent.type === "show_qa" ? proposal.intent.qaId : null;
-  const actionLabel = proposal ? describe(proposal, manifest) : null;
 
   const xs = manifest.nodes.map((n) => n.spatial.x);
   const ys = manifest.nodes.map((n) => n.spatial.y);
@@ -200,19 +208,23 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
     <>
     <div className="hud">
       <header className="hud-status">
-        <h1>Panel del ponente</h1>
-        <span className="hud-pill hud-listening" data-on={listening}>
-          {listening ? <Mic {...ICON} /> : <MicOff {...ICON} />}
-          {listening ? "Escuchando" : "En silencio"}
-        </span>
-        <span className="hud-pill hud-link" data-link={link}>
-          {link === "offline" ? <WifiOff {...ICON} /> : <Wifi {...ICON} />}
-          {LINK_TEXT[link]}
-        </span>
+        <h1 className="brand">Panel del ponente</h1>
+        <span className="signal" data-state={listening ? "online" : "idle"}>{listening ? "Escuchando" : "En silencio"}</span>
+        <span className="signal" data-state={link}>{LINK_TEXT[link]}</span>
+        {mic && (
+          <button type="button" data-mic={mic} {...inert(mic === "starting")} onClick={press(() => actions.toggleMic(), mic === "starting")}>
+            <Icon name="mic" /> {MIC_TEXT[mic]}
+          </button>
+        )}
+        {/* The dialog gives focus back to where it was: here for the keyboard, nowhere after a click. */}
+        <button ref={templatesButton} type="button" aria-haspopup="dialog" onClick={press(() => setPicking(true))}><Icon name="grid" /> Plantillas</button>
+        <a className="button" href="/stage/" target="_blank" rel="noopener" onClick={press(() => {})}>
+          <Icon name="screen" /> Abrir escenario ↗<span className="sr-only"> (otra pestaña)</span>
+        </a>
         {/* Not announced: it only matters to someone looking at the panel while typing in another window. */}
         {!hearsKeys && (
-          <span className="hud-pill hud-keys">
-            <Keyboard {...ICON} /> Teclado en otra ventana. Haz clic aquí para usarlo.
+          <span className="signal hud-keys">
+            Teclado en otra ventana. Haz clic aquí para usarlo.
           </span>
         )}
         {/* Keyed inside a stable region, so the same text is announced again when it happens again. */}
@@ -233,171 +245,175 @@ export function Hud({ manifest, session, proposal, mode, segments, listening, li
 
       <main className="hud-main">
         <div className="col">
-          <section className="now" tabIndex={-1} aria-labelledby="h-now">
-            <h2 id="h-now">Ahora: {node?.title}</h2>
-            <ol aria-label="Pasos" className="steps">
-              {steps.map((s, i) => {
-                const state = i < view.stepIndex ? "Mostrado" : i === view.stepIndex ? "Actual" : "Pendiente";
-                return (
-                  <li key={s.step_id} data-state={state}>
-                    {state === "Pendiente" ? (
-                      <button type="button" {...inert(cardOpen)} onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: i }, cardOpen)}>
-                        <span className="tag">{state}</span> {stepName(s)}
-                      </button>
-                    ) : (
-                      <span className="step-row"><span className="tag">{state}</span> {stepName(s)}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-            <div className="row">
-              <button
-                type="button"
-                aria-keyshortcuts="ArrowRight"
-                {...inert(noNext)}
-                onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: nextIndex }, noNext)}
-              >
-                <ArrowRight {...ICON} /> Siguiente <Kbd>→</Kbd>
-              </button>
-              {cardOpen && (
-                <button type="button" aria-label="Cerrar tarjeta" aria-keyshortcuts="Escape" onClick={send({ type: "dismiss_qa" })}>
-                  <X {...ICON} /> Cerrar tarjeta <Kbd>Esc</Kbd>
-                </button>
-              )}
-            </div>
-            {openCard && <div className="open-card"><QaCardContent card={openCard} /></div>}
-          </section>
-
-          <section className="proposal" tabIndex={-1} data-empty={!proposal ? "true" : undefined} aria-labelledby="h-prop">
-            <h2 id="h-prop">Sugerencia</h2>
-            {!proposal ? (
-              <p className="muted">Sin sugerencias</p>
-            ) : (
-              <>
-                <p className="action" title={actionLabel ?? undefined}>{actionLabel}</p>
-                <div className="preview"><Preview proposal={proposal} manifest={manifest} /></div>
-                <p className="meta">
-                  {proposal.confidence !== null && <span className="confidence">{Math.round(proposal.confidence * 100)}%</span>}
-                  {remaining !== null && <strong>Avanza solo</strong>}
-                  {remaining !== null && <span className="meta-ms">400 ms</span>}
-                </p>
-                <div className="countdown" data-active={remaining !== null ? "true" : undefined} aria-hidden="true">
-                  {remaining !== null && (
-                    <div key={proposal.id} data-countdown className="countdown-bar" style={{ animationDelay: `${remaining - COUNTDOWN_MS}ms` }} />
-                  )}
-                </div>
-                <div className="row">
-                  {/* Keyed, so a click that started on a replaced suggestion does not confirm the new one. */}
-                  <button key={proposal.id} type="button" className="primary" aria-keyshortcuts="Enter PageDown" onClick={press(() => actions.acceptProposal(proposal.id))}>
-                    <Check {...ICON} /> Confirmar <Kbd>Enter</Kbd>
-                  </button>
-                  <button type="button" aria-keyshortcuts="Escape" onClick={press(() => actions.cancelProposal())}>
-                    <X {...ICON} /> Cancelar <Kbd>Esc</Kbd>
-                  </button>
-                </div>
-              </>
-            )}
-          </section>
-
+        <section className="deck panel" tabIndex={-1} aria-label="Escenario">
+          <div className="deck-label">
+            <span><Icon name="screen" /> Escenario</span>
+            <span>Escena {scene + 1} / {manifest.nodes.length}</span>
+          </div>
+          <iframe className="monitor" title="Vista del escenario" src="/stage/" tabIndex={-1} inert />
           <div className="row controls" role="group" aria-label="Deshacer y fijar">
             <button type="button" className="undo" aria-keyshortcuts="Z Backspace" {...inert(noUndo)} onClick={send({ type: "undo" }, noUndo)}>
-              <Undo2 {...ICON} /> Deshacer <Kbd>Z</Kbd>
+              <Icon name="undo" /> Deshacer <Kbd>Z</Kbd>
             </button>
             <button type="button" aria-pressed={view.pinned} aria-keyshortcuts="P" onClick={send({ type: "toggle_pin" })}>
-              <Pin {...ICON} /> Fijar nodo <Kbd>P</Kbd>
+              <Icon name="pin" /> Fijar nodo <Kbd>P</Kbd>
             </button>
+            <button
+              type="button"
+              className={proposal || noNext ? "next" : "next primary"}
+              aria-keyshortcuts="ArrowRight"
+              {...inert(noNext)}
+              onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: nextIndex }, noNext)}
+            >
+              Siguiente <Kbd>→</Kbd>
+            </button>
+            {cardOpen && (
+              <button type="button" aria-label="Cerrar tarjeta" aria-keyshortcuts="Escape" onClick={send({ type: "dismiss_qa" })}>
+                <Icon name="close" /> Cerrar tarjeta <Kbd>Esc</Kbd>
+              </button>
+            )}
           </div>
-        </div>
-
-        <div className="col">
-          <section className="map" aria-labelledby="h-map">
-            <h2 id="h-map">Mapa</h2>
-            <div className="map-canvas" role="group" aria-label="Mapa">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                {[...edges.entries()].map(([k, [a, b]]) => (
-                  <line key={k} x1={place.get(a)!.x} y1={place.get(a)!.y} x2={place.get(b)!.x} y2={place.get(b)!.y} />
-                ))}
-              </svg>
-              {manifest.nodes.map((n, i) => {
-                const active = n.topic_id === view.nodeId;
-                const state = active ? "Activo" : n.topic_id === proposedNode ? "Sugerido" : n.topic_id === view.undoNodeId ? "Deshecho" : null;
-                const p = place.get(n.topic_id)!;
-                return (
-                  <button
-                    key={n.topic_id}
-                    type="button"
-                    className="map-node"
-                    data-state={state ?? undefined}
-                    aria-current={active ? "true" : undefined}
-                    aria-keyshortcuts={String(i + 1)}
-                    {...inert(active && !cardOpen)}
-                    style={{ left: `${p.x}%`, top: `${p.y}%` }}
-                    onClick={send({ type: "goto", nodeId: n.topic_id }, active && !cardOpen)}
-                  >
-                    <kbd>{i + 1}</kbd> {n.title}
-                    <span className="tag-slot">{state && <span className="tag">{state}</span>}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="cards" aria-labelledby="h-cards">
-            <h2 id="h-cards">Tarjetas</h2>
-            {/* `aria-keyshortcuts` cannot express one key after another: "Q 1" would mean Q or 1. */}
-            <p id="h-cards-keys" className="sr-only">Con el teclado: pulsa Q y luego el número de la tarjeta.</p>
-            <div className="row" role="group" aria-label="Tarjetas" aria-describedby="h-cards-keys">
-              {manifest.qa_bank.map((c, i) => (
+        </section>
+        <section className="panel map" aria-labelledby="h-map">
+          <h2 id="h-map"><Icon name="map" /> Mapa</h2>
+          <div className="map-canvas" role="group" aria-label="Mapa">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              {[...edges.entries()].map(([k, [a, b]]) => (
+                <line key={k} x1={place.get(a)!.x} y1={place.get(a)!.y} x2={place.get(b)!.x} y2={place.get(b)!.y} />
+              ))}
+            </svg>
+            {manifest.nodes.map((n, i) => {
+              const active = n.topic_id === view.nodeId;
+              const state = active ? "Activo" : n.topic_id === proposedNode ? "Sugerido" : n.topic_id === view.undoNodeId ? "Deshecho" : null;
+              const p = place.get(n.topic_id)!;
+              return (
                 <button
-                  key={c.qa_id}
+                  key={n.topic_id}
                   type="button"
-                  data-state={c.qa_id === proposedCard ? "Sugerida" : undefined}
-                  aria-pressed={c.qa_id === view.qaId}
-                  onClick={send({ type: "show_qa", qaId: c.qa_id })}
+                  className="map-node"
+                  data-state={state ?? undefined}
+                  aria-current={active ? "true" : undefined}
+                  aria-keyshortcuts={String(i + 1)}
+                  {...inert(active && !cardOpen)}
+                  style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                  onClick={send({ type: "goto", nodeId: n.topic_id }, active && !cardOpen)}
                 >
-                  <kbd>Q{i + 1}</kbd> {c.card_payload.title}
-                  {c.qa_id === proposedCard && <span className="tag">Sugerida</span>}
+                  <span className="node-label">
+                    <kbd>{i + 1}</kbd>
+                    {state && <span className="tag">{state}</span>}
+                  </span>
+                  {n.title}
                 </button>
-              ))}
-            </div>
-          </section>
+              );
+            })}
+          </div>
+        </section>
 
-          <section className="transcript-section" aria-labelledby="h-tr">
-            <h2 id="h-tr">Transcripción</h2>
-            <Transcript segments={segments} />
-          </section>
+        </div>
+        <div className="col">
+        <section className="panel now" tabIndex={-1} aria-labelledby="h-now-label h-now">
+          <div className="deck-label">
+            <span id="h-now-label">Ahora</span>
+            <span>Paso {nextIndex} / {steps.length}</span>
+          </div>
+          <h2 id="h-now">{node?.title}</h2>
+          <ol aria-label="Pasos" className="steps">
+            {steps.map((s, i) => {
+              const label = s.component_type === "heading" && s.payload.title === node?.title ? "Título" : stepName(s);
+              const state = i < view.stepIndex ? "Mostrado" : i === view.stepIndex ? "Actual" : "Pendiente";
+              return (
+                <li key={s.step_id} data-state={state}>
+                  {state === "Pendiente" ? (
+                    <button type="button" {...inert(cardOpen)} onClick={send({ type: "reveal", nodeId: view.nodeId, stepIndex: i }, cardOpen)}>
+                      <span className="tag">{state}</span> {label}
+                    </button>
+                  ) : (
+                    <span className="step-row"><span className="tag">{state}</span> {label}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {openCard && <div className="open-card"><QaCardContent card={openCard} /></div>}
+        </section>
 
-          <section className="mode" aria-labelledby="h-mode">
-            <h2 id="h-mode">Modo</h2>
-            {/* Buttons, not radios: a focused radio would take the arrow key that advances the talk. */}
-            <div role="group" aria-labelledby="h-mode" className="row">
-              {(["copilot", "guided"] as const).map((m) => (
-                <button key={m} type="button" aria-pressed={mode === m} onClick={press(() => actions.setMode(m))}>
-                  {m === "copilot" ? "Copiloto" : "Guiado"}
+        <section className="panel proposal" data-active={!!proposal} tabIndex={-1} aria-labelledby="h-prop">
+          <h2 id="h-prop"><Icon name="cue" /> {proposal ? <span className="action">{describe(proposal, manifest)}</span> : "Sugerencia"}</h2>
+          {!proposal ? (
+            <p className="muted">Sin sugerencias</p>
+          ) : (
+            <>
+              <div className="preview"><Preview proposal={proposal} manifest={manifest} /></div>
+              <p className="meta">
+                {proposal.confidence !== null && <span>Confianza de la sugerencia <span className="confidence">{Math.round(proposal.confidence * 100)}%</span></span>}
+                {remaining !== null && <strong>Avanza solo</strong>}
+              </p>
+              <div className="countdown" data-active={remaining !== null ? "true" : undefined} aria-hidden="true">
+                {remaining !== null && (
+                  <div key={proposal.id} data-countdown className="countdown-bar" style={{ animationDelay: `${remaining - COUNTDOWN_MS}ms` }} />
+                )}
+              </div>
+              <div className="row">
+                {/* Keyed, so a click that started on a replaced suggestion does not confirm the new one. */}
+                <button key={proposal.id} type="button" className="primary" aria-keyshortcuts="Enter PageDown" onClick={press(() => actions.acceptProposal(proposal.id))}>
+                  <Icon name="check" /> Confirmar <Kbd>Enter</Kbd>
                 </button>
-              ))}
-            </div>
-            <p className="muted">Guiado: el siguiente punto avanza solo tras una cuenta atrás de 400 ms que puedes cancelar.</p>
-            <h2 className="rehearsal">Ensayo</h2>
+                <button type="button" aria-keyshortcuts="Escape" onClick={press(() => actions.cancelProposal())}>
+                  Cancelar <Kbd>Esc</Kbd>
+                </button>
+              </div>
+            </>
+          )}
+        </section>
+
+        <section className="panel cards" aria-labelledby="h-cards">
+          <h2 id="h-cards"><Icon name="cards" /> Tarjetas</h2>
+          {/* `aria-keyshortcuts` cannot express one key after another: "Q 1" would mean Q or 1. */}
+          <p id="h-cards-keys" className="sr-only">Con el teclado: pulsa Q y luego el número de la tarjeta.</p>
+          <div className="row" role="group" aria-label="Tarjetas" aria-describedby="h-cards-keys">
+            {manifest.qa_bank.map((c, i) => (
+              <button
+                key={c.qa_id}
+                type="button"
+                data-state={c.qa_id === proposedCard ? "Sugerida" : undefined}
+                aria-pressed={c.qa_id === view.qaId}
+                onClick={send({ type: "show_qa", qaId: c.qa_id })}
+              >
+                <kbd>Q{i + 1}</kbd> {c.card_payload.title}
+                {c.qa_id === proposedCard && <span className="tag">Sugerida</span>}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="panel transcript-section" aria-labelledby="h-tr">
+          <h2 id="h-tr"><Icon name="sound" /> Transcripción</h2>
+          <Transcript segments={segments} />
+        </section>
+
+        <section className="panel mode" aria-labelledby="h-mode">
+          <h2 id="h-mode"><Icon name="sliders" /> Modo</h2>
+          {/* Buttons, not radios: a focused radio would take the arrow key that advances the talk. */}
+          <div role="group" aria-labelledby="h-mode" className="row">
+            {(["copilot", "guided"] as const).map((m) => (
+              <button key={m} type="button" aria-pressed={mode === m} onClick={press(() => actions.setMode(m))}>
+                {m === "copilot" ? "Copiloto" : "Guiado"}
+              </button>
+            ))}
+          </div>
+          <p className="muted">En modo guiado tienes 400 ms para cancelar el avance automático.</p>
+          <details>
+            <summary><h2 className="rehearsal">Ensayo</h2></summary>
             <div className="row">
-              {/* The dialog gives focus back to where it was: here for the keyboard, nowhere after a click. */}
-              <button ref={templatesButton} type="button" className="secondary" aria-haspopup="dialog" onClick={press(() => setPicking(true))}>
-                <LayoutTemplate {...ICON} /> Plantillas
-              </button>
-              <button type="button" className="secondary" aria-haspopup="dialog" onClick={press(() => setReviewing(true))}>
-                <Eye {...ICON} /> Revisar contenido
-              </button>
-              <a className="link-button secondary" href="/stage/" target="_blank" rel="noopener" onClick={press(() => {})}>
-                <ExternalLink {...ICON} /> Abrir escenario<span className="sr-only"> (otra pestaña)</span>
-              </a>
+              <button type="button" className="secondary" aria-haspopup="dialog" onClick={press(() => setReviewing(true))}><Icon name="text" /> Revisar contenido</button>
               {scenarios.map((s) => (
                 <button key={s.id} type="button" className="secondary" onClick={press(() => actions.simulate(s.id))}>
                   {s.label}
                 </button>
               ))}
             </div>
-          </section>
+          </details>
+        </section>
         </div>
       </main>
       {picking && <TemplatePickerLoader current={templateId} choose={actions.setTemplate} close={() => setPicking(false)} />}

@@ -85,6 +85,8 @@ export type HudControl = "checking" | "sole" | "shared" | "passive" | "vacant";
 
 export type LinkStatus = "offline" | "connecting" | "online";
 
+export type MicStatus = "off" | "starting" | "on";
+
 /** The only messages allowed between windows. */
 export type StageMessage =
   | { kind: "view"; view: ConfirmedView }
@@ -101,4 +103,5 @@ export interface HudActions {
   setTemplate(id: string): void;
   /** Makes this HUD drive the stage with the view it has now. */
   takeControl(): void;
+  toggleMic(): void;
 }

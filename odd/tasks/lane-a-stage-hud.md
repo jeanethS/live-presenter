@@ -100,6 +100,8 @@ The stage has 15 templates in `src/templates`. Each one sets colours, type, one 
 
 The HUD is dark for a dim lectern. Its colours live in `src/tokens.css`.
 
+The HUD monitor loads `/stage/` in an inert frame, so it shows the confirmed stage and never the private suggestion. In a passive HUD it shows what the driving HUD sent.
+
 ### Entry and waiting states
 
 - `/` links to the HUD and the stage. It opens no channel and holds no state.
@@ -149,7 +151,7 @@ Each behaviour starts with a failing test. Handoff includes the failing and pass
 2. Moving the shared types to `packages/contracts`. **Resolved 2026-12-16:** created `@live-presenter/contracts` with `WsEvent`, manifest types and `createWhitelist`; both lanes import it with wire behavior unchanged.
 3. Remote step and card proposals. **Partially resolved 2026-12-16 (`ADR-0008` / `D-08`):** additive contract `0.3.0` adds optional zero-based `candidate_step_index` to `ANTICIPATING` for remote step suggestions (`"siguiente punto"` and semantic `REVEAL_STEP`), while Lane A validates active-node/whitelist/step-bounds/open-card guards and keeps the guided 400 ms countdown for the active node's next pending step only. Remote `mic_qa` Q&A card proposals remain open for a separate proposal.
 4. The Lane B trace records `GOTO_NODE`, `REVEAL_STEP` and `SHOW_QA_CARD` frames from the HUD. The HUD sent only `ACTIVE_STATE_SYNC`, so `/trace` stayed empty. **Resolved 2026-12-16:** the HUD now forwards each executed transition to Lane B while online (`LaneBLink.sendTrace`), and Lane B's `/ws/session` records it in `/trace`.
-5. Who captures the microphone in the browser and streams it to `/ws/session`.
+5. Who captures the microphone in the browser. The HUD has a button that streams it to `/ws/asr-proxy`, so transcripts appear but voice does not produce suggestions yet. The two Lane B problems that blocked `/ws/session` (overlapping audio, and a provider disconnect that stopped the server) are fixed. Moving the button there is still to be agreed: that endpoint broadcasts to every HUD and accepts one audio source per role.
 6. Where the chosen template is stored, if it should travel with the talk.
 
 ## Acceptance

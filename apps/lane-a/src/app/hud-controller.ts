@@ -12,6 +12,7 @@ import type {
   HudControl,
   Intent,
   LinkStatus,
+  MicStatus,
   Mode,
   Notice,
   ProposableIntent,
@@ -54,6 +55,7 @@ export interface HudState {
   segments: TranscriptSegment[];
   listening: boolean;
   link: LinkStatus;
+  mic: MicStatus | null;
   notice: Notice | null;
   control: HudControl;
   /** Null until the speaker picks one; the stage then uses its default. */
@@ -68,6 +70,7 @@ export interface HudController {
   receive(event: WsEvent): void;
   setLink(status: LinkStatus): void;
   setControl(control: HudControl): void;
+  setMic(status: MicStatus, problem: string | null): void;
   /** Publishes the current view again. */
   resync(): void;
   close(): void;
@@ -85,6 +88,8 @@ export interface HudControllerOptions {
   claimControl?: () => void;
   /** Whether this HUD drives the stage from the start. With `checking` it publishes nothing until `setControl` says so. */
   initialControl?: HudControl;
+  /** Absent when there is no voice server to stream to. */
+  toggleMic?: () => void;
 }
 
 export function createHudController({
@@ -94,7 +99,8 @@ export function createHudController({
   sendSync,
   sendTrace,
   claimControl,
-  initialControl = "sole"
+  initialControl = "sole",
+  toggleMic
 }: HudControllerOptions): HudController {
   const presentationId = manifest.meta.presentation_id;
   const firstNode = manifest.nodes[0];
@@ -116,6 +122,7 @@ export function createHudController({
     segments: [],
     listening: false,
     link: "offline",
+    mic: toggleMic ? "off" : null,
     notice: null,
     control: initialControl,
     templateId: initialTemplateId
@@ -263,7 +270,8 @@ export function createHudController({
       if (drives(state.control)) channel.publishTemplate(templateId);
       set({ templateId });
     },
-    takeControl: () => claimControl?.()
+    takeControl: () => claimControl?.(),
+    toggleMic: () => toggleMic?.()
   };
 
   const start = () => {
@@ -323,6 +331,10 @@ export function createHudController({
     receive,
     setLink: (link) => set({ link }),
     setControl,
+    setMic(mic, problem) {
+      set({ mic });
+      notify(problem);
+    },
     resync: publish,
     close() {
       clearTimeout(countdown);

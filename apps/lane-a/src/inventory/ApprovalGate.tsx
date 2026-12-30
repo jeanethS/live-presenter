@@ -1,3 +1,4 @@
+import "../controls.css";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Manifest } from "@live-presenter/contracts";
 import { checkInventory, loadApproval, saveApproval } from "./approval";
@@ -94,48 +95,57 @@ export function ApprovalGate({ manifest, children }: { manifest: Manifest; child
         <p id="missing-reason">No se puede aprobar hasta que estos archivos existan y sean imágenes:</p>
         <ul>{state.assets.map((a) => <li key={a}><code>{a}</code></li>)}</ul>
         {/* Described by the reason, so getting focus back also says that files are still missing. */}
-        <button type="button" ref={(el) => { landing.current = el; }} aria-describedby="missing-reason" onClick={retry}>Reintentar</button>
+        <button type="button" className="primary" ref={(el) => { landing.current = el; }} aria-describedby="missing-reason" onClick={retry}>Reintentar</button>
       </main>
     );
   }
   return (
     <main className="approval">
-      <h1 tabIndex={-1} ref={(el) => { landing.current = el; }}>{manifest.meta.title}</h1>
-      <p className="approval-summary">
-        Revisa todo antes de aprobar: {describeInventory(manifest)}. Es lo único que podrá verse en el escenario.
-      </p>
-      {state.stale && <p className="approval-note">El contenido cambió desde la última aprobación. Hay que revisarlo y aprobarlo de nuevo.</p>}
-      <form aria-label="Revisión del contenido" onSubmit={(e) => void approve(e)} noValidate>
-        <InventoryList manifest={manifest} />
-        {/* Sticky, so the reviewer always sees what is left to do. */}
-        <footer className="approval-actions">
-          <div>
-            <label htmlFor="approver">Nombre de quien aprueba</label>
-            <input
-              id="approver"
-              name="approver"
-              ref={nameInput}
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                if (message?.text === NAME_REQUIRED) setMessage(null);
-              }}
-              autoComplete="name"
-              aria-invalid={message?.alert && name.trim() === "" ? true : undefined}
-              aria-describedby={message ? "approver-error" : "approver-hint"}
-              required
-            />
-          </div>
-          <button type="submit">Aprobar y empezar</button>
-          {message ? (
-            <p id="approver-error" className="approval-error" role={message.alert ? "alert" : undefined}>
-              {message.text}
-            </p>
-          ) : (
-            <p id="approver-hint" className="approval-hint">Obligatorio. Al aprobar se abre el panel.</p>
-          )}
-        </footer>
-      </form>
+      <aside>
+        <div className="brand">Live Presenter</div>
+        <h1 tabIndex={-1} ref={(el) => { landing.current = el; }}>{manifest.meta.title}</h1>
+        <p className="approval-summary">
+          Revisa todo antes de aprobar: {describeInventory(manifest)}. Es lo único que podrá verse en el escenario.
+        </p>
+        <nav aria-label="Contenido">
+          {manifest.nodes.map((node) => <a key={node.topic_id} href={`#n-${node.topic_id}`}>{node.title}</a>)}
+          <a href="#qa-bank">Tarjetas de preguntas</a>
+        </nav>
+      </aside>
+      <div>
+        {state.stale && <p className="approval-note">El contenido cambió desde la última aprobación. Hay que revisarlo y aprobarlo de nuevo.</p>}
+        <form aria-label="Revisión del contenido" onSubmit={(e) => void approve(e)} noValidate>
+          <InventoryList manifest={manifest} />
+          {/* Sticky, so the reviewer always sees what is left to do. */}
+          <footer className="panel approval-actions">
+            <div>
+              <label htmlFor="approver">Nombre de quien aprueba</label>
+              <input
+                id="approver"
+                name="approver"
+                ref={nameInput}
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (message?.text === NAME_REQUIRED) setMessage(null);
+                }}
+                autoComplete="name"
+                aria-invalid={message?.alert && name.trim() === "" ? true : undefined}
+                aria-describedby={message ? "approver-error" : "approver-hint"}
+                required
+              />
+            </div>
+            <button type="submit" className="primary">Aprobar y empezar</button>
+            {message ? (
+              <p id="approver-error" className="approval-error" role={message.alert ? "alert" : undefined}>
+                {message.text}
+              </p>
+            ) : (
+              <p id="approver-hint" className="approval-hint">Obligatorio. Al aprobar se abre el panel.</p>
+            )}
+          </footer>
+        </form>
+      </div>
     </main>
   );
 }

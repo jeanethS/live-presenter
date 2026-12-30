@@ -6,12 +6,10 @@ import { openHudChannel } from "../core/window-sync";
 import { Hud } from "../hud/Hud";
 import { ApprovalGate } from "../inventory/ApprovalGate";
 import { openLaneBLink, type LaneBLink } from "../live/link";
+import { createMic, type Mic } from "../live/mic";
 import { scenarios } from "../live/simulator";
 import type { HudControl } from "../types";
 import { manifest, whitelist } from "../manifest";
-import "@fontsource-variable/manrope/wght.css";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/600.css";
 import "../tokens.css";
 import { createHudController, drives, type HudController } from "./hud-controller";
 
@@ -23,6 +21,7 @@ function startSession(): { controller: HudController; stop(): void } {
   const drivesStage = () => drives(control);
   const channel = openHudChannel(drivesStage);
   let link: LaneBLink | undefined;
+  let mic: Mic | undefined;
   const controller = createHudController({
     manifest,
     whitelist,
@@ -30,7 +29,8 @@ function startSession(): { controller: HudController; stop(): void } {
     sendSync: LANE_B_URL ? (event) => link?.send(event) : null,
     sendTrace: LANE_B_URL ? (event) => link?.sendTrace(event) : null,
     claimControl: () => presence.claim(),
-    initialControl: control
+    initialControl: control,
+    toggleMic: LANE_B_URL ? () => mic?.toggle() : undefined
   });
   const presence = openHudPresence((next) => {
     control = next;
@@ -38,6 +38,7 @@ function startSession(): { controller: HudController; stop(): void } {
   });
   if (LANE_B_URL) {
     link = openLaneBLink(LANE_B_URL, { onEvent: controller.receive, onStatus: controller.setLink }, drivesStage);
+    mic = createMic(LANE_B_URL, { onEvent: controller.receive, onStatus: controller.setMic });
     controller.resync();
   }
 
@@ -55,6 +56,7 @@ function startSession(): { controller: HudController; stop(): void } {
     stop() {
       window.removeEventListener("keydown", onKeyDown);
       presence.close();
+      mic?.close();
       controller.close();
       link?.close();
       channel.close();
