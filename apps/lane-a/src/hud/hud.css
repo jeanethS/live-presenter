@@ -4,7 +4,7 @@
 .hud-status { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 12px; border-bottom: 1px solid var(--hud-line); margin-bottom: 20px; }
 /* In the gap under the header, so these messages never move the controls. */
 .hud-status .notice { position: absolute; inset: 100% 0 auto; height: 20px; margin: 0; font-size: 13px; line-height: 20px; color: var(--hud-accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hud-status .hud-keys { position: absolute; top: 100%; right: 0; z-index: 1; height: 20px; padding-left: 12px; background: var(--hud-bg); color: var(--warning); }
+.hud-status .hud-keys { position: absolute; top: calc(100% + 1px); right: 0; z-index: 1; height: 20px; padding-left: 12px; background: var(--hud-bg); color: var(--warning); }
 .hud-control { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 12px; border: 1px solid var(--hud-accent); border-radius: var(--corner); background: var(--hud-accent-soft); }
 .hud-control p { margin: 0; }
 /* These sections take focus when the focused control inside them goes away. */
